@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Намтар · М.Өүлэн</title>
+<meta name="description" content="М.Өүлэн, сэтгэл судлаач (МА). Сэтгэл судлал, хүний эрх, медиа, боловсролын хөтөлбөрийн чиглэлээр 10 жил ажилласан замнал.">
+<link rel="icon" href="avatar.svg">
+<script>document.documentElement.classList.add("js");(function(){try{var t=localStorage.getItem("theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);var s=localStorage.getItem("fs");if(s)document.documentElement.style.fontSize=s+"%";}catch(e){}})()</script>
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root { --paper: #F1ECE3; --paper2: #F8F4EC; --ink: #211D1A; --mute: #6E6257; --on: #F4EEE4; --t: #A4563B; --m: #CDBB9B; --g: #4F4B3A; --b: #2B2724; --sand3: #9C8662; --hand: "Shantell Sans", "Google Sans", sans-serif; --body: "Google Sans", Arial, sans-serif; }
+[data-theme="dark"] { --paper: #1B1815; --paper2: #26221E; --ink: #EDE5D8; --mute: #B5A897; --b: #CFC4B4; --t: #C9775A; --g: #A7A27E; --sand3: #C2AC83; color-scheme: dark; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1.0625rem/1.6 var(--body); -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+.wrap { max-width: 1160px; margin: 0 auto; padding: 0 22px; }
+.top { position: sticky; top: 0; z-index: 40; background: color-mix(in srgb, var(--paper) 92%, transparent); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1.5px solid var(--ink); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 62px; }
+.logo { display: flex; align-items: center; gap: 9px; font: 700 1.125rem/1 var(--body); text-decoration: none; }
+.logo img { width: 30px; height: 30px; object-fit: cover; object-position: top; image-rendering: pixelated; }
+.a11y { display: inline-flex; align-items: center; gap: 4px; }
+.a11y button, .back { height: 34px; min-width: 34px; padding: 0 10px; border-radius: 99px; border: 1.5px solid color-mix(in srgb, var(--ink) 25%, transparent); background: transparent; color: var(--ink); font: 700 0.8125rem var(--body); cursor: pointer; display: inline-grid; place-items: center; text-decoration: none; }
+.a11y button:hover, .back:hover { border-color: var(--ink); }
+.a11y svg { width: 17px; height: 17px; }
+.a11y .sun { display: none; } [data-theme="dark"] .a11y .sun { display: block; } [data-theme="dark"] .a11y .moon { display: none; }
+.right { display: flex; gap: 8px; align-items: center; }
+section.wrap { padding-top: 44px; padding-bottom: 0; }
+main { padding-bottom: 50px; }
+.label { font: 700 0.75rem/1.2 var(--body); letter-spacing: .1em; text-transform: uppercase; color: var(--t); }
+h1 { font: 700 clamp(2.6rem, 5.6vw, 4.6rem)/1 var(--body); letter-spacing: -.04em; margin: 12px 0 18px; }
+h1 span { color: var(--t); }
+h2 { font: 700 clamp(1.9rem, 3.6vw, 2.6rem)/1.05 var(--body); letter-spacing: -.035em; margin: 0 0 8px; }
+.lead { font-size: 1.25rem; line-height: 1.55; max-width: 760px; margin: 0; }
+.hand { font: 500 1.125rem/1.45 var(--hand); color: var(--mute); margin: 0 0 22px; }
+.intro { display: grid; grid-template-columns: 200px 1fr; gap: 40px; align-items: center; padding-top: 48px; }
+.intro .me { background: var(--m); border: 1.5px solid var(--ink); border-radius: 26px; padding: 22px 22px 0; overflow: hidden; }
+.intro .me img { width: 100%; image-rendering: pixelated; display: block; }
+.facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 30px; }
+.fact { border: 1.5px solid var(--ink); border-radius: 20px; padding: 16px 18px; background: var(--paper2); }
+.fact b { display: block; font: 700 2rem/1 var(--body); letter-spacing: -.03em; color: var(--t); }
+.fact span { display: block; margin-top: 6px; font-size: .9375rem; line-height: 1.4; color: var(--mute); }
+.riverwrap { border: 1.5px solid var(--ink); border-radius: 24px; background: var(--paper2); overflow-x: auto; padding: 6px 0; }
+.river { display: block; width: 100%; min-width: 980px; height: auto; font-family: var(--body); }
+.river .yr { font-size: 13px; font-weight: 700; fill: var(--mute); text-anchor: middle; }
+.river .grid { stroke: color-mix(in srgb, var(--ink) 12%, transparent); stroke-width: 1; stroke-dasharray: 2 5; }
+.river .nowl { stroke: var(--t); stroke-width: 1.5; stroke-dasharray: 5 5; }
+.river .nowt { font: 500 14px var(--hand); fill: var(--t); text-anchor: end; }
+.river .lbg { fill: transparent; }
+.river .lane:nth-of-type(odd) .lbg { fill: color-mix(in srgb, var(--ink) 3.5%, transparent); }
+.river .lname { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.river .bar { stroke-width: 7; stroke-linecap: round; }
+.river .dot { stroke: var(--paper2); stroke-width: 2.5; }
+.river .arr { fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.river .et { font-size: 13.5px; font-weight: 700; fill: var(--ink); }
+.river .es { font-size: 12px; fill: var(--mute); }
+.river .ev { transition: opacity .2s; }
+.river:hover .ev { opacity: .35; } .river .ev:hover { opacity: 1; }
+.scrollhint { display: none; font: 500 .9375rem var(--hand); color: var(--mute); margin: 10px 0 0; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.card { border: 1.5px solid var(--ink); border-radius: 24px; padding: 24px 26px; background: var(--paper2); }
+.card h3 { font: 700 1.25rem/1.2 var(--body); letter-spacing: -.02em; margin: 0 0 12px; }
+.list { list-style: none; margin: 0; padding: 0; }
+.list li { display: grid; grid-template-columns: 112px 1fr; gap: 14px; padding: 11px 0; border-top: 1px solid color-mix(in srgb, var(--ink) 14%, transparent); }
+.list li:first-child { border-top: 0; }
+.list .when { font: 700 .8125rem/1.5 var(--body); color: var(--t); letter-spacing: .02em; }
+.list b { display: block; font-weight: 700; }
+.list span { color: var(--mute); font-size: .9375rem; }
+.now { display: inline-block; font: 700 .6875rem/1 var(--body); letter-spacing: .08em; text-transform: uppercase; background: var(--t); color: var(--on); padding: 4px 8px; border-radius: 99px; margin-left: 6px; vertical-align: 2px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.chips li { border: 1.5px solid color-mix(in srgb, var(--ink) 30%, transparent); border-radius: 99px; padding: 7px 14px; font-size: .9375rem; line-height: 1.3; }
+.chips li em { font-style: normal; color: var(--mute); font-size: .8125rem; margin-left: 6px; }
+.skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.skills .card ul { margin: 0; padding-left: 18px; }
+.skills .card li { margin: 4px 0; }
+.cta { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+.btn { display: inline-flex; align-items: center; gap: 10px; height: 52px; padding: 0 24px; border-radius: 99px; background: var(--ink); color: var(--paper); text-decoration: none; font: 700 1rem var(--body); border: 2px solid var(--ink); transition: transform .2s, background .2s; }
+.btn:hover { background: var(--t); border-color: var(--t); color: var(--on); transform: translateY(-2px); }
+footer { border-top: 1.5px solid var(--ink); margin-top: 20px; padding: 22px 0 26px; font-size: .8125rem; color: var(--mute); }
+footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+.js .rv { opacity: 0; transform: translateY(18px); transition: opacity .7s, transform .7s; } .js .rv.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .js .rv { opacity: 1; transform: none; transition: none; } }
+@media (max-width: 900px) { .cols, .skills { grid-template-columns: 1fr; } .facts { grid-template-columns: 1fr 1fr; } .scrollhint { display: block; } }
+@media (max-width: 640px) { .intro { grid-template-columns: 1fr; gap: 20px; padding-top: 28px; } .intro .me { width: 150px; } section.wrap { padding-top: 32px; } .list li { grid-template-columns: 1fr; gap: 2px; } .card { padding: 20px; } .back .t { display: none; } }
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="index.html"><img src="avatar.svg" alt="">@oulenm</a>
+  <div class="right">
+    <div class="a11y" role="group" aria-label="Харагдах байдал"><button type="button" data-fs="-1" aria-label="Текстийг жижигрүүлэх">A−</button><button type="button" data-fs="1" aria-label="Текстийг томруулах">A+</button><button type="button" data-theme-toggle aria-label="Цайвар, бараан горим солих"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></div>
+    <a class="back" href="index.html">← <span class="t">&nbsp;Нүүр</span></a>
+  </div>
+</div></header>
+
+<main>
+<section class="wrap intro">
+  <div class="me rv"><img src="avatar.svg" alt="М.Өүлэний пиксел зураг"></div>
+  <div class="rv">
+    <div class="label">Намтар</div>
+    <h1>Мөнхбатын <span>Өүлэн</span></h1>
+    <p class="lead">Сэтгэл судлаач (МА). Сэтгэл судлалыг энгийн үгээр хүмүүст хүргэх, залуучуудын хөтөлбөр зохион байгуулах, иргэний нийгмийн ажлын чиглэлээр 2016 оноос хойш ажиллаж байна.</p>
+  </div>
+</section>
+
+<section class="wrap" style="padding-top:28px">
+  <div class="facts">
+    <div class="fact rv"><b>10 жил</b><span>ажил, сайн дурын туршлага</span></div>
+    <div class="fact rv"><b>2 зэрэг</b><span>МУИС, сэтгэл судлалын бакалавр, магистр</span></div>
+    <div class="fact rv"><b>20+</b><span>сургалт, хөтөлбөрт хамрагдсан</span></div>
+    <div class="fact rv"><b>B2</b><span>англи хэл</span></div>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="rv"><h2>Замнал</h2><p class="hand">дөрвөн голын урсгал шиг зэрэгцэн явсан ажлууд</p></div>
+  <div class="riverwrap rv"><svg class="river" viewBox="0 0 1200 826" role="img" aria-labelledby="rt rd"><title id="rt">М.Өүлэний ажлын замнал, 2016–2026</title><desc id="rd">Сэтгэл судлал, хүний эрх, медиа, боловсролын хөтөлбөрийн дөрвөн чиглэлд хийсэн ажлуудын цагийн хэлхээс.</desc><line x1="70.0" y1="40" x2="70.0" y2="786" class="grid"/><text x="70.0" y="30" class="yr">2016</text><line x1="125.7" y1="40" x2="125.7" y2="786" class="grid"/><text x="125.7" y="30" class="yr">2017</text><line x1="181.3" y1="40" x2="181.3" y2="786" class="grid"/><text x="181.3" y="30" class="yr">2018</text><line x1="236.9" y1="40" x2="236.9" y2="786" class="grid"/><text x="236.9" y="30" class="yr">2019</text><line x1="292.6" y1="40" x2="292.6" y2="786" class="grid"/><text x="292.6" y="30" class="yr">2020</text><line x1="348.2" y1="40" x2="348.2" y2="786" class="grid"/><text x="348.2" y="30" class="yr">2021</text><line x1="403.9" y1="40" x2="403.9" y2="786" class="grid"/><text x="403.9" y="30" class="yr">2022</text><line x1="459.6" y1="40" x2="459.6" y2="786" class="grid"/><text x="459.6" y="30" class="yr">2023</text><line x1="515.2" y1="40" x2="515.2" y2="786" class="grid"/><text x="515.2" y="30" class="yr">2024</text><line x1="720.1" y1="40" x2="720.1" y2="786" class="grid"/><text x="720.1" y="30" class="yr">2025</text><line x1="925.1" y1="40" x2="925.1" y2="786" class="grid"/><text x="925.1" y="30" class="yr">2026</text><line x1="1123.9" y1="40" x2="1123.9" y2="786" class="nowl"/><text x="1119.9" y="804" class="nowt">одоо</text><g class="lane"><rect x="0" y="70" width="1200" height="182" class="lbg"/><text x="16" y="90" class="lname" style="fill:var(--b)">Сэтгэл судлал, судалгаа</text><g class="ev"><line x1="109.0" y1="132" x2="320.4" y2="132" style="stroke:var(--b)" class="bar"/><circle cx="109.0" cy="132" r="6" style="fill:var(--b)" class="dot"/><text x="105.0" y="112" class="et">МУИС, бакалавр</text><text x="105.0" y="125" class="es">Сэтгэл судлал</text></g><g class="ev"><line x1="292.6" y1="184" x2="409.5" y2="184" style="stroke:var(--b)" class="bar"/><circle cx="292.6" cy="184" r="6" style="fill:var(--b)" class="dot"/><text x="288.6" y="164" class="et">Криминологичдын холбоо</text><text x="288.6" y="177" class="es">Гэрээт судлаач</text></g><g class="ev"><line x1="331.6" y1="236" x2="431.7" y2="236" style="stroke:var(--b)" class="bar"/><circle cx="331.6" cy="236" r="6" style="fill:var(--b)" class="dot"/><text x="327.6" y="216" class="et">МУИС, магистр</text><text x="327.6" y="229" class="es">Сэтгэл судлал</text></g><g class="ev"><line x1="740.6" y1="132" x2="1123.9" y2="132" style="stroke:var(--b)" class="bar"/><circle cx="740.6" cy="132" r="6" style="fill:var(--b)" class="dot"/><path d="M1121.9 126 l8 6 l-8 6" style="stroke:var(--b)" class="arr"/><text x="736.6" y="112" class="et">Залуу сэтгэл судлаачдын үүр</text><text x="736.6" y="125" class="es">Хамтран үүсгэн байгуулагч</text></g><g class="ev"><line x1="863.6" y1="184" x2="935.3" y2="184" style="stroke:var(--b)" class="bar"/><circle cx="863.6" cy="184" r="6" style="fill:var(--b)" class="dot"/><text x="859.6" y="164" class="et">Asia University, Тайвань</text><text x="859.6" y="177" class="es">Магистр · 1 семестр</text></g><g class="ev"><line x1="925.1" y1="236" x2="1048.0" y2="236" style="stroke:var(--b)" class="bar"/><circle cx="925.1" cy="236" r="6" style="fill:var(--b)" class="dot"/><text x="921.1" y="216" class="et">Эдүмониа</text><text x="921.1" y="229" class="es">Контент менежер</text></g></g><g class="lane"><rect x="0" y="262" width="1200" height="182" class="lbg"/><text x="16" y="282" class="lname" style="fill:var(--t)">Хүний эрх, иргэний нийгэм</text><g class="ev"><line x1="81.1" y1="324" x2="392.8" y2="324" style="stroke:var(--t)" class="bar"/><circle cx="81.1" cy="324" r="6" style="fill:var(--t)" class="dot"/><text x="77.1" y="304" class="et">ЛГБТ Төв</text><text x="77.1" y="317" class="es">Сайн дурын ажилтан</text></g><g class="ev"><line x1="236.9" y1="376" x2="348.2" y2="376" style="stroke:var(--t)" class="bar"/><circle cx="236.9" cy="376" r="6" style="fill:var(--t)" class="dot"/><text x="232.9" y="356" class="et">НҮБ-ын Залуучуудын зөвлөх хороо</text><text x="232.9" y="369" class="es">Гишүүн</text></g><g class="ev"><line x1="395.6" y1="428" x2="512.4" y2="428" style="stroke:var(--t)" class="bar"/><circle cx="395.6" cy="428" r="6" style="fill:var(--t)" class="dot"/><text x="391.6" y="408" class="et">ЛГБТ Төв</text><text x="391.6" y="421" class="es">Залуучуудын хөтөлбөрийн зохицуулагч</text></g><g class="ev"><line x1="515.2" y1="324" x2="699.6" y2="324" style="stroke:var(--t)" class="bar"/><circle cx="515.2" cy="324" r="6" style="fill:var(--t)" class="dot"/><text x="511.2" y="304" class="et">ЛГБТ Төв</text><text x="511.2" y="317" class="es">Дэд захирал</text></g><g class="ev"><line x1="904.6" y1="324" x2="1123.9" y2="324" style="stroke:var(--t)" class="bar"/><circle cx="904.6" cy="324" r="6" style="fill:var(--t)" class="dot"/><path d="M1121.9 318 l8 6 l-8 6" style="stroke:var(--t)" class="arr"/><text x="900.6" y="304" class="et">ЛГБТ Төв</text><text x="900.6" y="317" class="es">ТУЗ-ийн гишүүн</text></g></g><g class="lane"><rect x="0" y="454" width="1200" height="130" class="lbg"/><text x="16" y="474" class="lname" style="fill:var(--g)">Медиа, контент</text><g class="ev"><line x1="70.0" y1="516" x2="292.6" y2="516" style="stroke:var(--g)" class="bar"/><circle cx="70.0" cy="516" r="6" style="fill:var(--g)" class="dot"/><text x="66.0" y="496" class="et">Canyon төв</text><text x="66.0" y="509" class="es">Дизайн, хэвлэл, албан бичиг</text></g><g class="ev"><line x1="986.5" y1="516" x2="1123.9" y2="516" style="stroke:var(--g)" class="bar"/><circle cx="986.5" cy="516" r="6" style="fill:var(--g)" class="dot"/><path d="M1121.9 510 l8 6 l-8 6" style="stroke:var(--g)" class="arr"/><text x="982.5" y="496" class="et">@oulenm</text><text x="982.5" y="509" class="es">Дэвтэр, видео</text></g><g class="ev"><line x1="1058.3" y1="568" x2="1119.8" y2="568" style="stroke:var(--g)" class="bar"/><circle cx="1058.3" cy="568" r="6" style="fill:var(--g)" class="dot"/><text x="1054.3" y="548" class="et">Ноорог медиа</text><text x="1054.3" y="561" class="es">Копирайтер</text></g></g><g class="lane"><rect x="0" y="594" width="1200" height="182" class="lbg"/><text x="16" y="614" class="lname" style="fill:var(--sand3)">Хөтөлбөр, боловсрол</text><g class="ev"><line x1="740.6" y1="656" x2="1123.9" y2="656" style="stroke:var(--sand3)" class="bar"/><circle cx="740.6" cy="656" r="6" style="fill:var(--sand3)" class="dot"/><path d="M1121.9 650 l8 6 l-8 6" style="stroke:var(--sand3)" class="arr"/><text x="736.6" y="636" class="et">SEED хөтөлбөр</text><text x="736.6" y="649" class="es">Залуу сэтгэл судлаачдад</text></g><g class="ev"><line x1="925.1" y1="708" x2="1109.5" y2="708" style="stroke:var(--sand3)" class="bar"/><circle cx="925.1" cy="708" r="6" style="fill:var(--sand3)" class="dot"/><text x="921.1" y="688" class="et">Psychology Publishing</text><text x="921.1" y="701" class="es">Цуврал лекц · сайн дур</text></g><g class="ev"><line x1="996.8" y1="760" x2="1123.9" y2="760" style="stroke:var(--sand3)" class="bar"/><circle cx="996.8" cy="760" r="6" style="fill:var(--sand3)" class="dot"/><path d="M1121.9 754 l8 6 l-8 6" style="stroke:var(--sand3)" class="arr"/><text x="992.8" y="740" class="et">ARC Education</text><text x="992.8" y="753" class="es">Хөтөлбөрийн зохицуулагч</text></g></g></svg></div>
+  <p class="scrollhint">← хажуу тийш гүйлгэж үзээрэй →</p>
+</section>
+
+<section class="wrap">
+  <div class="cols">
+    <div class="card rv">
+      <h3>Одоо хийж буй ажил</h3>
+      <ul class="list">
+        <li><span class="when">2026.05 –</span><div><b>Хөтөлбөрийн зохицуулагч<i class="now">одоо</i></b><span>ARC Education төв · хуваарь гаргах, ментор, багш нартай зохицуулах, оролцогчдын бүртгэл</span></div></li>
+        <li><span class="when">2025.02 –</span><div><b>Хамтран үүсгэн байгуулагч<i class="now">одоо</i></b><span>Залуу сэтгэл судлаачдын хөгжлийн үүр ТББ · «SEED» хөтөлбөр, сошиал медиа, багийн удирдлага</span></div></li>
+        <li><span class="when">2025.12 –</span><div><b>ТУЗ-ийн гишүүн<i class="now">одоо</i></b><span>ЛГБТ Төв НҮТББ</span></div></li>
+        <li><span class="when">2026 –</span><div><b>@oulenm<i class="now">одоо</i></b><span>Сэтгэл судлалын дэвтэр, богино видео</span></div></li>
+      </ul>
+    </div>
+    <div class="card rv">
+      <h3>Өмнөх ажлууд</h3>
+      <ul class="list">
+        <li><span class="when">2026.09 – 12</span><div><b>Копирайтер</b><span>Ноорог медиа · залуучуудад зориулсан контент, сэтгэл судлалын булан</span></div></li>
+        <li><span class="when">2026.01 – 08</span><div><b>Контент менежер</b><span>Эдүмониа сэтгэл зүйн төв</span></div></li>
+        <li><span class="when">2024.01 – 11</span><div><b>Дэд захирал</b><span>ЛГБТ Төв · «Транс залуучуудын манлайллын хөтөлбөр», хэвлэл мэдээлэл, иргэний нийгмийг бэхжүүлэх төсөл</span></div></li>
+        <li><span class="when">2021.11 – 2023.12</span><div><b>Залуучуудын хөтөлбөрийн зохицуулагч</b><span>ЛГБТ Төв · «Монгол хүн» урлагийн үзэсгэлэн, яруу найргийн үдэш, Тэгш эрх ба бахархлын өдрүүд</span></div></li>
+        <li><span class="when">2020 – 2022</span><div><b>Гэрээт судлаач</b><span>Монголын криминологичдын холбоо</span></div></li>
+        <li><span class="when">2019 – 2021</span><div><b>Гишүүн</b><span>НҮБ-ын Залуучуудын зөвлөх хороо</span></div></li>
+        <li><span class="when">2016 – 2020</span><div><b>Компьютерийн үйлчилгээний ажилтан</b><span>«Canyon» төв · постер, гарын авлага, албан бичиг</span></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="cols">
+    <div class="card rv">
+      <h3>Боловсрол</h3>
+      <ul class="list">
+        <li><span class="when">2025</span><div><b>Asia University, Тайвань</b><span>Сэтгэл судлалын магистр · нэг семестр суралцсан</span></div></li>
+        <li><span class="when">2020 – 2022</span><div><b>МУИС, сэтгэл судлалын магистр</b><span>Залилангийн гэмт хэрэг үйлдсэн эмэгтэйчүүдийн хувь хүний онцлог</span></div></li>
+        <li><span class="when">2016 – 2020</span><div><b>МУИС, сэтгэл судлалын бакалавр</b><span>Залилангийн гэмт хэрэг үйлддэг эмэгтэйчүүдийн хувь хүний онцлог</span></div></li>
+      </ul>
+    </div>
+    <div class="card rv">
+      <h3>Сайн дурын ажил</h3>
+      <ul class="list">
+        <li><span class="when">2026</span><div><b>Psychology Publishing</b><span>Сэтгэл судлалын цуврал лекцийн зохион байгуулалт</span></div></li>
+        <li><span class="when">2020 – 2024</span><div><b>Сонгуулийн иргэний ажиглагч</b><span>2020, 2021, 2024 оны сонгуулиуд</span></div></li>
+        <li><span class="when">2019 – 2020</span><div><b>«Model UNESCO»</b><span>Сайн дурын ажилтан, дизайнер</span></div></li>
+        <li><span class="when">2016 – 2023</span><div><b>ЛГБТ Төв, Youth Lead Mongolia, VELOO сан</b><span>болон бусад байгууллагууд</span></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="rv"><h2>Ур чадвар</h2></div>
+  <div class="skills" style="margin-top:18px">
+    <div class="card rv"><h3>Хүмүүстэй</h3><ul><li>Арга хэмжээ, хөтөлбөр зохион байгуулах</li><li>Төсөл бичиж, санааг хэрэгжүүлэх</li><li>Сайн дурынхныг чадавхжуулах, менторлох</li><li>Тэвчээртэй сонсох</li></ul></div>
+    <div class="card rv"><h3>Судалгаа, бичвэр</h3><ul><li>SPSS-ээр статистик боловсруулалт</li><li>Тайлан бэлтгэх, илтгэх</li><li>Копирайтинг, контент бичих</li><li>Албан бичиг боловсруулах</li></ul></div>
+    <div class="card rv"><h3>Дижитал</h3><ul><li>Canva, Photoshop, Premiere Pro</li><li>Подкаст засварлах</li><li>ChatGPT, Claude-ээр ажлаа автоматжуулах</li><li>UX дизайны үндэс</li></ul></div>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="rv"><h2>Сургалт, хөтөлбөр</h2><p class="hand">сурсаар л явна</p></div>
+  <ul class="chips rv">
+    <li>UX Design<em>Grow with Google, 2026</em></li>
+    <li>Asian Youth Leadership Program<em>Тайванийн Ардчиллын сан, 2025</em></li>
+    <li>Социологийн зуны сургууль<em>2025</em></li>
+    <li>Залуучуудын манлайллын хөтөлбөр<em>Зориг сан, 2024</em></li>
+    <li>Women's Political Leadership<em>2024</em></li>
+    <li>«Robot card» сэтгэл зүйн зөвлөгөө<em>IDP, 2024</em></li>
+    <li>Regional Campaigners Skillshare<em>Amnesty International, Бангкок, 2023</em></li>
+    <li>Campaign Training<em>ILGA Asia, 2023</em></li>
+    <li>Хүүхэд, бэлгийн хүчирхийллийн хохирогчдод үйлчилгээ үзүүлэгчдийн сургалт<em>Хөөрхөн зүрх, 2023</em></li>
+    <li>Хипнотерапи<em>2023</em></li>
+    <li>Хүний эрхийн сургагч багш<em>ХЭҮК, 2023</em></li>
+    <li>Сайн дурынхны менежмент<em>2022</em></li>
+    <li>SASA!<em>МОНФЕМНЕТ, 2022</em></li>
+    <li>Эмэгтэйчүүдийг чадавхжуулах хөтөлбөр<em>Хэвлэлийн хүрээлэн, 2021</em></li>
+    <li>«OH card» сэтгэл засал<em>2021</em></li>
+    <li>Gender Lab bootcamp<em>Монголын Эмэгтэйчүүдийн Сан, 2020</em></li>
+    <li>Хууль зүйн хөтөч<em>2018</em></li>
+    <li>Залуу манлайлагчид<em>2018</em></li>
+    <li>Оюутан судлаач<em>Хэрэглээний сэтгэл судлалын хүрээлэн, 2017</em></li>
+  </ul>
+</section>
+
+<section class="wrap">
+  <div class="cta rv"><a class="btn" href="mailto:contact.oulenm@gmail.com">Холбоо барих</a><a class="btn" style="background:transparent;color:var(--ink)" href="index.html#shelf">Миний дэвтрүүд →</a></div>
+</section>
+</main>
+<footer><div class="wrap"><span>© 2026 М.Өүлэн</span><span><a href="https://www.instagram.com/oulenm/" target="_blank" rel="noopener">Instagram</a> · <a href="mailto:contact.oulenm@gmail.com">contact.oulenm@gmail.com</a></span></div></footer>
+<script src="a11y.js"></script>
+<script>(function(){var els=document.querySelectorAll('.rv');if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{rootMargin:'0px 0px -6% 0px'});els.forEach(function(e){io.observe(e)});})();</script>
+</body>
+</html>
