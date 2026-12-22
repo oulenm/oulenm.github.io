@@ -46,6 +46,15 @@ footer button:hover { background: #fff; }
 .side { position: absolute; top: 50%; transform: translateY(-50%); width: 40px; height: 64px; border: 0; border-radius: 12px; background: rgba(255,255,255,.5); font-size: 26px; color: var(--ink); cursor: pointer; z-index: 5; }
 .side:hover { background: #fff; }
 .side.l { left: 8px; } .side.r { right: 8px; }
+/* Тодруулагч үзэг */
+.hb.mk[aria-pressed="true"] { background: #FFE08A; border-color: #E8C65A; font-weight: 700; }
+.hb.mk[aria-pressed="true"] .t { display: inline !important; }
+body.marking main { touch-action: none; }
+body.marking .textLayer span { cursor: crosshair; }
+body.marking .textLayer ::selection { background: rgba(255,214,102,.75); }
+body.marking .side { display: none; }
+#markhint { position: fixed; left: 50%; top: calc(56px + env(safe-area-inset-top)); transform: translateX(-50%); background: #FFE08A; color: var(--ink); font-size: 13.5px; padding: 8px 14px; border-radius: 99px; z-index: 20; display: none; box-shadow: 0 6px 18px rgba(0,0,0,.12); max-width: calc(100% - 24px); text-align: center; }
+body.marking #markhint { display: block; }
 /* Тодруулах цэс */
 #selbar { position: fixed; z-index: 30; display: none; gap: 4px; background: var(--ink); padding: 5px; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,.25); transform: translate(-50%, -100%); }
 #selbar.on { display: flex; }
@@ -100,6 +109,7 @@ footer button:hover { background: #fff; }
   <a class="hb" href="index.html">← <span class="t">Буцах</span></a>
   <div class="title">Гэрээсээ авч явсан зүйлс</div>
   <div class="tools">
+    <button class="hb mk" id="markBtn" type="button" aria-pressed="false" title="Тодруулагч үзэг">🖍 <span class="t">Тодруулах</span></button>
     <button class="hb" id="notesBtn" type="button" title="Миний тэмдэглэлүүд">📝 <span class="t">Тэмдэглэл</span> <span class="badge" id="ncount">0</span></button>
     <button class="hb" id="zoomBtn" type="button" title="Хуудсыг томруулж харах">🔍 <span class="t">Томруулах</span></button>
     <a class="hb" href="index.html#coffee" title="PDF татах">⬇ <span class="t">PDF</span></a>
@@ -135,6 +145,7 @@ footer button:hover { background: #fff; }
 <div id="zoom"><img alt=""></div>
 <button class="hb" id="zoomclose" type="button">✕ Хаах</button>
 <div class="toast" id="toast"></div>
+<div id="markhint">Тодруулах мөрөө хуруугаараа зурж гараарай</div>
 
 <script src="pdf.min.js"></script>
 <script src="page-flip.browser.js"></script>
@@ -165,7 +176,7 @@ footer button:hover { background: #fff; }
   // Хуудсууд
   var pages = [];
   for (var i = 0; i < N; i++) {
-    var d = document.createElement('div'); d.className = 'page'; d.setAttribute('data-density', 'hard'); d.setAttribute('data-i', i);
+    var d = document.createElement('div'); d.className = 'page'; d.setAttribute('data-density', (i === 0 || i === N - 1) ? 'hard' : 'soft'); d.setAttribute('data-i', i);
     var inner = document.createElement('div'); inner.className = 'inner';
     inner.style.cssText = 'left:' + (-CX * s) + 'px;top:' + (-CY * s) + 'px;width:' + (PW * s) + 'px;height:' + (PH * s) + 'px;';
     inner.innerHTML = '<div class="loading">' + (i + 1) + '-р хуудас ачаалж байна…</div><div class="hlLayer"></div>';
@@ -175,7 +186,7 @@ footer button:hover { background: #fff; }
   var start = 0, q = /[?&]p=(\d+)/.exec(location.search);
   if (q) start = Math.min(N - 1, Math.max(0, +q[1] - 1)); else if (store('readPage')) start = Math.min(N - 1, Math.max(0, +store('readPage')));
 
-  var pf = new St.PageFlip(book, { width: pw, height: ph, size: 'fixed', showCover: true, usePortrait: !landscape, useMouseEvents: false, maxShadowOpacity: 0.3, flippingTime: 700, startPage: start, autoSize: false, drawShadow: true });
+  var pf = new St.PageFlip(book, { width: pw, height: ph, size: 'fixed', showCover: true, usePortrait: !landscape, useMouseEvents: false, maxShadowOpacity: 0.5, flippingTime: 900, startPage: start, autoSize: false, drawShadow: true });
   pf.loadFromHTML(book.querySelectorAll('.page'));
 
   // PDF ачаалах, хуудсыг тод зурах
@@ -222,8 +233,8 @@ footer button:hover { background: #fff; }
     if (e.key === 'ArrowRight') next(); if (e.key === 'ArrowLeft') prev();
   });
   // Шударч эргүүлэх (текст сонгоогүй үед)
-  var ts = null;
-  main.addEventListener('touchstart', function (e) { if (e.touches.length === 1) ts = { x: e.touches[0].clientX, y: e.touches[0].clientY, t: Date.now() }; else ts = null; }, { passive: true });
+  var ts = null, marking = false;
+  main.addEventListener('touchstart', function (e) { if (marking) { ts = null; return; } if (e.touches.length === 1) ts = { x: e.touches[0].clientX, y: e.touches[0].clientY, t: Date.now() }; else ts = null; }, { passive: true });
   main.addEventListener('touchend', function (e) {
     if (!ts) return; var t = e.changedTouches[0], dx = t.clientX - ts.x, dy = Math.abs(t.clientY - ts.y);
     var sel = window.getSelection(); var hasSel = sel && !sel.isCollapsed && sel.toString().trim();
@@ -285,9 +296,11 @@ footer button:hover { background: #fff; }
   }
 
   function hideBar() { bar.classList.remove('on'); cur = null; }
-  function readSel() {
-    var sel = window.getSelection(); if (!sel || sel.isCollapsed || !sel.rangeCount) return null;
-    var r = sel.getRangeAt(0), txt = sel.toString().replace(/\s+/g, ' ').trim(); if (txt.length < 2) return null;
+  function readSel(rr) {
+    var r, txt;
+    if (rr) { r = rr; txt = rr.toString().replace(/\s+/g, ' ').trim(); }
+    else { var sel = window.getSelection(); if (!sel || sel.isCollapsed || !sel.rangeCount) return null; r = sel.getRangeAt(0); txt = sel.toString().replace(/\s+/g, ' ').trim(); }
+    if (txt.length < 2) return null;
     var tl = (r.startContainer.nodeType === 3 ? r.startContainer.parentNode : r.startContainer).closest && (r.startContainer.nodeType === 3 ? r.startContainer.parentNode : r.startContainer).closest('.textLayer');
     if (!tl) return null;
     var pageEl = tl.closest('.page'); var i = +pageEl.getAttribute('data-i');
@@ -303,7 +316,7 @@ footer button:hover { background: #fff; }
     var x = Math.min(window.innerWidth - 110, Math.max(110, c.rect.left + c.rect.width / 2)), y = Math.max(60, c.rect.top - 8);
     bar.style.left = x + 'px'; bar.style.top = y + 'px';
   }
-  var selT; document.addEventListener('selectionchange', function () { clearTimeout(selT); selT = setTimeout(showBar, 350); });
+  var selT; document.addEventListener('selectionchange', function () { if (marking) return; clearTimeout(selT); selT = setTimeout(showBar, 350); });
   bar.addEventListener('mousedown', function (e) { e.preventDefault(); });
   function addHL(note) {
     if (!cur) return null;
@@ -321,6 +334,53 @@ footer button:hover { background: #fff; }
     dlg.classList.remove('on'); editing = null; pending = null;
   };
 
+  // Тодруулагч үзэг: товчийг асаагаад текст дээгүүр хуруугаараа зурна
+  var markBtn = document.getElementById('markBtn'), anchor = null, mr = null;
+  function caretAt(x, y) {
+    var r = null;
+    if (document.caretRangeFromPoint) r = document.caretRangeFromPoint(x, y);
+    else if (document.caretPositionFromPoint) { var p = document.caretPositionFromPoint(x, y); if (p) { r = document.createRange(); r.setStart(p.offsetNode, p.offset); } }
+    if (!r) return null;
+    var n = r.startContainer, el = n.nodeType === 3 ? n.parentNode : n;
+    if (!el.closest || !el.closest('.textLayer')) {
+      // хуруу мөрийн хооронд байвал хамгийн ойрын үгийг авна
+      var hit = document.elementsFromPoint ? document.elementsFromPoint(x, y) : [];
+      var tl = null; for (var k = 0; k < hit.length; k++) { if (hit[k].classList && hit[k].classList.contains('textLayer')) { tl = hit[k]; break; } if (hit[k].closest && hit[k].closest('.inner')) { tl = hit[k].closest('.inner').querySelector('.textLayer'); break; } }
+      if (!tl) return null;
+      var best = null, bd = 1e9; [].forEach.call(tl.querySelectorAll('span'), function (sp) { if (!sp.firstChild || sp.firstChild.nodeType !== 3) return; var b = sp.getBoundingClientRect(); if (!b.width) return; var dy = y < b.top ? b.top - y : (y > b.bottom ? y - b.bottom : 0), dx = x < b.left ? b.left - x : (x > b.right ? x - b.right : 0), d = dy * 3 + dx; if (d < bd) { bd = d; best = { sp: sp, b: b }; } });
+      if (!best || bd > 60) return null;
+      var tn = best.sp.firstChild, rr = document.createRange(), frac = Math.max(0, Math.min(1, (x - best.b.left) / best.b.width));
+      rr.setStart(tn, Math.round(frac * tn.length)); return rr;
+    }
+    return r;
+  }
+  function setMarking(on) {
+    marking = on; document.body.classList.toggle('marking', on); markBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    hideBar(); try { window.getSelection().removeAllRanges(); } catch (e) {}
+  }
+  markBtn.onclick = function () { setMarking(!marking); };
+  function inMark(e) { return marking && e.target.closest && e.target.closest('#book'); }
+  book.addEventListener('pointerdown', function (e) {
+    if (!inMark(e)) return; e.preventDefault();
+    var c = caretAt(e.clientX, e.clientY); if (!c) return;
+    anchor = c; mr = null; try { book.setPointerCapture(e.pointerId); } catch (x) {}
+  });
+  book.addEventListener('pointermove', function (e) {
+    if (!anchor || !marking) return; e.preventDefault();
+    var c = caretAt(e.clientX, e.clientY); if (!c) return;
+    var r = document.createRange();
+    if (anchor.compareBoundaryPoints(Range.START_TO_START, c) <= 0) { r.setStart(anchor.startContainer, anchor.startOffset); r.setEnd(c.startContainer, c.startOffset); }
+    else { r.setStart(c.startContainer, c.startOffset); r.setEnd(anchor.startContainer, anchor.startOffset); }
+    mr = r; var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+  });
+  function endMark() {
+    if (!anchor) return; anchor = null;
+    var r = mr; mr = null; if (!r) return;
+    var c = readSel(r); try { window.getSelection().removeAllRanges(); } catch (e) {}
+    if (!c) return; cur = c; addHL(); toast('Тодрууллаа ✓ Тэмдэглэл нэмэх бол 📝 дээр дараарай');
+  }
+  book.addEventListener('pointerup', endMark); book.addEventListener('pointercancel', endMark);
+
   // Самбар
   var panel = document.getElementById('panel'), shade = document.getElementById('shade'), list = document.getElementById('nlist');
   function openPanel() { renderList(); panel.classList.add('on'); shade.classList.add('on'); }
@@ -328,7 +388,7 @@ footer button:hover { background: #fff; }
   document.getElementById('notesBtn').onclick = openPanel; document.getElementById('pclose').onclick = closePanel; shade.onclick = closePanel;
   function renderList() {
     list.innerHTML = '';
-    if (!HL.length) { list.innerHTML = '<div class="empty">Одоохондоо тэмдэглэл алга.<br>Хуудсан дээрх текстээ хулганаар чирж эсвэл утсан дээр удаан дарж сонгоод «Тодруулах» эсвэл «Тэмдэглэл»-ийг дараарай.</div>'; return; }
+    if (!HL.length) { list.innerHTML = '<div class="empty">Одоохондоо тэмдэглэл алга.<br>Дээрх 🖍 товчийг дараад хүссэн мөрөө хуруугаараа зурж тодруулаарай. Компьютер дээр текстээ хулганаар сонгож бас болно.</div>'; return; }
     HL.slice().sort(function (x, y) { return x.p - y.p || x.a - y.a; }).forEach(function (h) {
       var el = document.createElement('div'); el.className = 'note';
       var qd = document.createElement('div'); qd.className = 'q'; qd.textContent = '“' + h.t + '”'; qd.onclick = function () { closePanel(); pf.turnToPage(h.p); update(h.p); };
@@ -361,7 +421,7 @@ footer button:hover { background: #fff; }
   };
   document.getElementById('zoomclose').onclick = function () { zoom.classList.remove('on'); };
 
-  if (!store('readHint')) { setTimeout(function () { toast('Текст сонгож тодруулах, тэмдэглэл нэмэх боломжтой ✎'); }, 1200); store('readHint', '1'); }
+  if (!store('readHint')) { setTimeout(function () { toast('🖍 товчийг дараад мөрөө хуруугаараа зурж тодруулаарай'); }, 1200); store('readHint', '1'); }
 
   var lw = window.innerWidth, timer;
   window.addEventListener('resize', function () {
