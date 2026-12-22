@@ -343,7 +343,7 @@ footer button:hover { background: #fff; }
     });
   }
   document.getElementById('copyAll').onclick = function () {
-    var txt = HL.slice().sort(function (x, y) { return x.p - y.p || x.a - y.a; }).map(function (h) { return '[' + (h.p + 1) + '-р хуудас] “' + h.t + '”' + (h.n ? '\n— ' + h.n : ''); }).join('\n\n');
+    var txt = HL.slice().sort(function (x, y) { return x.p - y.p || x.a - y.a; }).map(function (h) { return '[' + (h.p + 1) + '-р хуудас] “' + h.t + '”' + (h.n ? '\nТэмдэглэл: ' + h.n : ''); }).join('\n\n');
     if (!txt) { toast('Хуулах тэмдэглэл алга'); return; }
     function ok() { toast('Тэмдэглэлүүд хуулагдлаа ✓'); }
     try { navigator.clipboard.writeText('Гэрээсээ авч явсан зүйлс - миний тэмдэглэл\n\n' + txt).then(ok, function () {}); } catch (e) {}
