@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Гэрээсээ авч явсан зүйлс · Онлайнаар унших</title>
+<meta name="description" content="«Гэрээсээ авч явсан зүйлс» дэвтрийг ном шиг эргүүлж уншаарай.">
+<meta property="og:image" content="https://oulenm.github.io/cover.jpg">
+<style>
+@font-face { font-family: "Google Sans"; src: url(GoogleSans-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Google Sans"; src: url(GoogleSans-700.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+:root { --ink: #3E332B; --soft: #8A7766; --terra: #B8664A; --paper: #FBF6EE; --bg: #EDE3D6; --line: #DCCBB8; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { background: var(--bg); color: var(--ink); font: 15px/1.4 "Google Sans", Arial, sans-serif; display: flex; flex-direction: column; overflow: hidden; -webkit-tap-highlight-color: transparent; }
+header, footer { flex: none; display: flex; align-items: center; gap: 10px; padding: 8px 14px; }
+header { justify-content: space-between; padding-top: max(8px, env(safe-area-inset-top)); }
+header a, header button, footer button { color: var(--ink); text-decoration: none; background: rgba(255,255,255,.55); border: 1px solid var(--line); border-radius: 99px; padding: 7px 13px; font: inherit; font-size: 14px; cursor: pointer; white-space: nowrap; }
+header a:hover, header button:hover, footer button:hover { background: #fff; }
+.title { font-weight: 700; font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; text-align: center; flex: 1; }
+.tools { display: flex; gap: 8px; }
+main { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 4px 8px; }
+#book { margin: 0 auto; }
+.page { background: var(--paper); overflow: hidden; }
+.page img { width: 100%; height: 100%; display: block; object-fit: cover; opacity: 0; transition: opacity .25s; }
+.page img.ok { opacity: 1; }
+footer { justify-content: center; padding-bottom: max(10px, env(safe-area-inset-bottom)); }
+footer button { width: 44px; height: 40px; padding: 0; font-size: 20px; line-height: 1; }
+#range { flex: 1; max-width: 420px; accent-color: var(--terra); }
+#count { font-size: 14px; color: var(--soft); min-width: 64px; text-align: center; font-variant-numeric: tabular-nums; }
+.hint { position: fixed; left: 50%; bottom: 70px; transform: translateX(-50%); background: rgba(62,51,43,.85); color: #fff; padding: 8px 14px; border-radius: 99px; font-size: 13px; pointer-events: none; transition: opacity .6s; z-index: 5; }
+#zoom { position: fixed; inset: 0; background: rgba(40,32,26,.94); z-index: 10; display: none; overflow: auto; -webkit-overflow-scrolling: touch; }
+#zoom.on { display: block; }
+#zoom img { display: block; width: min(1000px, 170vw); max-width: none; margin: 56px auto 24px; box-shadow: 0 10px 40px rgba(0,0,0,.4); }
+#zoomclose { position: fixed; top: max(10px, env(safe-area-inset-top)); right: 12px; z-index: 11; background: #fff; border: 0; border-radius: 99px; padding: 9px 16px; font: inherit; font-weight: 700; cursor: pointer; display: none; }
+#zoom.on + #zoomclose { display: block; }
+@media (max-width: 560px) {
+  .title { display: none; }
+  header a, header button { padding: 7px 11px; font-size: 13px; }
+}
+</style>
+</head>
+<body>
+<header>
+  <a href="index.html">← Буцах</a>
+  <div class="title">Гэрээсээ авч явсан зүйлс</div>
+  <div class="tools">
+    <button id="zoomBtn" type="button" title="Хуудсыг томруулж харах">🔍 Томруулах</button>
+    <a href="gereesee-avch-yavsan-zuils.pdf" download="Гэрээсээ авч явсан зүйлс.pdf" title="PDF татах">⬇ PDF</a>
+  </div>
+</header>
+<main><div id="book"></div></main>
+<footer>
+  <button id="prev" type="button" aria-label="Өмнөх хуудас">‹</button>
+  <input id="range" type="range" min="1" max="88" value="1" aria-label="Хуудас сонгох">
+  <span id="count">1 / 88</span>
+  <button id="next" type="button" aria-label="Дараагийн хуудас">›</button>
+</footer>
+<div class="hint" id="hint">Хуудасны булангаас чирж эсвэл товшиж эргүүлээрэй</div>
+<div id="zoom"><img alt=""></div>
+<button id="zoomclose" type="button">✕ Хаах</button>
+
+<script src="page-flip.browser.js"></script>
+<script>
+(function () {
+  var N = 88, W = 656, H = 1010;
+  var book = document.getElementById('book'), main = document.querySelector('main');
+  var range = document.getElementById('range'), count = document.getElementById('count');
+  function src(i) { return 'pg/' + (i < 9 ? '0' : '') + (i + 1) + '.jpg'; }
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+
+  for (var i = 0; i < N; i++) {
+    var d = document.createElement('div'); d.className = 'page';
+    if (i === 0 || i === N - 1) d.setAttribute('data-density', 'hard');
+    var im = document.createElement('img'); im.alt = (i + 1) + '-р хуудас'; im.setAttribute('data-src', src(i));
+    im.onload = function () { this.classList.add('ok'); };
+    d.appendChild(im); book.appendChild(d);
+  }
+  var pages = book.querySelectorAll('.page');
+  function load(c) {
+    for (var j = Math.max(0, c - 3); j <= Math.min(N - 1, c + 5); j++) {
+      var im = pages[j].querySelector('img');
+      if (!im.src) im.src = im.getAttribute('data-src');
+    }
+  }
+
+  // Дэлгэцэнд багтах хэмжээг тооцоолох
+  var aw = main.clientWidth - 16, ah = main.clientHeight - 8;
+  var landscape = aw > ah * 1.05 && aw >= 700;
+  var pw = Math.min(W, ah * W / H, landscape ? aw / 2 : aw);
+  pw = Math.max(200, Math.floor(pw)); var ph = Math.floor(pw * H / W);
+  book.style.width = (landscape ? pw * 2 : pw) + 'px';
+  book.style.height = ph + 'px';
+
+  var start = 0, q = /[?&]p=(\d+)/.exec(location.search);
+  if (q) start = Math.min(N - 1, Math.max(0, +q[1] - 1));
+  else if (store('readPage')) start = Math.min(N - 1, Math.max(0, +store('readPage')));
+  load(start);
+
+  var pf = new St.PageFlip(book, {
+    width: pw, height: ph, size: 'fixed', showCover: true, usePortrait: !landscape,
+    maxShadowOpacity: 0.35, flippingTime: 650, mobileScrollSupport: false, startPage: start, autoSize: false
+  });
+  pf.loadFromHTML(pages);
+
+  function update(c) {
+    load(c); range.value = c + 1;
+    var shown = (landscape && c > 0 && c < N - 1) ? (c + 1) + '-' + Math.min(N, c + 2) : String(c + 1);
+    count.textContent = shown + ' / ' + N;
+    store('readPage', c);
+  }
+  update(pf.getCurrentPageIndex());
+  pf.on('flip', function (e) { update(e.data); });
+
+  document.getElementById('prev').onclick = function () { pf.flipPrev(); };
+  document.getElementById('next').onclick = function () { pf.flipNext(); };
+  range.oninput = function () { count.textContent = range.value + ' / ' + N; };
+  range.onchange = function () { pf.turnToPage(range.value - 1); update(range.value - 1); };
+  document.addEventListener('keydown', function (e) {
+    if (zoom.classList.contains('on')) { if (e.key === 'Escape') closeZoom(); return; }
+    if (e.key === 'ArrowRight') pf.flipNext();
+    if (e.key === 'ArrowLeft') pf.flipPrev();
+  });
+
+  // Томруулах
+  var zoom = document.getElementById('zoom'), zimg = zoom.querySelector('img');
+  function closeZoom() { zoom.classList.remove('on'); }
+  document.getElementById('zoomBtn').onclick = function () {
+    zimg.src = src(pf.getCurrentPageIndex()); zoom.scrollTop = 0; zoom.classList.add('on');
+  };
+  document.getElementById('zoomclose').onclick = closeZoom;
+
+  // Анх орж ирэхэд зааврыг түр харуулах
+  var hint = document.getElementById('hint');
+  setTimeout(function () { hint.style.opacity = 0; }, 3500);
+
+  // Дэлгэцийн хэмжээ мэдэгдэхүйц өөрчлөгдвөл дахин зохицуулах
+  var lw = window.innerWidth, timer;
+  window.addEventListener('resize', function () {
+    clearTimeout(timer);
+    timer = setTimeout(function () {
+      if (Math.abs(window.innerWidth - lw) < 60) return;
+      location.replace('read.html?p=' + (pf.getCurrentPageIndex() + 1));
+    }, 400);
+  });
+})();
+</script>
+</body>
+</html>
