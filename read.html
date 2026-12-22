@@ -10,7 +10,7 @@
 <style>
 @font-face { font-family: "Google Sans"; src: url(GoogleSans-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Google Sans"; src: url(GoogleSans-700.woff2) format("woff2"); font-weight: 700; font-display: swap; }
-:root { --ink: #3E332B; --soft: #8A7766; --terra: #B8664A; --paper: #FBF6EE; --bg: #EDE3D6; --line: #DCCBB8; --hl: rgba(255, 214, 102, .55); }
+:root { --ink: #3E332B; --soft: #8A7766; --terra: #B8664A; --paper: #FBF6EE; --bg: #EDE3D6; --line: #DCCBB8; --hl: #FFE08A; }
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; }
 body { background: var(--bg); color: var(--ink); font: 15px/1.4 "Google Sans", Arial, sans-serif; display: flex; flex-direction: column; overflow: hidden; -webkit-tap-highlight-color: transparent; }
@@ -24,10 +24,10 @@ header { justify-content: space-between; padding-top: max(8px, env(safe-area-ins
 main { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 4px 6px; position: relative; }
 #book { margin: 0 auto; }
 .page { background: var(--paper); overflow: hidden; }
-.inner { position: absolute; }
-.inner img.pimg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; }
-.hlLayer { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
-.hlLayer div { position: absolute; background: var(--hl); border-radius: 2px; mix-blend-mode: multiply; }
+.inner { position: absolute; isolation: isolate; background: #fff; }
+.inner img.pimg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; z-index: 1; mix-blend-mode: multiply; }
+.hlLayer { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+.hlLayer div { position: absolute; background: var(--hl); border-radius: 3px; }
 .hlLayer .pin { background: var(--terra); width: 16px; height: 16px; border-radius: 50%; mix-blend-mode: normal; color: #fff; font-size: 10px; display: grid; place-items: center; }
 .loading { position: absolute; inset: 0; display: grid; place-items: center; color: var(--soft); font-size: 13px; }
 /* pdf.js text layer */
@@ -251,7 +251,11 @@ footer button:hover { background: #fff; }
   function drawHL(i) {
     var lay = pages[i].querySelector('.hlLayer'); if (!lay) return; lay.innerHTML = '';
     HL.filter(function (h) { return h.p === i && h.r; }).forEach(function (h) {
-      h.r.forEach(function (R) {
+      // Мөр бүрийг текстийн өндөрт тааруулж, дараагийн мөртэй давхцуулахгүй
+      var rs = h.r.map(function (R) { var hh = R[3]; return [R[0] - 1, R[1] + hh * 0.1, R[2] + 2, hh * 0.86]; });
+      rs.sort(function (p, q) { return p[1] - q[1]; });
+      for (var k = 0; k + 1 < rs.length; k++) { var gap = rs[k + 1][1] - (rs[k][1] + rs[k][3]); if (gap < 1) { var mid = (rs[k][1] + rs[k][3] + rs[k + 1][1]) / 2; rs[k][3] = mid - 0.5 - rs[k][1]; var b = rs[k + 1][1] + rs[k + 1][3]; rs[k + 1][1] = mid + 0.5; rs[k + 1][3] = b - rs[k + 1][1]; } }
+      rs.forEach(function (R) {
         var dv = document.createElement('div');
         dv.style.cssText = 'left:' + R[0] * s + 'px;top:' + R[1] * s + 'px;width:' + R[2] * s + 'px;height:' + R[3] * s + 'px';
         lay.appendChild(dv);
