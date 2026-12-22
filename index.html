@@ -183,9 +183,13 @@ footer { margin-top: 20px !important; }
 .coffee .big { color: var(--t); }
 .coffee .it { margin: 10px 0 14px; }
 .coffee p.t { color: var(--mute); margin: 0 0 14px; }
-.receipt { position: relative; background: var(--paper2); padding: 34px 30px 30px; font-family: var(--mono); font-size: 14.5px; filter: drop-shadow(0 14px 26px rgba(31,26,23,.16)); -webkit-mask: radial-gradient(circle 7px at 10px 0, transparent 97%, #000) top left / 20px 51% repeat-x, radial-gradient(circle 7px at 10px 100%, transparent 97%, #000) bottom left / 20px 51% repeat-x; mask: radial-gradient(circle 7px at 10px 0, transparent 97%, #000) top left / 20px 51% repeat-x, radial-gradient(circle 7px at 10px 100%, transparent 97%, #000) bottom left / 20px 51% repeat-x; }
+.receipt { --mono: "IBM Plex Mono", ui-monospace, monospace; position: relative; background: var(--paper2); padding: 34px 30px 30px; font-family: var(--mono); font-size: 14.5px; filter: drop-shadow(0 14px 26px rgba(31,26,23,.16)); -webkit-mask: radial-gradient(circle 7px at 10px 0, transparent 97%, #000) top left / 20px 51% repeat-x, radial-gradient(circle 7px at 10px 100%, transparent 97%, #000) bottom left / 20px 51% repeat-x; mask: radial-gradient(circle 7px at 10px 0, transparent 97%, #000) top left / 20px 51% repeat-x, radial-gradient(circle 7px at 10px 100%, transparent 97%, #000) bottom left / 20px 51% repeat-x; }
 .receipt .rh { text-align: center; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
-.receipt .rh .cup { font-size: 34px; display: block; margin-bottom: 4px; letter-spacing: 0; }
+.receipt .rh .cup { display: block; width: 64px; height: 64px; margin: -6px auto 6px; overflow: visible; }
+.cup .steam path { stroke-dasharray: 30; opacity: 0; animation: steam 3.2s ease-in-out infinite; }
+.cup .steam .s2 { animation-delay: 1s; } .cup .steam .s3 { animation-delay: 2s; }
+@keyframes steam { 0% { opacity: 0; stroke-dashoffset: 30; transform: translateY(6px); } 30% { opacity: .9; } 70% { opacity: .6; } 100% { opacity: 0; stroke-dashoffset: -30; transform: translateY(-8px); } }
+@media (prefers-reduced-motion: reduce) { .cup .steam path { animation: none; opacity: .8; stroke-dasharray: none; } }
 .receipt .sm { text-align: center; color: var(--mute); font-size: 12px; margin-top: 4px; }
 .receipt hr { border: 0; border-top: 2px dashed rgba(31,26,23,.35); margin: 18px 0; }
 .rrow { display: flex; align-items: center; gap: 10px; padding: 6px 0; }
@@ -431,7 +435,7 @@ footer a { color: var(--ink); }
     <p class="after" data-t="coffee_after">Санхүүгээр дэмжих боломжгүй бол дэвтрийг хэрэгтэй хүнд нь дамжуулж, сэтгэгдлээ бичээрэй. Энэ нь ч бас надад маш том дэмжлэг болно.</p>
   </div>
   <div class="receipt rv">
-    <div class="rh"><span class="cup">☕</span>Кофены тасалбар</div>
+    <div class="rh"><svg class="cup" viewBox="0 0 80 80" aria-hidden="true"><g class="steam" fill="none" stroke="#1F1A17" stroke-width="2.4" stroke-linecap="round"><path class="s1" d="M30 30 C 24 24, 36 18, 30 10"/><path class="s2" d="M40 30 C 34 22, 46 16, 40 6"/><path class="s3" d="M50 30 C 44 24, 56 18, 50 10"/></g><path d="M18 38 H58 V52 C58 62 50 68 38 68 C26 68 18 62 18 52 Z" fill="#E2683C" stroke="#1F1A17" stroke-width="2.4" stroke-linejoin="round"/><path d="M58 42 C 68 42, 68 56, 57 56" fill="none" stroke="#1F1A17" stroke-width="2.4"/><path d="M12 72 H64" stroke="#1F1A17" stroke-width="2.4" stroke-linecap="round"/><path d="M24 44 C 26 52, 30 58, 36 60" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".45"/></svg>Кофены тасалбар</div>
     <div class="sm">@oulenm · №001</div>
     <hr>
     <div class="rrow"><div class="i"><span class="k" data-t="bank_name">Хаан банк · М.Өүлэн</span><span class="v" data-t="bank_account">690005005059414101</span></div>
