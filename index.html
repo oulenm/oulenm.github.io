@@ -7,7 +7,7 @@
 <meta name="description" content="Сэтгэл зүйн өөртэйгөө ажиллах бяцхан дэвтрүүд. Үнэгүй уншиж, хэрэгтэй хүнтэйгээ хуваалцаж болно.">
 <meta property="og:title" content="Гэрээсээ авч явсан зүйлс · @oulenm">
 <meta property="og:description" content="Эцэг эх, гэр бүлийнхээ харилцааг хамтдаа ойлгох, өөртэйгөө ажиллах бяцхан дэвтэр. Үнэгүй PDF.">
-<meta property="og:image" content="https://alexanduulen.github.io/cover.jpg">
+<meta property="og:image" content="https://oulenm.github.io/cover.jpg">
 <meta property="og:type" content="website">
 <style>
 @font-face { font-family: "Google Sans"; src: url(GoogleSans-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
@@ -81,6 +81,22 @@ section > .wrap > h2 { font-size: 26px; margin: 0 0 22px; text-align: center; }
 footer { border-top: 1px solid var(--line); padding: 26px 0 40px; color: var(--soft); font-size: 14px; text-align: center; }
 footer a { color: var(--soft); }
 
+
+.comments .wrap2 { max-width: 720px; margin: 0 auto; }
+.cform { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px; margin-bottom: 22px; }
+.cform label { display: block; font-size: 14px; color: var(--soft); margin: 0 0 4px; }
+.cform input, .cform textarea { width: 100%; font: inherit; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin-bottom: 12px; }
+.cform textarea { min-height: 110px; resize: vertical; }
+.cform input:focus, .cform textarea:focus { outline: 2px solid var(--peach); border-color: var(--terra); }
+.cform .row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.cform .msg { font-size: 15px; color: var(--terra); }
+.clist { list-style: none; margin: 0; padding: 0; }
+.clist li { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; margin-bottom: 12px; }
+.clist .who { font-family: "Google Sans", Arial, sans-serif; font-weight: 700; font-size: 15px; }
+.clist .when { color: var(--soft); font-size: 13px; margin-left: 8px; }
+.clist p { margin: 6px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.cempty { text-align: center; color: var(--soft); }
+
 @media (max-width: 760px) {
   body { font-size: 16px; }
   nav .links a { margin-left: 12px; font-size: 14px; }
@@ -97,7 +113,7 @@ footer a { color: var(--soft); }
 
 <nav><div class="wrap">
   <a class="logo" href="#">@oulenm</a>
-  <div class="links"><a href="#books">Дэвтрүүд</a><a href="#coffee">Кофе</a><a href="#about">Миний тухай</a></div>
+  <div class="links"><a href="#books">Дэвтрүүд</a><a href="#coffee">Кофе</a><a href="#comments">Сэтгэгдэл</a><a href="#about">Миний тухай</a></div>
 </div></nav>
 
 <header class="hero">
@@ -160,6 +176,24 @@ footer a { color: var(--soft); }
     <p class="small" data-t="coffee_after">Санхүүгээр дэмжих боломжгүй бол дэвтрийг хэрэгтэй хүнд нь дамжуулж, сэтгэгдлээ бичээрэй. Энэ нь ч бас надад маш том дэмжлэг болно.</p>
   </div>
 </div></section>
+
+
+<section id="comments" class="comments"><div class="wrap"><div class="wrap2">
+  <h2 data-t="comments_title">Сэтгэгдэл</h2>
+  <form class="cform" id="cform">
+    <label for="cname" data-t="comments_name_label">Нэр (заавал биш)</label>
+    <input id="cname" name="name" maxlength="60" autocomplete="nickname">
+    <label for="ctext" data-t="comments_text_label">Сэтгэгдэл</label>
+    <textarea id="ctext" name="text" maxlength="1500" required></textarea>
+    <div class="row">
+      <button class="btn" type="submit" data-t="comments_button">Илгээх</button>
+      <span class="msg" id="cmsg" aria-live="polite"></span>
+    </div>
+    <p class="small" data-t="comments_rules">Хувийн мэдээлэл (утас, хаяг) бүү бичээрэй. Доромжилсон, зар сурталчилгааны агуулгатай сэтгэгдэл вэб дээр гарахгүй.</p>
+  </form>
+  <ul class="clist" id="clist"></ul>
+  <p class="cempty" id="cempty" data-t="comments_empty">Одоохондоо сэтгэгдэл алга. Анхны сэтгэгдлийг чи бичээрэй.</p>
+</div></div></section>
 
 <section id="about"><div class="wrap about">
   <div class="box">
@@ -225,6 +259,61 @@ document.querySelectorAll('button.copy').forEach(function (b) {
     } catch (e) { fallback(); }
   });
 });
+// Сэтгэгдэл
+(function () {
+  var FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSfCDBDKTJdJ67o1AiZcYhblDi2uDb1HhDs43CrSSR7CHuLBdw/formResponse';
+  var CSV = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vT2BmKK6K-OdlJzqhfe65rifECJaZ0QJ6ugiYPXqsZEc8yxa6gHaJexuorr7fzkRYN7enjRwbDIb7hH/pub?gid=1072840808&single=true&output=csv';
+  var list = document.getElementById('clist'), empty = document.getElementById('cempty');
+
+  function parseCSV(s) {
+    var rows = [], row = [], f = '', q = false;
+    for (var i = 0; i < s.length; i++) {
+      var c = s[i];
+      if (q) { if (c === '"') { if (s[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c; }
+      else if (c === '"') q = true;
+      else if (c === ',') { row.push(f); f = ''; }
+      else if (c === '\n' || c === '\r') { if (c === '\r' && s[i + 1] === '\n') i++; row.push(f); rows.push(row); row = []; f = ''; }
+      else f += c;
+    }
+    if (f || row.length) { row.push(f); rows.push(row); }
+    return rows;
+  }
+  function when(ts) {
+    var m = /^(\d+)\/(\d+)\/(\d{4})/.exec(ts || '');
+    return m ? m[3] + '.' + ('0' + m[1]).slice(-2) + '.' + ('0' + m[2]).slice(-2) : '';
+  }
+  function load() {
+    fetch(CSV + '&t=' + Date.now()).then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {
+      var rows = parseCSV(t).filter(function (r) { return r.length >= 3 && r[2].trim(); }).slice(0, 100);
+      list.textContent = '';
+      rows.forEach(function (r) {
+        var li = document.createElement('li');
+        var who = document.createElement('span'); who.className = 'who'; who.textContent = r[1].trim() || 'Нэргүй';
+        var w = document.createElement('span'); w.className = 'when'; w.textContent = when(r[0]);
+        var p = document.createElement('p'); p.textContent = r[2];
+        li.appendChild(who); li.appendChild(w); li.appendChild(p); list.appendChild(li);
+      });
+      empty.style.display = rows.length ? 'none' : '';
+    }).catch(function () {});
+  }
+  load();
+
+  var form = document.getElementById('cform'), msg = document.getElementById('cmsg');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var text = form.elements['text'].value.trim(); if (!text) return;
+    var btn = form.querySelector('button'); btn.disabled = true;
+    var body = new URLSearchParams();
+    body.append('entry.1889881657', form.elements['name'].value.trim() || 'Нэргүй');
+    body.append('entry.1371180405', text);
+    fetch(FORM, { method: 'POST', mode: 'no-cors', body: body }).then(function () {
+      form.reset();
+      msg.textContent = 'Баярлалаа! Сэтгэгдэл чинь хэдэн минутын дараа энд гарч ирнэ.';
+    }).catch(function () {
+      msg.textContent = 'Илгээж чадсангүй. Дахин оролдоно уу.';
+    }).then(function () { btn.disabled = false; });
+  });
+})();
 </script>
 </body>
 </html>
