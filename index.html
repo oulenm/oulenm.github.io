@@ -49,29 +49,29 @@ nav .links a.cta:hover { background: var(--accent); }
 .btn.accent:hover { background: var(--accent-d); }
 .btn svg { width: 19px; height: 19px; flex: none; }
 
-.hero { padding: 150px 0 40px; text-align: center; position: relative; }
-.hero::before { content: ""; position: absolute; inset: -200px 0 auto; height: 700px; background: radial-gradient(600px 300px at 50% 40%, rgba(242,201,168,.55), transparent 70%); z-index: -1; }
-.hero h1 { font-size: clamp(44px, 8.4vw, 104px); line-height: .98; letter-spacing: -.045em; margin: 22px auto 24px; max-width: 980px; }
-.hero p { color: var(--mute); font-size: clamp(17px, 2vw, 21px); max-width: 560px; margin: 0 auto 34px; }
-.hero .cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-.showcase { margin: 64px auto 0; max-width: 1120px; padding: 0 20px; }
-.showcase .frame { position: relative; border-radius: 36px; overflow: hidden; background: var(--blue); aspect-ratio: 16 / 8; box-shadow: 0 40px 80px -30px rgba(36,59,112,.45); }
-.showcase .frame img.art { width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; }
-.showcase .float { position: absolute; left: 28px; bottom: 28px; display: flex; align-items: center; gap: 14px; padding: 12px 18px 12px 12px; border-radius: 20px; background: rgba(255,255,255,.88); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); text-align: left; text-decoration: none; }
-.showcase .float img { width: 46px; border-radius: 6px; box-shadow: 0 4px 10px rgba(0,0,0,.2); }
-.showcase .float b { display: block; font-size: 15px; }
-.showcase .float span { font-size: 13px; color: var(--mute); }
+.hero { padding: 120px 0 40px; position: relative; }
+.hero::before { content: ""; position: absolute; inset: -120px 0 auto; height: 760px; background: radial-gradient(520px 360px at 72% 45%, rgba(242,201,168,.6), transparent 70%); z-index: -1; }
+.hgrid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 40px; align-items: center; min-height: min(640px, calc(100vh - 160px)); }
+.htext .eyebrow { margin-bottom: 18px; }
+.hero h1 { font-size: clamp(42px, 6.2vw, 82px); line-height: 1; letter-spacing: -.04em; margin: 0 0 22px; }
+.hero .htext > p { color: var(--mute); font-size: clamp(17px, 1.7vw, 20px); max-width: 480px; margin: 0 0 32px; }
+.hero .cta { display: flex; gap: 12px; flex-wrap: wrap; }
+.hero .htext > p.cred { font-size: 13.5px; color: var(--mute); margin: 26px 0 0; max-width: 460px; line-height: 1.5; }
+.hbook { position: relative; display: grid; place-items: center; aspect-ratio: 1 / 1.08; text-decoration: none; color: var(--ink); }
+.hbook .stage { position: absolute; inset: 6% 4%; border-radius: 40px; background: var(--blue); overflow: hidden; }
+.hbook .stage::after { content: ""; position: absolute; width: 70%; height: 70%; right: -20%; top: -20%; border-radius: 50%; background: #E7A07F; filter: blur(70px); opacity: .45; }
+.b3d { position: relative; width: 56%; perspective: 1400px; z-index: 1; }
+.b3d img { width: 100%; border-radius: 3px 10px 10px 3px; transform: rotateY(-16deg) rotateX(3deg); transform-origin: 30% 50%; box-shadow: 1px 0 0 rgba(255,255,255,.25) inset, 18px 30px 50px rgba(0,0,0,.45), 4px 6px 14px rgba(0,0,0,.25); transition: transform .7s cubic-bezier(.2,.7,.2,1); }
+.b3d::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6%; background: linear-gradient(90deg, rgba(0,0,0,.28), rgba(255,255,255,.12) 60%, transparent); border-radius: 3px 0 0 3px; transform: rotateY(-16deg) rotateX(3deg); transform-origin: 30% 50%; pointer-events: none; transition: transform .7s cubic-bezier(.2,.7,.2,1); }
+.hbook:hover .b3d img, .hbook:hover .b3d::after { transform: rotateY(-4deg) rotateX(0) translateY(-6px); }
+.chip { position: absolute; z-index: 2; display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 99px; background: rgba(255,255,255,.92); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); font-size: 14px; font-weight: 700; box-shadow: 0 10px 30px rgba(30,27,24,.15); white-space: nowrap; }
+.chip.c1 { left: -2%; top: 18%; }
+.chip.c2 { right: -2%; bottom: 14%; }
+@media (prefers-reduced-motion: no-preference) { .chip.c1 { animation: fl 6s ease-in-out infinite; } .chip.c2 { animation: fl 6s ease-in-out -3s infinite; } }
+@keyframes fl { 50% { transform: translateY(-8px); } }
 
 .bento { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; }
 .tile { background: var(--card); border-radius: var(--r); padding: 30px; border: 1px solid var(--line); position: relative; overflow: hidden; }
-.t-main { grid-column: span 7; display: flex; flex-direction: column; }
-.t-main h3 { font-size: clamp(30px, 4vw, 44px); margin: 14px 0 12px; }
-.t-main p.sub { color: var(--mute); margin: 0 0 26px; font-size: 18px; max-width: 520px; }
-.t-main .cta { display: flex; gap: 10px; flex-wrap: wrap; margin-top: auto; }
-.t-main .cred { font-size: 13.5px; color: var(--mute); margin: 18px 0 0; }
-.t-cover { grid-column: span 5; background: var(--blue); border: 0; display: grid; place-items: center; padding: 40px; min-height: 420px; }
-.t-cover img { width: min(270px, 74%); border-radius: 6px 12px 12px 6px; box-shadow: 0 30px 60px rgba(0,0,0,.35); transform: rotate(-3deg); transition: transform .5s; }
-.t-cover:hover img { transform: rotate(0) scale(1.02); }
 .t-for { grid-column: span 7; }
 .t-for h4 { font-size: 20px; margin-bottom: 16px; }
 .t-for ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
@@ -164,9 +164,13 @@ footer a { color: var(--mute); }
 
 @media (max-width: 900px) {
   section { padding: 64px 0; }
-  .t-main, .t-cover, .t-for, .t-stats { grid-column: 1 / -1; }
-  .t-cover { display: none; }
+  .t-for, .t-stats { grid-column: 1 / -1; }
   .tile.t-stats { padding: 0; }
+  .hgrid { grid-template-columns: 1fr; gap: 10px; min-height: 0; text-align: center; }
+  .hbook { order: -1; width: min(460px, 100%); margin: 0 auto; }
+  .hero .htext > p { margin-left: auto; margin-right: auto; }
+  .hero .htext > p.cred { margin: 20px auto 0; }
+  .hero .cta { justify-content: center; }
   .t-stats { grid-template-rows: none; grid-template-columns: repeat(3, 1fr); }
   .stat { flex-direction: column; align-items: flex-start; gap: 10px; padding: 18px; }
   .stat b { font-size: 16px; }
@@ -182,14 +186,12 @@ footer a { color: var(--mute); }
   nav .logo { margin-right: 4px; font-size: 15px; }
   nav .links a { padding: 7px 10px; font-size: 13.5px; }
   nav .links a.hide-s { display: none; }
-  .hero { padding: 116px 0 20px; }
+  .hero { padding: 84px 0 10px; }
   .hero .cta .btn { flex: 1 1 100%; }
-  .showcase { margin-top: 40px; padding: 0 12px; }
-  .showcase .frame { aspect-ratio: 4 / 5; border-radius: 28px; }
-  .showcase .float { left: 14px; right: 14px; bottom: 14px; }
-  .tile { padding: 24px; border-radius: 24px; }
-  .t-main .cta .btn { flex: 1 1 100%; }
-  .t-stats { grid-template-columns: 1fr; }
+  .chip { font-size: 12.5px; padding: 8px 12px; }
+  .chip.c1 { left: 0; } .chip.c2 { right: 0; }
+        .tile { padding: 24px; border-radius: 24px; }
+    .t-stats { grid-template-columns: 1fr; }
   .stat { flex-direction: row; align-items: center; }
   .choose .opts { grid-template-columns: 1fr; }
   .ticket .num { font-size: 18px; }
@@ -205,36 +207,28 @@ footer a { color: var(--mute); }
 </nav>
 
 <header class="hero" id="top">
-  <div class="wrap">
-    <div class="eyebrow" data-t="kick_hero">Өөртэйгөө ажиллах дэвтэр</div>
-    <h1 data-t="hero_title">Өөрийгөө ойлгох<br>бяцхан дэвтрүүд</h1>
-    <p data-t="hero_text">Сэтгэл зүйн өөртэйгөө ажиллах дэвтрүүд. Үнэгүй уншиж, хэрэгтэй хүнтэйгээ хуваалцаж болно.</p>
-    <div class="cta">
-      <a class="btn accent" href="read.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2z"/><path d="M22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/></svg><span data-t="btn_read">Онлайнаар унших</span></a>
-      <a class="btn light dl" href="#coffee"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg><span data-t="btn_download">Үнэгүй татах</span></a>
+  <div class="wrap hgrid">
+    <div class="htext">
+      <div class="eyebrow"><span data-t="book_kick">Шинэ дэвтэр</span>&nbsp;·&nbsp;Үнэгүй</div>
+      <h1 data-t="book_title">Гэрээсээ авч явсан зүйлс</h1>
+      <p data-t="book_sub">Эцэг эх, гэр бүлийнхээ харилцааг хамтдаа ойлгох, өөртэйгөө ажиллах бяцхан дэвтэр</p>
+      <div class="cta">
+        <a class="btn accent" href="read.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2z"/><path d="M22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/></svg><span data-t="btn_read">Онлайнаар унших</span></a>
+        <a class="btn light dl" href="#coffee"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg><span data-t="btn_download">Үнэгүй татах</span></a>
+      </div>
+      <p class="cred" data-t="book_credits">Зохиогч: М.Өүлэн, Сэтгэл судлаач (МА) · Хянасан: Б.Түвшинжаргал, Жендэр судлал (МА)</p>
     </div>
-  </div>
-  <div class="showcase rv">
-    <div class="frame">
-      <img class="art" src="cover-art.jpg" alt="Номын нүүрний зураг">
-      <a class="float" href="read.html"><img src="cover.jpg" alt=""><div><b data-t="book_title">Гэрээсээ авч явсан зүйлс</b><span>Шинэ дэвтэр · Үнэгүй</span></div></a>
-    </div>
+    <a class="hbook" href="read.html" aria-label="Онлайнаар унших">
+      <span class="stage"></span>
+      <span class="b3d"><img src="cover.jpg" alt="«Гэрээсээ авч явсан зүйлс» дэвтрийн нүүр"></span>
+      <span class="chip c1">📖 <span data-t="book_meta_1">12 бүлэг</span></span>
+      <span class="chip c2">✍️ Тодруулж, тэмдэглэж уншина</span>
+    </a>
   </div>
 </header>
 
 <section id="book"><div class="wrap">
   <div class="bento">
-    <div class="tile t-main rv">
-      <div class="eyebrow" data-t="book_kick">Шинэ дэвтэр</div>
-      <h3 data-t="book_title">Гэрээсээ авч явсан зүйлс</h3>
-      <p class="sub" data-t="book_sub">Эцэг эх, гэр бүлийнхээ харилцааг хамтдаа ойлгох, өөртэйгөө ажиллах бяцхан дэвтэр</p>
-      <div class="cta">
-        <a class="btn accent" href="read.html"><span data-t="btn_read">Онлайнаар унших</span></a>
-        <a class="btn light dl" href="#coffee"><span data-t="btn_download">Үнэгүй татах</span></a>
-      </div>
-      <p class="cred" data-t="book_credits">Зохиогч: М.Өүлэн, Сэтгэл судлаач (МА) · Хянасан: Б.Түвшинжаргал, Жендэр судлал (МА)</p>
-    </div>
-    <a class="tile t-cover rv" href="read.html" aria-label="Онлайнаар унших"><img src="cover.jpg" alt="«Гэрээсээ авч явсан зүйлс» дэвтрийн нүүр"></a>
     <div class="tile t-for rv">
       <h4 data-t="book_for">Энэ дэвтэр хэрэг болж магадгүй, хэрэв:</h4>
       <ul>
@@ -248,7 +242,7 @@ footer a { color: var(--mute); }
     <div class="tile t-stats">
       <div class="stat rv"><div class="ic">📖</div><b data-t="book_meta_1">12 бүлэг</b></div>
       <div class="stat rv"><div class="ic">🌱</div><b data-t="book_meta_2">7 хоногийн хөтөлбөр</b></div>
-      <div class="stat rv"><div class="ic">✍️</div><b>Тодруулж, тэмдэглэж уншина</b></div>
+      <div class="stat rv"><div class="ic">💛</div><b>Үнэгүй</b></div>
     </div>
   </div>
 </div></section>
