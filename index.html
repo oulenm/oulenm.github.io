@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@oulenm · Өөртэйгөө ажиллах дэвтрүүд</title>
+<meta name="description" content="Сэтгэл зүйн өөртэйгөө ажиллах бяцхан дэвтрүүд. Үнэгүй уншиж, хэрэгтэй хүнтэйгээ хуваалцаж болно.">
+<meta property="og:title" content="Гэрээсээ авч явсан зүйлс · @oulenm">
+<meta property="og:description" content="Эцэг эх, гэр бүлийнхээ харилцааг хамтдаа ойлгох, өөртэйгөө ажиллах бяцхан дэвтэр. Үнэгүй PDF.">
+<meta property="og:image" content="https://alexanduulen.github.io/cover.jpg">
+<meta property="og:type" content="website">
+<style>
+@font-face { font-family: "Google Sans"; src: url(GoogleSans-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Google Sans"; src: url(GoogleSans-700.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+:root {
+  --paper: #FBF6EE; --ink: #3E332B; --soft: #8A7766; --terra: #B8664A; --peach: #F2C9A8;
+  --sagebg: #EEF1E6; --peachbg: #FAEADD; --line: #E6D8C8; --card: #FFFDF9;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.6 Arial, "Liberation Sans", Helvetica, sans-serif; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, .kick, .btn, nav { font-family: "Google Sans", Arial, sans-serif; }
+a { color: var(--terra); }
+.wrap { max-width: 980px; margin: 0 auto; padding: 0 22px; }
+
+nav { position: sticky; top: 0; z-index: 5; background: rgba(251,246,238,.92); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 58px; }
+nav .logo { font-weight: 700; color: var(--ink); text-decoration: none; font-size: 18px; }
+nav .links a { color: var(--soft); text-decoration: none; margin-left: 18px; font-size: 15px; }
+nav .links a:hover { color: var(--terra); }
+
+.hero { position: relative; padding: 72px 0 40px; text-align: center; overflow: hidden; }
+.hero .blot { position: absolute; width: 520px; max-width: 90vw; left: 50%; top: 10px; transform: translateX(-50%); opacity: .55; pointer-events: none; }
+.hero .inner { position: relative; }
+.kick { display: inline-block; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--terra); margin-bottom: 10px; }
+.hero h1 { font-size: clamp(30px, 6vw, 46px); line-height: 1.2; margin: 0 0 14px; }
+.hero p { max-width: 560px; margin: 0 auto; color: var(--soft); font-size: 18px; }
+
+section { padding: 44px 0; }
+section > .wrap > h2 { font-size: 26px; margin: 0 0 22px; text-align: center; }
+
+.book { display: grid; grid-template-columns: 300px 1fr; gap: 40px; align-items: start; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 32px; }
+.book img.cover { width: 100%; border-radius: 6px; box-shadow: 0 14px 34px rgba(62,51,43,.18); display: block; }
+.book h3 { font-size: 28px; margin: 4px 0 6px; line-height: 1.25; }
+.book .sub { color: var(--soft); margin: 0 0 18px; }
+.book .for { margin: 0 0 6px; font-weight: bold; font-size: 15px; }
+.book ul { margin: 0 0 20px; padding-left: 20px; }
+.book li { margin-bottom: 3px; }
+.book li::marker { color: var(--terra); }
+.meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; padding: 0; list-style: none; }
+.meta li { background: var(--peachbg); border-radius: 99px; padding: 4px 12px; font-size: 14px; }
+.btn { display: inline-block; background: var(--terra); color: #fff; text-decoration: none; padding: 13px 24px; border-radius: 99px; font-weight: 700; font-size: 16px; border: 0; cursor: pointer; }
+.btn:hover { background: #a2573d; }
+.btn.ghost { background: transparent; color: var(--terra); border: 1.5px solid var(--terra); }
+.btn.ghost:hover { background: var(--peachbg); }
+.small { font-size: 14px; color: var(--soft); margin-top: 14px; }
+
+.soon { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 22px; }
+.soon .card { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px; overflow: hidden; min-height: 170px; }
+.soon .card img { position: absolute; right: -50px; top: -30px; width: 220px; opacity: .45; pointer-events: none; }
+.soon .tag { position: relative; display: inline-block; font-family: "Google Sans", Arial, sans-serif; font-size: 12px; color: var(--soft); border: 1px solid var(--line); border-radius: 99px; padding: 2px 10px; margin-bottom: 12px; background: var(--paper); }
+.soon h4 { position: relative; font-family: "Google Sans", Arial, sans-serif; font-size: 19px; margin: 0 0 6px; line-height: 1.3; }
+.soon p { position: relative; margin: 0; color: var(--soft); font-size: 15px; line-height: 1.45; }
+
+.coffee { background: var(--peachbg); border-radius: 18px; padding: 34px; text-align: center; }
+.coffee h2 { margin-top: 0; }
+.coffee p { max-width: 600px; margin: 0 auto 20px; }
+.acct { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 16px; background: var(--card); border-radius: 14px; padding: 16px 20px; margin: 4px 0 10px; }
+.acct .num { font-family: "Google Sans", Arial, sans-serif; font-weight: 700; font-size: 20px; letter-spacing: .03em; }
+.acct .who { color: var(--soft); font-size: 15px; }
+.copy { font-size: 14px; padding: 8px 16px; }
+
+.about { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.about .box { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 26px; }
+.about h3 { margin: 0 0 10px; font-size: 20px; }
+.about p { margin: 0 0 12px; }
+.about .help { background: var(--sagebg); border: 0; }
+.about .note { background: var(--peachbg); border-radius: 10px; padding: 10px 14px; font-size: 15px; }
+.help ul { margin: 0; padding-left: 20px; }
+
+footer { border-top: 1px solid var(--line); padding: 26px 0 40px; color: var(--soft); font-size: 14px; text-align: center; }
+footer a { color: var(--soft); }
+
+@media (max-width: 760px) {
+  body { font-size: 16px; }
+  nav .links a { margin-left: 12px; font-size: 14px; }
+  .hero { padding: 52px 0 26px; }
+  .book { grid-template-columns: 1fr; padding: 22px; gap: 24px; }
+  .book img.cover { max-width: 260px; margin: 0 auto; }
+  .book h3 { font-size: 24px; }
+  .soon, .about { grid-template-columns: 1fr; }
+  .coffee { padding: 26px 18px; }
+}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="logo" href="#">@oulenm</a>
+  <div class="links"><a href="#books">Дэвтрүүд</a><a href="#coffee">Кофе</a><a href="#about">Миний тухай</a></div>
+</div></nav>
+
+<header class="hero">
+  <img class="blot" src="blot1.png" alt="">
+  <div class="wrap inner">
+    <div class="kick" data-t="kick_hero">Өөртэйгөө ажиллах дэвтэр</div>
+    <h1 data-t="hero_title">Өөрийгөө ойлгох<br>бяцхан дэвтрүүд</h1>
+    <p data-t="hero_text">Сэтгэл зүйн өөртэйгөө ажиллах дэвтрүүд. Үнэгүй уншиж, хэрэгтэй хүнтэйгээ хуваалцаж болно.</p>
+  </div>
+</header>
+
+<section id="books"><div class="wrap">
+  <article class="book">
+    <img class="cover" src="cover.jpg" alt="«Гэрээсээ авч явсан зүйлс» дэвтрийн нүүр">
+    <div>
+      <div class="kick" data-t="book_kick">Шинэ дэвтэр</div>
+      <h3 data-t="book_title">Гэрээсээ авч явсан зүйлс</h3>
+      <p class="sub" data-t="book_sub">Эцэг эх, гэр бүлийнхээ харилцааг хамтдаа ойлгох, өөртэйгөө ажиллах бяцхан дэвтэр</p>
+      <p class="for" data-t="book_for">Энэ дэвтэр хэрэг болж магадгүй, хэрэв:</p>
+      <ul>
+        <li data-t="book_for_1">Эцэг эхтэйгээ уулзахаар дахиад л хүүхэд шиг болчихдог бол</li>
+        <li data-t="book_for_2">Эцэг эхдээ хайртай мөртлөө гомдолтой бол</li>
+        <li data-t="book_for_3">Хил хязгаар тогтооход хэцүү бол</li>
+        <li data-t="book_for_4">Багаасаа гэр бүлийнхээ ачааг үүрч ирсэн бол</li>
+        <li data-t="book_for_5">Дотоод шүүмжлэгч чинь хэтэрхий чанга бол</li>
+      </ul>
+      <ul class="meta">
+        <li data-t="book_meta_1">12 бүлэг</li><li data-t="book_meta_2">7 хоногийн хөтөлбөр</li><li data-t="book_meta_3">88 хуудас</li><li data-t="book_meta_4">PDF · 2.7 MB</li>
+      </ul>
+      <a class="btn" href="gereesee-avch-yavsan-zuils.pdf" download="Гэрээсээ авч явсан зүйлс.pdf" data-t="btn_download">Үнэгүй татах</a>
+      <a class="btn ghost" href="gereesee-avch-yavsan-zuils.pdf" target="_blank" rel="noopener" data-t="btn_read">Онлайнаар унших</a>
+      <p class="small" data-t="book_credits">Зохиогч: М.Өүлэн, Сэтгэл судлаач (МА) · Хянасан: Б.Түвшинжаргал, Жендэр судлал (МА)</p>
+    </div>
+  </article>
+
+  <div class="soon">
+    <div class="card"><img src="blot2.png" alt=""><span class="tag" data-t="soon_label">Удахгүй</span>
+      <h4 data-t="soon1_title">Түүнгүйгээр би хэн бэ?</h4><p data-t="soon1_text">Хайр, салалтын дараа өөртөө буцаж ирэх дэвтэр</p></div>
+    <div class="card"><img src="blot3.png" alt=""><span class="tag" data-t="soon_label">Удахгүй</span>
+      <h4 data-t="soon2_title">Ийм хэцүү гэж мэдсэнгүй</h4><p data-t="soon2_text">Хайртай хүнээ алдсаны дараах өөртэйгөө ажиллах дэвтэр</p></div>
+    <div class="card"><img src="blot1.png" alt=""><span class="tag" data-t="soon_label">Удахгүй</span>
+      <h4 data-t="soon3_title">Маргааш биш, өнөөдөр</h4><p data-t="soon3_text">Хойшлуулалтыг ойлгож, өөртөө зөөлөн хандах дэвтэр</p></div>
+  </div>
+</div></section>
+
+<section id="coffee"><div class="wrap">
+  <div class="coffee">
+    <h2 data-t="coffee_title">Нэг аяга кофе</h2>
+    <p data-t="coffee_text">Эдгээр дэвтрийг хүн бүрд хүртээмжтэй байлгах үүднээс үнэгүй түгээж байна. Хэрэв бага ч болов тус болсон бол нэг аяга кофены үнээр дэмжиж, дараагийн дэвтрүүдээ бичихэд минь урам өгөөрэй. Хандивын хэмжээ огт хамаагүй, өгөхгүй байсан ч зүгээр шүү.</p>
+    <div class="acct">
+      <span class="num" data-t="bank_account">690005005059414101</span>
+      <span class="who" data-t="bank_name">Хаан банк · М.Өүлэн</span>
+      <button class="btn ghost copy" data-copy-from="bank_account">Хуулах</button>
+    </div>
+    <div class="acct">
+      <span class="num" data-t="socialpay">72124574</span>
+      <span class="who">Social Pay</span>
+      <button class="btn ghost copy" data-copy-from="socialpay">Хуулах</button>
+    </div>
+    <p class="small" data-t="coffee_after">Санхүүгээр дэмжих боломжгүй бол дэвтрийг хэрэгтэй хүнд нь дамжуулж, сэтгэгдлээ бичээрэй. Энэ нь ч бас надад маш том дэмжлэг болно.</p>
+  </div>
+</div></section>
+
+<section id="about"><div class="wrap about">
+  <div class="box">
+    <h3 data-t="about_title">Миний тухай</h3>
+    <p data-t="about_text">Би М.Өүлэн, сэтгэл судлаач (МА). Уншсан ном, судалгаанаасаа суралцсан санаагаа энгийн үгээр буулгаж, өөртэйгөө ажиллах дэвтэр болгон хуваалцдаг.</p>
+    <p data-t="about_insta">Instagram-д сэтгэл судлалын богино видео тавьдаг.</p>
+    <p class="note" data-t="about_note">Би сэтгэл зүйн зөвлөгөө өгдөггүй. Хувийн асуудлаар тусламж хэрэгтэй бол мэргэжлийн сэтгэл зүйч, эмчид хандаарай.</p>
+    <a class="btn" href="https://www.instagram.com/oulenm/" target="_blank" rel="noopener">Instagram: @oulenm</a>
+    <p class="small">Санал, сэтгэгдэл, алдаа анзаарвал: <a href="mailto:contact.oulenm@gmail.com">contact.oulenm@gmail.com</a></p>
+  </div>
+  <div class="box help">
+    <h3 data-t="help_title">Тусламж хэрэгтэй бол</h3>
+    <p data-t="help_text">Эдгээр дэвтэр сэтгэл зүйч, эмчийн тусламжийг орлохгүй бөгөөд би сэтгэл зүйн зөвлөгөө өгдөггүй. Хэтэрхий хүнд санагдвал доорх утсаар холбогдож болно:</p>
+    <ul>
+      <li data-t="help_1">1800-2000: Сэтгэцийн эрүүл мэндийн үндэсний төв</li>
+      <li data-t="help_2">9649-0505, 7011-9949: Хүчирхийллийн эсрэг үндэсний төв</li>
+      <li data-t="help_3">108: Хүүхэд, гэр бүлийн тусламжийн утас</li>
+      <li data-t="help_4">102: Цагдаа · 103: Түргэн тусламж</li>
+    </ul>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  © 2026 М.Өүлэн · <a href="https://www.instagram.com/oulenm/" target="_blank" rel="noopener">@oulenm</a> · <a href="mailto:contact.oulenm@gmail.com">contact.oulenm@gmail.com</a>
+</div></footer>
+
+<script>
+// texts.txt файлаас текстийг уншиж вэб дээр тавина
+(function () {
+  function apply(txt) {
+    txt.split(/\r?\n/).forEach(function (line) {
+      if (!line.trim() || line.trim().charAt(0) === '#') return;
+      var k = line.indexOf(':'); if (k < 1) return;
+      var key = line.slice(0, k).trim(), val = line.slice(k + 1).trim();
+      document.querySelectorAll('[data-t="' + key + '"]').forEach(function (el) {
+        el.textContent = '';
+        val.split('\\n').forEach(function (part, n) {
+          if (n) el.appendChild(document.createElement('br'));
+          el.appendChild(document.createTextNode(part));
+        });
+      });
+    });
+  }
+  try { fetch('texts.txt', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.text() : ''; }).then(apply).catch(function () {}); } catch (e) {}
+})();
+
+// Дансны дугаар хуулах
+document.querySelectorAll('button.copy').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var src = document.querySelector('[data-t="' + b.getAttribute('data-copy-from') + '"]');
+    var v = src ? src.textContent.replace(/\s+/g, '') : '';
+    var label = b.textContent;
+    var done = function () { b.textContent = 'Хуулагдлаа'; setTimeout(function () { b.textContent = label; }, 1600); };
+    function fallback() {
+      try {
+        var ta = document.createElement('textarea'); ta.value = v; document.body.appendChild(ta); ta.select();
+        document.execCommand('copy'); document.body.removeChild(ta); done();
+      } catch (e) {}
+    }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(v).then(done, fallback);
+      else fallback();
+    } catch (e) { fallback(); }
+  });
+});
+</script>
+</body>
+</html>
