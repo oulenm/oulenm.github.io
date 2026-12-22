@@ -82,6 +82,18 @@ footer { border-top: 1px solid var(--line); padding: 26px 0 40px; color: var(--s
 footer a { color: var(--soft); }
 
 
+
+.soonhead { text-align: center; margin: 34px 0 0; }
+.soonhead h3 { font-size: 21px; margin: 0 0 4px; }
+.soonhead p { margin: 0; color: var(--soft); font-size: 15px; }
+.soon .card { display: flex; flex-direction: column; }
+.soon .tag { align-self: flex-start; }
+.comments h2 { font-size: 26px; margin: 0 0 22px; text-align: center; }
+.soon .vote { position: relative; margin-top: auto; padding-top: 14px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.soon .vote .btn { font-size: 14px; padding: 8px 14px; }
+.soon .vote .btn[disabled] { opacity: .75; cursor: default; }
+.soon .vote .cnt { font-size: 13px; color: var(--soft); }
+
 .comments .wrap2 { max-width: 720px; margin: 0 auto; }
 .cform { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px; margin-bottom: 22px; }
 .cform label { display: block; font-size: 14px; color: var(--soft); margin: 0 0 4px; }
@@ -149,13 +161,20 @@ footer a { color: var(--soft); }
     </div>
   </article>
 
+  <div class="soonhead">
+    <h3 data-t="poll_title">Аль нь түрүүлж гармаар байна?</h3>
+    <p data-t="poll_text">Санал өгөөрэй. Хамгийн олон санал авсныг нь эхэлж бэлтгэе.</p>
+  </div>
   <div class="soon">
     <div class="card"><img src="blot2.png" alt=""><span class="tag" data-t="soon_label">Удахгүй</span>
-      <h4 data-t="soon1_title">Түүнгүйгээр би хэн бэ?</h4><p data-t="soon1_text">Хайр, салалтын дараа өөртөө буцаж ирэх дэвтэр</p></div>
+      <h4 data-t="soon1_title">Түүнгүйгээр би хэн бэ?</h4><p data-t="soon1_text">Хайр, салалтын дараа өөртөө буцаж ирэх дэвтэр</p>
+      <div class="vote"><button class="btn ghost" data-vote="soon1" data-t="poll_button">Түрүүлж уншмаар байна</button><span class="cnt" data-cnt="soon1"></span></div></div>
     <div class="card"><img src="blot3.png" alt=""><span class="tag" data-t="soon_label">Удахгүй</span>
-      <h4 data-t="soon2_title">Ийм хэцүү гэж мэдсэнгүй</h4><p data-t="soon2_text">Хайртай хүнээ алдсаны дараах өөртэйгөө ажиллах дэвтэр</p></div>
+      <h4 data-t="soon2_title">Ийм хэцүү гэж мэдсэнгүй</h4><p data-t="soon2_text">Хайртай хүнээ алдсаны дараах өөртэйгөө ажиллах дэвтэр</p>
+      <div class="vote"><button class="btn ghost" data-vote="soon2" data-t="poll_button">Түрүүлж уншмаар байна</button><span class="cnt" data-cnt="soon2"></span></div></div>
     <div class="card"><img src="blot1.png" alt=""><span class="tag" data-t="soon_label">Удахгүй</span>
-      <h4 data-t="soon3_title">Маргааш биш, өнөөдөр</h4><p data-t="soon3_text">Хойшлуулалтыг ойлгож, өөртөө зөөлөн хандах дэвтэр</p></div>
+      <h4 data-t="soon3_title">Маргааш биш, өнөөдөр</h4><p data-t="soon3_text">Хойшлуулалтыг ойлгож, өөртөө зөөлөн хандах дэвтэр</p>
+      <div class="vote"><button class="btn ghost" data-vote="soon3" data-t="poll_button">Түрүүлж уншмаар байна</button><span class="cnt" data-cnt="soon3"></span></div></div>
   </div>
 </div></section>
 
@@ -313,6 +332,42 @@ document.querySelectorAll('button.copy').forEach(function (b) {
       msg.textContent = 'Илгээж чадсангүй. Дахин оролдоно уу.';
     }).then(function () { btn.disabled = false; });
   });
+})();
+// Удахгүй гарах дэвтрийн санал
+(function () {
+  var FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSfCDBDKTJdJ67o1AiZcYhblDi2uDb1HhDs43CrSSR7CHuLBdw/formResponse';
+  var CSV = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vT2BmKK6K-OdlJzqhfe65rifECJaZ0QJ6ugiYPXqsZEc8yxa6gHaJexuorr7fzkRYN7enjRwbDIb7hH/pub?gid=241252883&single=true&output=csv';
+  var counts = {};
+  function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function show(id) {
+    var el = document.querySelector('[data-cnt="' + id + '"]'); if (!el) return;
+    var n = (counts[id] || 0) + (get('voted_' + id) && !get('counted_' + id) ? 1 : 0);
+    el.textContent = n ? n + ' хүн хүлээж байна' : '';
+  }
+  function mark(b) { b.removeAttribute('data-t'); b.disabled = true; b.textContent = '✓ Санал өгсөн'; }
+  document.querySelectorAll('[data-vote]').forEach(function (b) {
+    var id = b.getAttribute('data-vote');
+    if (get('voted_' + id)) mark(b);
+    b.addEventListener('click', function () {
+      if (get('voted_' + id)) return;
+      var body = new URLSearchParams();
+      body.append('entry.1889881657', 'санал');
+      body.append('entry.1371180405', '#vote:' + id);
+      fetch(FORM, { method: 'POST', mode: 'no-cors', body: body }).catch(function () {});
+      set('voted_' + id, String(Date.now())); mark(b); show(id);
+    });
+  });
+  fetch(CSV + '&t=' + Date.now()).then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {
+    t.split(/\r?\n/).forEach(function (line) {
+      var p = line.split(','); if (p.length >= 2) counts[p[0].trim()] = parseInt(p[1], 10) || 0;
+    });
+    ['soon1', 'soon2', 'soon3'].forEach(function (id) {
+      var v = get('voted_' + id);
+      if (v && Date.now() - Number(v) > 10 * 60 * 1000) set('counted_' + id, '1');
+      show(id);
+    });
+  }).catch(function () {});
 })();
 </script>
 </body>
