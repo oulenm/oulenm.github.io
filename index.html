@@ -165,7 +165,8 @@ section { padding: 44px 0; }
 .rrow .k { font-size: 12px; color: var(--mute); text-transform: uppercase; letter-spacing: .08em; }
 .rrow .v { display: block; font-size: 19px; font-weight: 600; letter-spacing: .04em; overflow-wrap: anywhere; }
 .rrow .i { flex: 1; min-width: 0; }
-.copy { flex: none; width: 44px; height: 44px; border-radius: 12px; border: 1.5px solid var(--ink); background: transparent; color: var(--ink); cursor: pointer; display: grid; place-items: center; transition: background .2s; }
+.copy { flex: none; height: 42px; padding: 0 14px 0 12px; border-radius: 99px; border: 1.5px solid var(--ink); background: transparent; color: var(--ink); cursor: pointer; display: inline-flex; align-items: center; gap: 7px; font: 600 12.5px var(--mono); letter-spacing: .06em; text-transform: uppercase; transition: background .2s; }
+.copy .ld { display: none; } .copy.done .ld { display: inline; } .copy.done .lt { display: none; }
 .copy:hover { background: var(--m); }
 .copy svg { width: 18px; height: 18px; }
 .copy .ok { display: none; } .copy.done .ok { display: block; } .copy.done .cp { display: none; } .copy.done { background: #9FD3B7; }
@@ -405,9 +406,9 @@ footer a { color: var(--ink); }
     <div class="sm">@oulenm · №001</div>
     <hr>
     <div class="rrow"><div class="i"><span class="k" data-t="bank_name">Хаан банк · М.Өүлэн</span><span class="v" data-t="bank_account">690005005059414101</span></div>
-      <button class="copy" type="button" data-copy-from="bank_account" aria-label="Дансны дугаар хуулах"><svg class="cp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></button></div>
+      <button class="copy" type="button" data-copy-from="bank_account" aria-label="Дансны дугаар хуулах"><svg class="cp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg><span class="lt">Хуулах</span><span class="ld">Хуулсан</span></button></div>
     <div class="rrow"><div class="i"><span class="k">Social Pay</span><span class="v" data-t="socialpay">72124574</span></div>
-      <button class="copy" type="button" data-copy-from="socialpay" aria-label="Social Pay дугаар хуулах"><svg class="cp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></button></div>
+      <button class="copy" type="button" data-copy-from="socialpay" aria-label="Social Pay дугаар хуулах"><svg class="cp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg><span class="lt">Хуулах</span><span class="ld">Хуулсан</span></button></div>
     <hr>
     <div id="choose">
       <p data-t="coffee_choose">Дэвтрээ татахын өмнө сонгоорой:</p>
