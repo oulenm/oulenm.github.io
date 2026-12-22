@@ -102,6 +102,13 @@ body.marking #markhint { display: block; }
   .title, .side, .hb .t { display: none; }
   .hb { padding: 8px 11px; }
 }
+
+#mkprev { position: fixed; inset: 0; pointer-events: none; z-index: 25; }
+#mkprev i { position: fixed; background: rgba(255,214,102,.55); border-radius: 3px; mix-blend-mode: multiply; }
+@media (pointer: coarse) {
+  .textLayer span { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  body.marking main, body.marking #book { touch-action: none; }
+}
 </style>
 </head>
 <body>
@@ -298,7 +305,7 @@ body.marking #markhint { display: block; }
   function hideBar() { bar.classList.remove('on'); cur = null; }
   function readSel(rr) {
     var r, txt;
-    if (rr) { r = rr; txt = rr.toString().replace(/\s+/g, ' ').trim(); }
+    if (rr) { r = rr; var tl0 = (rr.startContainer.nodeType === 3 ? rr.startContainer.parentNode : rr.startContainer).closest('.textLayer'); txt = [].filter.call(tl0 ? tl0.querySelectorAll('span') : [], function (sp) { return !sp.querySelector('span') && rr.intersectsNode(sp); }).map(function (sp) { return sp.textContent; }).join(' ').replace(/\s+/g, ' ').trim(); }
     else { var sel = window.getSelection(); if (!sel || sel.isCollapsed || !sel.rangeCount) return null; r = sel.getRangeAt(0); txt = sel.toString().replace(/\s+/g, ' ').trim(); }
     if (txt.length < 2) return null;
     var tl = (r.startContainer.nodeType === 3 ? r.startContainer.parentNode : r.startContainer).closest && (r.startContainer.nodeType === 3 ? r.startContainer.parentNode : r.startContainer).closest('.textLayer');
@@ -334,25 +341,38 @@ body.marking #markhint { display: block; }
     dlg.classList.remove('on'); editing = null; pending = null;
   };
 
-  // Тодруулагч үзэг: товчийг асаагаад текст дээгүүр хуруугаараа зурна
-  var markBtn = document.getElementById('markBtn'), anchor = null, mr = null;
-  function caretAt(x, y) {
-    var r = null;
-    if (document.caretRangeFromPoint) r = document.caretRangeFromPoint(x, y);
-    else if (document.caretPositionFromPoint) { var p = document.caretPositionFromPoint(x, y); if (p) { r = document.createRange(); r.setStart(p.offsetNode, p.offset); } }
-    if (!r) return null;
-    var n = r.startContainer, el = n.nodeType === 3 ? n.parentNode : n;
-    if (!el.closest || !el.closest('.textLayer')) {
-      // хуруу мөрийн хооронд байвал хамгийн ойрын үгийг авна
-      var hit = document.elementsFromPoint ? document.elementsFromPoint(x, y) : [];
-      var tl = null; for (var k = 0; k < hit.length; k++) { if (hit[k].classList && hit[k].classList.contains('textLayer')) { tl = hit[k]; break; } if (hit[k].closest && hit[k].closest('.inner')) { tl = hit[k].closest('.inner').querySelector('.textLayer'); break; } }
-      if (!tl) return null;
-      var best = null, bd = 1e9; [].forEach.call(tl.querySelectorAll('span'), function (sp) { if (!sp.firstChild || sp.firstChild.nodeType !== 3) return; var b = sp.getBoundingClientRect(); if (!b.width) return; var dy = y < b.top ? b.top - y : (y > b.bottom ? y - b.bottom : 0), dx = x < b.left ? b.left - x : (x > b.right ? x - b.right : 0), d = dy * 3 + dx; if (d < bd) { bd = d; best = { sp: sp, b: b }; } });
-      if (!best || bd > 60) return null;
-      var tn = best.sp.firstChild, rr = document.createRange(), frac = Math.max(0, Math.min(1, (x - best.b.left) / best.b.width));
-      rr.setStart(tn, Math.round(frac * tn.length)); return rr;
+  // Тодруулагч үзэг: товчийг асаагаад мөр дээгүүр хуруугаараа зурна (мөрөөр нь сонгоно, үсэрч харайхгүй)
+  var markBtn = document.getElementById('markBtn'), sSpan = null, eSpan = null, mr = null;
+  var prev = document.createElement('div'); prev.id = 'mkprev'; document.body.appendChild(prev);
+  function spanAt(x, y) {
+    var hit = document.elementsFromPoint ? document.elementsFromPoint(x, y) : [document.elementFromPoint(x, y)];
+    var inner = null;
+    for (var k = 0; k < hit.length; k++) {
+      var el = hit[k]; if (!el || !el.closest) continue;
+      if (el.tagName === 'SPAN' && el.closest('.textLayer') && el.firstChild && el.firstChild.nodeType === 3 && el.textContent.trim()) return el;
+      if (!inner && el.closest('.inner')) inner = el.closest('.inner');
     }
-    return r;
+    if (!inner) return null;
+    var best = null, bd = 1e9;
+    [].forEach.call(inner.querySelectorAll('.textLayer span'), function (sp) {
+      if (!sp.firstChild || sp.firstChild.nodeType !== 3 || !sp.textContent.trim()) return;
+      var b = sp.getBoundingClientRect(); if (!b.width || !b.height) return;
+      var dy = y < b.top ? b.top - y : (y > b.bottom ? y - b.bottom : 0), dx = x < b.left ? b.left - x : (x > b.right ? x - b.right : 0);
+      var d = dy * 4 + dx; if (d < bd) { bd = d; best = sp; }
+    });
+    return bd < 80 ? best : null;
+  }
+  function spanRange(a, b) {
+    if (!a || !b) return null;
+    if (a.closest('.textLayer') !== b.closest('.textLayer')) b = a;
+    var first = a, last = b;
+    if (a !== b && (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_PRECEDING)) { first = b; last = a; }
+    var r = document.createRange(); r.setStart(first.firstChild, 0); r.setEnd(last.firstChild, last.firstChild.length); return r;
+  }
+  function drawPrev(r) {
+    prev.innerHTML = ''; if (!r) return;
+    var rs = r.getClientRects();
+    for (var k = 0; k < rs.length; k++) { var R = rs[k]; if (R.width < 1) continue; var d = document.createElement('i'); d.style.cssText = 'left:' + R.left + 'px;top:' + R.top + 'px;width:' + R.width + 'px;height:' + R.height + 'px'; prev.appendChild(d); }
   }
   function setMarking(on) {
     marking = on; document.body.classList.toggle('marking', on); markBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
@@ -362,24 +382,23 @@ body.marking #markhint { display: block; }
   function inMark(e) { return marking && e.target.closest && e.target.closest('#book'); }
   book.addEventListener('pointerdown', function (e) {
     if (!inMark(e)) return; e.preventDefault();
-    var c = caretAt(e.clientX, e.clientY); if (!c) return;
-    anchor = c; mr = null; try { book.setPointerCapture(e.pointerId); } catch (x) {}
+    var sp = spanAt(e.clientX, e.clientY); if (!sp) return;
+    sSpan = eSpan = sp; mr = spanRange(sp, sp); drawPrev(mr);
+    try { book.setPointerCapture(e.pointerId); } catch (x) {}
   });
   book.addEventListener('pointermove', function (e) {
-    if (!anchor || !marking) return; e.preventDefault();
-    var c = caretAt(e.clientX, e.clientY); if (!c) return;
-    var r = document.createRange();
-    if (anchor.compareBoundaryPoints(Range.START_TO_START, c) <= 0) { r.setStart(anchor.startContainer, anchor.startOffset); r.setEnd(c.startContainer, c.startOffset); }
-    else { r.setStart(c.startContainer, c.startOffset); r.setEnd(anchor.startContainer, anchor.startOffset); }
-    mr = r; var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+    if (!sSpan || !marking) return; e.preventDefault();
+    var sp = spanAt(e.clientX, e.clientY); if (!sp || sp === eSpan) return;
+    eSpan = sp; mr = spanRange(sSpan, eSpan); drawPrev(mr);
   });
   function endMark() {
-    if (!anchor) return; anchor = null;
-    var r = mr; mr = null; if (!r) return;
-    var c = readSel(r); try { window.getSelection().removeAllRanges(); } catch (e) {}
-    if (!c) return; cur = c; addHL(); toast('Тодрууллаа ✓ Тэмдэглэл нэмэх бол 📝 дээр дараарай');
+    if (!sSpan) return; sSpan = eSpan = null;
+    var r = mr; mr = null; drawPrev(null); if (!r) return;
+    var c = readSel(r); if (!c) return; cur = c; addHL(); toast('Тодрууллаа ✓ Тэмдэглэл нэмэх бол 📝 дээр дараарай');
   }
   book.addEventListener('pointerup', endMark); book.addEventListener('pointercancel', endMark);
+  // Утсан дээр анхнаасаа тодруулагч асаалттай, текст сонгох үсрэлт гарахгүй
+  if (matchMedia('(pointer: coarse)').matches) setMarking(true);
 
   // Самбар
   var panel = document.getElementById('panel'), shade = document.getElementById('shade'), list = document.getElementById('nlist');
@@ -421,7 +440,7 @@ body.marking #markhint { display: block; }
   };
   document.getElementById('zoomclose').onclick = function () { zoom.classList.remove('on'); };
 
-  if (!store('readHint')) { setTimeout(function () { toast('🖍 товчийг дараад мөрөө хуруугаараа зурж тодруулаарай'); }, 1200); store('readHint', '1'); }
+  if (!store('readHint')) { setTimeout(function () { toast(matchMedia('(pointer: coarse)').matches ? 'Мөр дээгүүр хуруугаараа зураад тодруулаарай. Хуудас эргүүлэхдээ доорх ‹ › товчийг дар' : 'Текстээ хулганаар сонгоод тодруулаарай'); }, 1200); store('readHint', '1'); }
 
   var lw = window.innerWidth, timer;
   window.addEventListener('resize', function () {
