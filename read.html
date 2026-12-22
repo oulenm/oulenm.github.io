@@ -109,7 +109,27 @@ body.marking #markhint { display: block; }
   .textLayer span { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
   body.marking main, body.marking #book { touch-action: none; }
 }
+
+/* Нэг аяга кофе: унших хэсэгт орохоос өмнө */
+#cof { position: fixed; inset: 0; z-index: 100; display: none; align-items: center; justify-content: center; padding: 20px; background: rgba(28,24,20,.55); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+#cof.on { display: flex; animation: cofIn .25s ease-out; }
+@keyframes cofIn { from { opacity: 0; } to { opacity: 1; } }
+#cof .card { width: min(420px, 100%); max-height: calc(100vh - 40px); overflow: auto; background: #FBF7EF; color: #2B2838; border-radius: 6px; padding: 26px 24px 22px; box-shadow: 0 24px 60px -20px rgba(0,0,0,.5); font-family: "Google Sans", Arial, sans-serif; }
+#cof h2 { margin: 0 0 10px; font-size: 1.5rem; letter-spacing: -.02em; display: flex; align-items: center; gap: 10px; }
+#cof p { margin: 0 0 16px; font-size: .9688rem; line-height: 1.5; }
+#cof .rc { font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace; font-size: .8125rem; background: #fff; border-radius: 4px; padding: 12px 14px; margin-bottom: 16px; box-shadow: inset 0 0 0 1px rgba(43,40,56,.12); }
+#cof .rc .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 0; }
+#cof .rc .lab { font-size: .6875rem; letter-spacing: .08em; text-transform: uppercase; color: #8A7F74; }
+#cof .rc b { font-weight: 600; font-size: .9375rem; letter-spacing: .02em; word-break: break-all; }
+#cof .cp { flex: none; font: 700 .75rem "Google Sans", Arial, sans-serif; border: 1.5px solid rgba(43,40,56,.25); background: transparent; border-radius: 99px; padding: 6px 11px; cursor: pointer; color: #2B2838; }
+#cof .cp.ok { background: #2B2838; color: #FBF7EF; border-color: #2B2838; }
+#cof .acts { display: grid; gap: 8px; }
+#cof .acts button { font: 700 1rem "Google Sans", Arial, sans-serif; border-radius: 99px; padding: 13px 16px; cursor: pointer; }
+#cof .paid { background: #C26B4A; color: #fff; border: 0; }
+#cof .later { background: transparent; color: #2B2838; border: 1.5px solid rgba(43,40,56,.3); }
+#cof .aft { margin: 14px 0 0; font-size: .8125rem; color: #6F665E; }
 </style>
+<link rel="stylesheet" href="fonts.css">
 </head>
 <body>
 <header>
@@ -447,6 +467,43 @@ body.marking #markhint { display: block; }
     clearTimeout(timer);
     timer = setTimeout(function () { if (Math.abs(window.innerWidth - lw) < 80) return; location.replace('read.html?p=' + (pf.getCurrentPageIndex() + 1)); }, 400);
   });
+})();
+</script>
+<div id="cof" role="dialog" aria-modal="true" aria-labelledby="cofT">
+  <div class="card">
+    <h2 id="cofT"><span aria-hidden="true">☕</span><span data-k="coffee_title">Нэг аяга кофе</span></h2>
+    <p data-k="coffee_text">Сэтгэл зүйн боловсрол хүн бүрд нээлттэй, хамгийн хүртээмжтэй байх ёстой гэдэгт би итгэдэг. Тийм болохоор өөртэйгөө ажиллах дэвтрүүдээ хэн ч саадгүй аваад хэрэглээсэй гэсэндээ үнэгүй хуваалцахыг хүслээ. Дэвтэр маань чамд тус болж, намайг кофегоор дайлахыг хүсвэл баяртай хүлээж авна, харин дайлахгүй байсан ч зүгээр шүү.</p>
+    <div class="rc">
+      <div class="row"><div><div class="lab" data-k="bank_name">Хаан банк · М.Өүлэн</div><b id="cofAcc" data-k="bank_account">690005005059414101</b></div><button class="cp" type="button" data-src="cofAcc">Хуулах</button></div>
+      <div class="row"><div><div class="lab">SocialPay</div><b id="cofSp" data-k="socialpay">72124574</b></div><button class="cp" type="button" data-src="cofSp">Хуулах</button></div>
+    </div>
+    <div class="acts"><button class="paid" type="button" data-k="coffee_paid">☕ Дайлсан</button><button class="later" type="button" data-k="coffee_later">Дараа заавал дайлна</button></div>
+    <p class="aft" data-k="coffee_after">Одоогоор санхүүгээр дэмжих боломжгүй бол дэвтрийг хэрэгтэй хүнд нь дамжуулж, сэтгэгдлээ үлдээх нь ч миний хувьд их үнэ цэнтэй дэмжлэг шүү.</p>
+  </div>
+</div>
+<script>
+(function () {
+  var m = document.getElementById('cof'); if (!m) return;
+  var seen = false; try { seen = sessionStorage.getItem('cofSeen') === '1'; } catch (e) {}
+  // texts.txt-ээс хамгийн сүүлийн текстийг авна
+  fetch('texts.txt', { cache: 'no-cache' }).then(function (r) { return r.text(); }).then(function (t) {
+    var d = {}; t.split(/\r?\n/).forEach(function (l) { var x = l.match(/^([a-z0-9_]+):\s*(.*)$/); if (x) d[x[1]] = x[2]; });
+    [].forEach.call(m.querySelectorAll('[data-k]'), function (el) { var v = d[el.getAttribute('data-k')]; if (v) el.textContent = v; });
+  }).catch(function () {});
+  function close(paid) {
+    m.classList.remove('on'); try { sessionStorage.setItem('cofSeen', '1'); } catch (e) {}
+    if (paid) { var te = document.getElementById('toast'); if (te) { te.textContent = 'Баярлалаа! ☕'; te.classList.add('on'); setTimeout(function () { te.classList.remove('on'); }, 2200); } }
+  }
+  m.querySelector('.paid').onclick = function () { close(true); };
+  m.querySelector('.later').onclick = function () { close(false); };
+  [].forEach.call(m.querySelectorAll('.cp'), function (b) {
+    b.onclick = function () {
+      var v = document.getElementById(b.getAttribute('data-src')).textContent.replace(/\s/g, '');
+      var done = function () { b.textContent = 'Хуулсан'; b.classList.add('ok'); setTimeout(function () { b.textContent = 'Хуулах'; b.classList.remove('ok'); }, 1800); };
+      if (navigator.clipboard) navigator.clipboard.writeText(v).then(done, done); else { var ta = document.createElement('textarea'); ta.value = v; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e) {} ta.remove(); done(); }
+    };
+  });
+  if (!seen) { m.classList.add('on'); setTimeout(function () { m.querySelector('.paid').focus(); }, 50); }
 })();
 </script>
 </body>
