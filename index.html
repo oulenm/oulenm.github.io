@@ -31,7 +31,9 @@ img { max-width: 100%; display: block; }
 .hand { font-family: var(--hand); }
 .it { font: 500 21px/1.35 var(--hand); color: var(--mute); }
 .big { font: 700 clamp(40px, 6vw, 76px)/.92 var(--disp); text-transform: uppercase; letter-spacing: -.01em; margin: 0; }
-section { padding: 44px 0; }
+section { padding: 38px 0; }
+.band + section { padding-top: 48px; }
+footer { margin-top: 20px !important; }
 .shead { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 28px; }
 .shead .it { max-width: 440px; }
 
@@ -87,24 +89,23 @@ section { padding: 44px 0; }
 /* Сэдвийн тууз */
 .band { position: relative; height: 150px; background: var(--paper2); border-block: 1.5px solid var(--ink); overflow: hidden; }
 .band::after { content: ""; position: absolute; left: 0; right: 0; bottom: 20px; border-top: 1.5px dashed rgba(31,26,23,.25); }
-.train { position: absolute; left: 0; bottom: 21px; display: flex; align-items: flex-end; gap: 34px; width: max-content; animation: walk 70s linear infinite; animation-delay: -26s; }
+.train { position: absolute; left: 0; bottom: 22px; height: 112px; display: flex; align-items: center; gap: 40px; width: max-content; animation: walk 70s linear infinite; animation-delay: -26s; }
 @keyframes walk { from { transform: translateX(-100%); } to { transform: translateX(100vw); } }
-.w { position: relative; display: inline-flex; align-items: center; justify-content: center; height: 54px; padding: 0 22px; margin-bottom: 18px; font: 700 17px var(--body); white-space: nowrap; color: var(--ink); border: 1.5px solid var(--ink); animation: sway 2.4s ease-in-out infinite; }
-.w::after { content: ""; position: absolute; left: 100%; top: 50%; width: 36px; height: 12px; border-bottom: 2px solid var(--ink); border-radius: 0 0 50% 50%; }
-.w:nth-child(2n) { animation-delay: -.8s; } .w:nth-child(3n) { animation-delay: -1.6s; }
-@keyframes sway { 50% { transform: translateY(-5px) rotate(-2deg); } }
+.w { position: relative; isolation: isolate; display: inline-flex; align-items: center; justify-content: center; height: 54px; padding: 0 24px; font: 700 17px var(--body); white-space: nowrap; color: var(--ink); border: 1.5px solid var(--ink); animation: sway 1.8s ease-in-out infinite; }
+.w::after { content: ""; position: absolute; left: calc(100% + 1.5px); top: calc(50% - 1px); width: 40px; height: 14px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 14' preserveAspectRatio='none'%3E%3Cpath d='M0 1 Q20 13 40 1' fill='none' stroke='%231F1A17' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat; }
+@keyframes sway { 50% { transform: translateY(-4px); } }
 .w.pill { background: var(--t); color: #fff; border-radius: 99px; }
-.w.blob { background: var(--m); border-radius: 58% 42% 55% 45% / 55% 48% 52% 45%; height: 64px; padding: 0 28px; }
-.w.tag { background: var(--p); border-radius: 6px 14px 14px 6px; padding-left: 32px; }
-.w.tag::before { content: ""; position: absolute; left: 12px; width: 8px; height: 8px; border-radius: 50%; background: var(--paper2); border: 1.5px solid var(--ink); }
+.w.blob { background: var(--m); border-radius: 58% 42% 55% 45% / 55% 48% 52% 45%; height: 62px; padding: 0 30px; }
+.w.tag { background: var(--p); border-radius: 6px 14px 14px 6px; padding-left: 34px; }
+.w.tag::before { content: ""; position: absolute; left: 13px; top: calc(50% - 5px); width: 8px; height: 8px; border-radius: 50%; background: var(--paper2); border: 1.5px solid var(--ink); }
 .w.ticket { background: #9FD3B7; border-radius: 10px; border-style: dashed; padding: 0 26px; }
-.w.cloud { background: var(--b); color: var(--paper); border-radius: 40px 40px 30px 30px / 40px 40px 24px 24px; height: 60px; }
+.w.cloud { background: var(--b); color: var(--paper); border-radius: 40px 40px 30px 30px / 40px 40px 24px 24px; height: 58px; }
 .w.bubble { background: var(--paper); border-radius: 18px; }
-.w.bubble .tail { position: absolute; left: 18px; bottom: -8px; width: 13px; height: 13px; background: var(--paper); border-right: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); transform: rotate(45deg); }
-.w.star { background: var(--g); color: var(--paper); border: 0; height: 68px; padding: 0 40px; clip-path: polygon(0 50%, 7% 18%, 18% 28%, 26% 2%, 38% 20%, 50% 0, 62% 20%, 74% 2%, 82% 28%, 93% 18%, 100% 50%, 93% 82%, 82% 72%, 74% 98%, 62% 80%, 50% 100%, 38% 80%, 26% 98%, 18% 72%, 7% 82%); }
-.w.star::after { display: none; }
-.w.star + .walker::before { content: ""; position: absolute; right: 100%; top: 62px; width: 44px; height: 12px; border-bottom: 2px solid var(--ink); border-radius: 0 0 50% 50%; }
-.walker { position: relative; width: 76px; flex: none; margin-left: -4px; }
+.w.bubble .tail { position: absolute; left: 20px; bottom: -8px; width: 13px; height: 13px; background: var(--paper); border-right: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); transform: rotate(45deg); }
+.w.star { color: var(--paper); border: 0; height: 66px; padding: 0 42px; }
+.w.star::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--g); clip-path: polygon(0 50%, 7% 18%, 18% 28%, 26% 2%, 38% 20%, 50% 0, 62% 20%, 74% 2%, 82% 28%, 93% 18%, 100% 50%, 93% 82%, 82% 72%, 74% 98%, 62% 80%, 50% 100%, 38% 80%, 26% 98%, 18% 72%, 7% 82%); }
+.w.star::after { left: 100%; width: 44px; }
+.walker { position: relative; width: 76px; flex: none; margin-left: -1px; margin-top: 2px; }
 .walker svg { display: block; width: 76px; height: auto; overflow: visible; }
 .walker .body { animation: step .9s ease-in-out infinite; }
 .walker .l1 { animation: leg .9s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 0; }
@@ -241,7 +242,7 @@ section { padding: 44px 0; }
 .about p { margin: 0 0 12px; max-width: 620px; }
 .about .warn { display: inline-block; border: 1.5px solid var(--ink); border-radius: 16px; padding: 12px 16px; background: var(--paper2); font-size: 15.5px; max-width: 620px; }
 .about .row { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; margin-top: 18px; }
-.help { margin-top: 34px; display: grid; grid-template-columns: 1fr 1.3fr; gap: 0; border: 1.5px solid var(--ink); border-radius: 22px; overflow: hidden; background: var(--paper2); }
+.help { margin-top: 28px; display: grid; grid-template-columns: 1fr 1.3fr; gap: 0; border: 1.5px solid var(--ink); border-radius: 22px; overflow: hidden; background: var(--paper2); }
 .help .l { background: var(--g); color: var(--paper); padding: 24px 26px; }
 .help .l h3 { font: 700 30px/1 var(--disp); text-transform: uppercase; margin: 0 0 10px; }
 .help .l p { margin: 0; font-size: 15px; opacity: .9; }
@@ -313,7 +314,8 @@ footer a { color: var(--ink); }
   .spine .vt b { font-size: 19px; } .spine .vt small { font-size: 15px; }
   .deco { width: 70px; }
   .q { min-height: 190px; }
-  section { padding: 34px 0; }
+  section { padding: 28px 0; }
+  .band + section { padding-top: 36px; }
 }
 </style>
 </head>
@@ -379,7 +381,7 @@ footer a { color: var(--ink); }
   </div>
 </div></section>
 
-<section id="quotes" style="padding-top:20px"><div class="wrap">
+<section id="quotes"><div class="wrap">
   <div class="shead rv"><h2 class="big">Дэвтрээс</h2><span class="it">хэдэн хуудсыг нь сөхөөд үзье ↓</span></div>
   <div class="quotes">
     <figure class="q rv"><p data-t="quote_1">Хүүхэд нас бол эхлэл, хувь тавилан биш.</p><span class="label">Гэрээсээ авч явсан зүйлс</span></figure>
@@ -391,7 +393,7 @@ footer a { color: var(--ink); }
   </div>
 </div></section>
 
-<section id="shelf" style="padding-top:20px"><div class="wrap">
+<section id="shelf"><div class="wrap">
   <div class="shead rv"><h2 class="big">Миний <span style="color:var(--t)">тавиур</span></h2><span class="it" data-t="poll_text">Удахгүй гарах дэвтрүүдээс аль нь түрүүлж гармаар байна? Нурууг нь дараад санал өгөөрэй ♥</span></div>
   <div class="shelfwrap rv">
     <div class="shelf">
@@ -446,7 +448,7 @@ footer a { color: var(--ink); }
   </div>
 </div></section>
 
-<section id="guest" style="padding-top:24px"><div class="wrap">
+<section id="guest"><div class="wrap">
   <div class="shead rv"><h2 class="big">Зочны <span style="color:var(--b)">дэвтэр</span></h2><span class="it">уншаад юу бодогдов? энд үлдээгээрэй</span></div>
   <div class="guest">
     <form class="postcard rv" id="cform">
@@ -466,7 +468,7 @@ footer a { color: var(--ink); }
   </div>
 </div></section>
 
-<section id="about" style="padding-top:24px"><div class="wrap">
+<section id="about"><div class="wrap">
   <div class="about">
     <div class="me rv"><img src="avatar.svg" alt="М.Өүлэний пиксел зураг"></div>
     <div class="rv">
