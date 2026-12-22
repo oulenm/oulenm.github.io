@@ -4,144 +4,355 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Гэрээсээ авч явсан зүйлс · Онлайнаар унших</title>
-<meta name="description" content="«Гэрээсээ авч явсан зүйлс» дэвтрийг ном шиг эргүүлж уншаарай.">
+<meta name="description" content="«Гэрээсээ авч явсан зүйлс» дэвтрийг ном шиг эргүүлж уншиж, хэрэгтэй санаагаа тодруулж тэмдэглээрэй.">
 <meta property="og:image" content="https://oulenm.github.io/cover.jpg">
+<meta name="theme-color" content="#EDE3D6">
 <style>
 @font-face { font-family: "Google Sans"; src: url(GoogleSans-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Google Sans"; src: url(GoogleSans-700.woff2) format("woff2"); font-weight: 700; font-display: swap; }
-:root { --ink: #3E332B; --soft: #8A7766; --terra: #B8664A; --paper: #FBF6EE; --bg: #EDE3D6; --line: #DCCBB8; }
+:root { --ink: #3E332B; --soft: #8A7766; --terra: #B8664A; --paper: #FBF6EE; --bg: #EDE3D6; --line: #DCCBB8; --hl: rgba(255, 214, 102, .55); }
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; }
 body { background: var(--bg); color: var(--ink); font: 15px/1.4 "Google Sans", Arial, sans-serif; display: flex; flex-direction: column; overflow: hidden; -webkit-tap-highlight-color: transparent; }
-header, footer { flex: none; display: flex; align-items: center; gap: 10px; padding: 8px 14px; }
+header, footer { flex: none; display: flex; align-items: center; gap: 8px; padding: 8px 12px; }
 header { justify-content: space-between; padding-top: max(8px, env(safe-area-inset-top)); }
-header a, header button, footer button { color: var(--ink); text-decoration: none; background: rgba(255,255,255,.55); border: 1px solid var(--line); border-radius: 99px; padding: 7px 13px; font: inherit; font-size: 14px; cursor: pointer; white-space: nowrap; }
-header a:hover, header button:hover, footer button:hover { background: #fff; }
+.hb { color: var(--ink); text-decoration: none; background: rgba(255,255,255,.6); border: 1px solid var(--line); border-radius: 99px; padding: 7px 13px; font: inherit; font-size: 14px; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; }
+.hb:hover { background: #fff; }
+.hb .badge { background: var(--terra); color: #fff; border-radius: 99px; font-size: 12px; min-width: 20px; height: 20px; display: inline-grid; place-items: center; padding: 0 6px; }
 .title { font-weight: 700; font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; text-align: center; flex: 1; }
-.tools { display: flex; gap: 8px; }
-main { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 4px 8px; }
+.tools { display: flex; gap: 6px; }
+main { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 4px 6px; position: relative; }
 #book { margin: 0 auto; }
 .page { background: var(--paper); overflow: hidden; }
-.page img { width: 100%; height: 100%; display: block; object-fit: cover; opacity: 0; transition: opacity .25s; }
-.page img.ok { opacity: 1; }
+.inner { position: absolute; }
+.inner img.pimg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; }
+.hlLayer { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+.hlLayer div { position: absolute; background: var(--hl); border-radius: 2px; mix-blend-mode: multiply; }
+.hlLayer .pin { background: var(--terra); width: 16px; height: 16px; border-radius: 50%; mix-blend-mode: normal; color: #fff; font-size: 10px; display: grid; place-items: center; }
+.loading { position: absolute; inset: 0; display: grid; place-items: center; color: var(--soft); font-size: 13px; }
+/* pdf.js text layer */
+.textLayer { position: absolute; text-align: initial; inset: 0; overflow: hidden; opacity: 1; line-height: 1; -webkit-text-size-adjust: none; text-size-adjust: none; transform-origin: 0 0; z-index: 2; }
+.textLayer span, .textLayer br { color: transparent; position: absolute; white-space: pre; cursor: text; transform-origin: 0% 0%; }
+.textLayer span.markedContent { top: 0; height: 0; }
+.textLayer ::selection { background: rgba(184,102,74,.3); }
+.textLayer br::selection { background: transparent; }
+.textLayer .endOfContent { display: block; position: absolute; inset: 100% 0 0; z-index: -1; cursor: default; user-select: none; }
+.textLayer.selecting .endOfContent { top: 0; }
 footer { justify-content: center; padding-bottom: max(10px, env(safe-area-inset-bottom)); }
-footer button { width: 44px; height: 40px; padding: 0; font-size: 20px; line-height: 1; }
+footer button { width: 44px; height: 40px; border-radius: 99px; border: 1px solid var(--line); background: rgba(255,255,255,.6); font-size: 22px; line-height: 1; cursor: pointer; color: var(--ink); }
+footer button:hover { background: #fff; }
 #range { flex: 1; max-width: 420px; accent-color: var(--terra); }
-#count { font-size: 14px; color: var(--soft); min-width: 64px; text-align: center; font-variant-numeric: tabular-nums; }
-.hint { position: fixed; left: 50%; bottom: 70px; transform: translateX(-50%); background: rgba(62,51,43,.85); color: #fff; padding: 8px 14px; border-radius: 99px; font-size: 13px; pointer-events: none; transition: opacity .6s; z-index: 5; }
-#zoom { position: fixed; inset: 0; background: rgba(40,32,26,.94); z-index: 10; display: none; overflow: auto; -webkit-overflow-scrolling: touch; }
+#count { font-size: 14px; color: var(--soft); min-width: 66px; text-align: center; font-variant-numeric: tabular-nums; }
+.side { position: absolute; top: 50%; transform: translateY(-50%); width: 40px; height: 64px; border: 0; border-radius: 12px; background: rgba(255,255,255,.5); font-size: 26px; color: var(--ink); cursor: pointer; z-index: 5; }
+.side:hover { background: #fff; }
+.side.l { left: 8px; } .side.r { right: 8px; }
+/* Тодруулах цэс */
+#selbar { position: fixed; z-index: 30; display: none; gap: 4px; background: var(--ink); padding: 5px; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,.25); transform: translate(-50%, -100%); }
+#selbar.on { display: flex; }
+#selbar button { border: 0; background: transparent; color: #fff; font: inherit; font-size: 14px; padding: 8px 12px; border-radius: 8px; cursor: pointer; white-space: nowrap; }
+#selbar button:hover { background: rgba(255,255,255,.12); }
+#selbar .dot { width: 12px; height: 12px; border-radius: 50%; background: #FFD666; display: inline-block; margin-right: 6px; vertical-align: -1px; }
+/* Тэмдэглэлийн самбар */
+#panel { position: fixed; top: 0; right: 0; bottom: 0; width: min(380px, 92vw); background: var(--paper); z-index: 40; transform: translateX(100%); transition: transform .3s ease; display: flex; flex-direction: column; }
+#panel.on { box-shadow: -10px 0 40px rgba(0,0,0,.15); }
+#panel.on { transform: none; }
+#panel .ph { display: flex; align-items: center; justify-content: space-between; padding: 16px 18px; border-bottom: 1px solid var(--line); padding-top: max(16px, env(safe-area-inset-top)); }
+#panel h3 { margin: 0; font-size: 18px; }
+#panel .list { flex: 1; overflow: auto; padding: 12px 14px 20px; -webkit-overflow-scrolling: touch; }
+#panel .empty { color: var(--soft); text-align: center; padding: 30px 10px; font-size: 14.5px; line-height: 1.5; }
+.note { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; margin-bottom: 10px; }
+.note .q { border-left: 3px solid #F2C94C; padding-left: 10px; font-size: 14.5px; line-height: 1.45; font-family: Arial, sans-serif; cursor: pointer; }
+.note .n { margin-top: 8px; font-size: 14px; color: var(--ink); background: #FAEADD; border-radius: 8px; padding: 7px 10px; white-space: pre-wrap; }
+.note .meta { display: flex; align-items: center; gap: 6px; margin-top: 8px; font-size: 12.5px; color: var(--soft); }
+.note .meta span { flex: 1; }
+.note .meta button { border: 0; background: transparent; color: var(--terra); font: inherit; font-size: 13px; cursor: pointer; padding: 4px 6px; border-radius: 6px; }
+.note .meta button:hover { background: #FAEADD; }
+#panel .pf { padding: 12px 14px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--soft); display: flex; gap: 8px; align-items: center; padding-bottom: max(12px, env(safe-area-inset-bottom)); }
+#panel .pf span { flex: 1; }
+#shade { position: fixed; inset: 0; background: rgba(40,32,26,.35); z-index: 35; display: none; }
+#shade.on { display: block; }
+/* Тэмдэглэл бичих цонх */
+#dlg { position: fixed; inset: 0; z-index: 60; display: none; align-items: center; justify-content: center; background: rgba(40,32,26,.45); padding: 16px; }
+#dlg.on { display: flex; }
+#dlg .box { background: var(--paper); border-radius: 18px; padding: 20px; width: min(440px, 100%); box-shadow: 0 20px 60px rgba(0,0,0,.25); }
+#dlg .q { border-left: 3px solid #F2C94C; padding-left: 10px; font: 14px/1.45 Arial, sans-serif; color: var(--soft); max-height: 110px; overflow: auto; margin-bottom: 12px; }
+#dlg textarea { width: 100%; min-height: 110px; font: 16px/1.5 Arial, sans-serif; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; background: #fff; color: var(--ink); resize: vertical; }
+#dlg textarea:focus { outline: none; border-color: var(--terra); box-shadow: 0 0 0 3px rgba(184,102,74,.15); }
+#dlg .row { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; }
+.btn { border: 0; border-radius: 99px; padding: 10px 18px; font: inherit; font-weight: 700; cursor: pointer; background: var(--terra); color: #fff; }
+.btn.g { background: transparent; color: var(--soft); }
+/* Томруулах */
+#zoom { position: fixed; inset: 0; background: rgba(40,32,26,.94); z-index: 50; display: none; overflow: auto; -webkit-overflow-scrolling: touch; }
 #zoom.on { display: block; }
-#zoom img { display: block; width: min(1000px, 170vw); max-width: none; margin: 56px auto 24px; box-shadow: 0 10px 40px rgba(0,0,0,.4); }
-#zoomclose { position: fixed; top: max(10px, env(safe-area-inset-top)); right: 12px; z-index: 11; background: #fff; border: 0; border-radius: 99px; padding: 9px 16px; font: inherit; font-weight: 700; cursor: pointer; display: none; }
-#zoom.on + #zoomclose { display: block; }
-@media (max-width: 560px) {
-  .title { display: none; }
-  header a, header button { padding: 7px 11px; font-size: 13px; }
+#zoom img { display: block; width: min(1100px, 175vw); max-width: none; margin: 60px auto 24px; box-shadow: 0 10px 40px rgba(0,0,0,.4); background: #fff; }
+#zoomclose { position: fixed; top: max(10px, env(safe-area-inset-top)); right: 12px; z-index: 51; display: none; }
+#zoom.on ~ #zoomclose { display: inline-flex; }
+.toast { position: fixed; left: 50%; bottom: calc(70px + env(safe-area-inset-bottom)); transform: translate(-50%, 20px); background: var(--ink); color: #fff; padding: 10px 18px; border-radius: 99px; font-size: 14px; opacity: 0; pointer-events: none; transition: opacity .3s, transform .3s; z-index: 70; max-width: calc(100% - 32px); text-align: center; }
+.toast.on { opacity: 1; transform: translate(-50%, 0); }
+@media (max-width: 640px) {
+  .title, .side, .hb .t { display: none; }
+  .hb { padding: 8px 11px; }
 }
 </style>
 </head>
 <body>
 <header>
-  <a href="index.html">← Буцах</a>
+  <a class="hb" href="index.html">← <span class="t">Буцах</span></a>
   <div class="title">Гэрээсээ авч явсан зүйлс</div>
   <div class="tools">
-    <button id="zoomBtn" type="button" title="Хуудсыг томруулж харах">🔍 Томруулах</button>
-    <a href="gereesee-avch-yavsan-zuils.pdf" download="Гэрээсээ авч явсан зүйлс.pdf" title="PDF татах">⬇ PDF</a>
+    <button class="hb" id="notesBtn" type="button" title="Миний тэмдэглэлүүд">📝 <span class="t">Тэмдэглэл</span> <span class="badge" id="ncount">0</span></button>
+    <button class="hb" id="zoomBtn" type="button" title="Хуудсыг томруулж харах">🔍 <span class="t">Томруулах</span></button>
+    <a class="hb" href="index.html#coffee" title="PDF татах">⬇ <span class="t">PDF</span></a>
   </div>
 </header>
-<main><div id="book"></div></main>
+<main>
+  <button class="side l" id="sprev" type="button" aria-label="Өмнөх хуудас">‹</button>
+  <div id="book"></div>
+  <button class="side r" id="snext" type="button" aria-label="Дараагийн хуудас">›</button>
+</main>
 <footer>
   <button id="prev" type="button" aria-label="Өмнөх хуудас">‹</button>
   <input id="range" type="range" min="1" max="88" value="1" aria-label="Хуудас сонгох">
   <span id="count">1 / 88</span>
   <button id="next" type="button" aria-label="Дараагийн хуудас">›</button>
 </footer>
-<div class="hint" id="hint">Хуудасны булангаас чирж эсвэл товшиж эргүүлээрэй</div>
-<div id="zoom"><img alt=""></div>
-<button id="zoomclose" type="button">✕ Хаах</button>
 
+<div id="selbar"><button id="hlBtn" type="button"><span class="dot"></span>Тодруулах</button><button id="noteBtn" type="button">✎ Тэмдэглэл</button></div>
+
+<div id="shade"></div>
+<aside id="panel" aria-label="Миний тэмдэглэлүүд">
+  <div class="ph"><h3>Миний тэмдэглэлүүд</h3><button class="hb" id="pclose" type="button">✕</button></div>
+  <div class="list" id="nlist"></div>
+  <div class="pf"><span>Тэмдэглэл зөвхөн энэ төхөөрөмжид хадгалагдана.</span><button class="hb" id="copyAll" type="button">Бүгдийг хуулах</button></div>
+</aside>
+
+<div id="dlg"><div class="box">
+  <div class="q" id="dq"></div>
+  <textarea id="dtext" placeholder="Энэ хэсгийн талаар бодсоноо бичээрэй…"></textarea>
+  <div class="row"><button class="btn g" id="dcancel" type="button">Болих</button><button class="btn" id="dsave" type="button">Хадгалах</button></div>
+</div></div>
+
+<div id="zoom"><img alt=""></div>
+<button class="hb" id="zoomclose" type="button">✕ Хаах</button>
+<div class="toast" id="toast"></div>
+
+<script src="pdf.min.js"></script>
 <script src="page-flip.browser.js"></script>
 <script>
 (function () {
-  var N = 88, W = 656, H = 1010;
+  var PDF = 'gereesee-avch-yavsan-zuils.pdf';
+  var N = 88, PW = 498.9, PH = 708.66;            // хуудасны хэмжээ (pt)
+  var CX = 34, CY = 22.7;                           // тайрах захын зай (pt)
+  var VW = PW - 2 * CX, VH = PH - 2 * CY;           // харагдах хэсэг
+  pdfjsLib.GlobalWorkerOptions.workerSrc = 'pdf.worker.min.js';
+
   var book = document.getElementById('book'), main = document.querySelector('main');
   var range = document.getElementById('range'), count = document.getElementById('count');
-  function src(i) { return 'pg/' + (i < 9 ? '0' : '') + (i + 1) + '.jpg'; }
+  var toastEl = document.getElementById('toast'), toastT;
+  var bar = document.getElementById('selbar'), cur = null;
+  function toast(m) { toastEl.textContent = m; toastEl.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(function () { toastEl.classList.remove('on'); }, 2200); }
   function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
 
-  for (var i = 0; i < N; i++) {
-    var d = document.createElement('div'); d.className = 'page';
-    if (i === 0 || i === N - 1) d.setAttribute('data-density', 'hard');
-    var im = document.createElement('img'); im.alt = (i + 1) + '-р хуудас'; im.setAttribute('data-src', src(i));
-    im.onload = function () { this.classList.add('ok'); };
-    d.appendChild(im); book.appendChild(d);
-  }
-  var pages = book.querySelectorAll('.page');
-  function load(c) {
-    for (var j = Math.max(0, c - 3); j <= Math.min(N - 1, c + 5); j++) {
-      var im = pages[j].querySelector('img');
-      if (!im.src) im.src = im.getAttribute('data-src');
-    }
-  }
+  // Хэмжээ тооцоолох
+  var aw = main.clientWidth - 12, ah = main.clientHeight - 8;
+  var landscape = aw > ah * 1.05 && aw >= 760;
+  if (landscape) aw -= 110;
+  var pw = Math.floor(Math.max(220, Math.min(ah * VW / VH, landscape ? aw / 2 : aw, 720)));
+  var ph = Math.floor(pw * VH / VW), s = pw / VW;
+  book.style.width = (landscape ? pw * 2 : pw) + 'px'; book.style.height = ph + 'px';
+  var dpr = Math.min(3, Math.max(2, window.devicePixelRatio || 1));
 
-  // Дэлгэцэнд багтах хэмжээг тооцоолох
-  var aw = main.clientWidth - 16, ah = main.clientHeight - 8;
-  var landscape = aw > ah * 1.05 && aw >= 700;
-  var pw = Math.min(W, ah * W / H, landscape ? aw / 2 : aw);
-  pw = Math.max(200, Math.floor(pw)); var ph = Math.floor(pw * H / W);
-  book.style.width = (landscape ? pw * 2 : pw) + 'px';
-  book.style.height = ph + 'px';
+  // Хуудсууд
+  var pages = [];
+  for (var i = 0; i < N; i++) {
+    var d = document.createElement('div'); d.className = 'page'; d.setAttribute('data-density', 'hard'); d.setAttribute('data-i', i);
+    var inner = document.createElement('div'); inner.className = 'inner';
+    inner.style.cssText = 'left:' + (-CX * s) + 'px;top:' + (-CY * s) + 'px;width:' + (PW * s) + 'px;height:' + (PH * s) + 'px;';
+    inner.innerHTML = '<div class="loading">' + (i + 1) + '-р хуудас ачаалж байна…</div><div class="hlLayer"></div>';
+    d.appendChild(inner); book.appendChild(d); pages.push(d);
+  }
 
   var start = 0, q = /[?&]p=(\d+)/.exec(location.search);
-  if (q) start = Math.min(N - 1, Math.max(0, +q[1] - 1));
-  else if (store('readPage')) start = Math.min(N - 1, Math.max(0, +store('readPage')));
-  load(start);
+  if (q) start = Math.min(N - 1, Math.max(0, +q[1] - 1)); else if (store('readPage')) start = Math.min(N - 1, Math.max(0, +store('readPage')));
 
-  var pf = new St.PageFlip(book, {
-    width: pw, height: ph, size: 'fixed', showCover: true, usePortrait: !landscape,
-    maxShadowOpacity: 0.35, flippingTime: 650, mobileScrollSupport: false, startPage: start, autoSize: false
-  });
-  pf.loadFromHTML(pages);
+  var pf = new St.PageFlip(book, { width: pw, height: ph, size: 'fixed', showCover: true, usePortrait: !landscape, useMouseEvents: false, maxShadowOpacity: 0.3, flippingTime: 700, startPage: start, autoSize: false, drawShadow: true });
+  pf.loadFromHTML(book.querySelectorAll('.page'));
+
+  // PDF ачаалах, хуудсыг тод зурах
+  var doc = null, done = {}, busy = {};
+  var docP = pdfjsLib.getDocument({ url: PDF }).promise.then(function (d) { doc = d; return d; });
+  function renderPage(i) {
+    if (done[i] || busy[i]) return; busy[i] = true;
+    docP.then(function (d) { return d.getPage(i + 1); }).then(function (page) {
+      var vp = page.getViewport({ scale: s * dpr }), vp1 = page.getViewport({ scale: s });
+      var c = document.createElement('canvas'); c.width = Math.round(vp.width); c.height = Math.round(vp.height);
+      return page.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise.then(function () {
+        return new Promise(function (res) { c.toBlob(function (b) { res(b); }, 'image/jpeg', 0.92); });
+      }).then(function (blob) {
+        var inner = pages[i].querySelector('.inner');
+        var img = document.createElement('img'); img.className = 'pimg'; img.alt = ''; img.src = URL.createObjectURL(blob);
+        inner.insertBefore(img, inner.firstChild);
+        var ld = inner.querySelector('.loading'); if (ld) ld.remove();
+        var tl = document.createElement('div'); tl.className = 'textLayer'; tl.style.setProperty('--scale-factor', s);
+        inner.appendChild(tl);
+        return page.getTextContent().then(function (tc) {
+          return pdfjsLib.renderTextLayer({ textContentSource: tc, container: tl, viewport: vp1, textDivs: [] }).promise;
+        }).then(function () { done[i] = true; drawHL(i); });
+      });
+    }).catch(function () { busy[i] = false; });
+  }
+  function around(c) { for (var j = Math.max(0, c - 2); j <= Math.min(N - 1, c + 3); j++) renderPage(j); }
 
   function update(c) {
-    load(c); range.value = c + 1;
-    var shown = (landscape && c > 0 && c < N - 1) ? (c + 1) + '-' + Math.min(N, c + 2) : String(c + 1);
-    count.textContent = shown + ' / ' + N;
-    store('readPage', c);
+    around(c); range.value = c + 1;
+    count.textContent = ((landscape && c > 0 && c < N - 1) ? (c + 1) + '-' + Math.min(N, c + 2) : String(c + 1)) + ' / ' + N;
+    store('readPage', c); hideBar();
   }
   update(pf.getCurrentPageIndex());
   pf.on('flip', function (e) { update(e.data); });
 
-  document.getElementById('prev').onclick = function () { pf.flipPrev(); };
-  document.getElementById('next').onclick = function () { pf.flipNext(); };
+  function next() { pf.flipNext(); } function prev() { pf.flipPrev(); }
+  ['next', 'snext'].forEach(function (id) { document.getElementById(id).onclick = next; });
+  ['prev', 'sprev'].forEach(function (id) { document.getElementById(id).onclick = prev; });
   range.oninput = function () { count.textContent = range.value + ' / ' + N; };
   range.onchange = function () { pf.turnToPage(range.value - 1); update(range.value - 1); };
   document.addEventListener('keydown', function (e) {
-    if (zoom.classList.contains('on')) { if (e.key === 'Escape') closeZoom(); return; }
-    if (e.key === 'ArrowRight') pf.flipNext();
-    if (e.key === 'ArrowLeft') pf.flipPrev();
+    if (/INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
+    if (zoom.classList.contains('on') && e.key === 'Escape') { zoom.classList.remove('on'); return; }
+    if (e.key === 'ArrowRight') next(); if (e.key === 'ArrowLeft') prev();
   });
+  // Шударч эргүүлэх (текст сонгоогүй үед)
+  var ts = null;
+  main.addEventListener('touchstart', function (e) { if (e.touches.length === 1) ts = { x: e.touches[0].clientX, y: e.touches[0].clientY, t: Date.now() }; else ts = null; }, { passive: true });
+  main.addEventListener('touchend', function (e) {
+    if (!ts) return; var t = e.changedTouches[0], dx = t.clientX - ts.x, dy = Math.abs(t.clientY - ts.y);
+    var sel = window.getSelection(); var hasSel = sel && !sel.isCollapsed && sel.toString().trim();
+    if (!hasSel && Math.abs(dx) > 50 && dy < 60 && Date.now() - ts.t < 600) { dx < 0 ? next() : prev(); }
+    ts = null;
+  }, { passive: true });
+
+  // ===== Тодруулга, тэмдэглэл =====
+  var HL = []; try { HL = JSON.parse(store('hl_v1') || '[]') || []; } catch (e) { HL = []; }
+  function save() { store('hl_v1', JSON.stringify(HL)); document.getElementById('ncount').textContent = HL.length; }
+  document.getElementById('ncount').textContent = HL.length;
+
+  function textNodes(el) { var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), a = [], n; while ((n = w.nextNode())) a.push(n); return a; }
+  function offsetOf(tl, node, off) { var nodes = textNodes(tl), t = 0; for (var k = 0; k < nodes.length; k++) { if (nodes[k] === node) return t + off; t += nodes[k].length; } return -1; }
+  function _unused(tl, a, b) {
+    var nodes = textNodes(tl), t = 0, r = document.createRange(), sOk = false;
+    for (var k = 0; k < nodes.length; k++) {
+      var L = nodes[k].length;
+      if (!sOk && a <= t + L) { r.setStart(nodes[k], a - t); sOk = true; }
+      if (sOk && b <= t + L) { r.setEnd(nodes[k], b - t); return r; }
+      t += L;
+    }
+    return null;
+  }
+  function drawHL(i) {
+    var lay = pages[i].querySelector('.hlLayer'); if (!lay) return; lay.innerHTML = '';
+    HL.filter(function (h) { return h.p === i && h.r; }).forEach(function (h) {
+      h.r.forEach(function (R) {
+        var dv = document.createElement('div');
+        dv.style.cssText = 'left:' + R[0] * s + 'px;top:' + R[1] * s + 'px;width:' + R[2] * s + 'px;height:' + R[3] * s + 'px';
+        lay.appendChild(dv);
+      });
+      if (h.n && h.r.length) { var pin = document.createElement('div'); pin.className = 'pin'; pin.textContent = '✎'; pin.style.left = Math.max(2, h.r[0][0] * s - 19) + 'px'; pin.style.top = h.r[0][1] * s + 'px'; lay.appendChild(pin); }
+    });
+  }
+  function rectsOf(range, inner) {
+    var base = inner.getBoundingClientRect(), sc = (base.width / inner.offsetWidth || 1) * s, out = [];
+    var rs = range.getClientRects();
+    for (var k = 0; k < rs.length; k++) {
+      var R = rs[k]; if (R.width < 1 || R.height < 1) continue;
+      if (R.left < base.left - 2 || R.right > base.right + 2) continue;
+      out.push([+((R.left - base.left) / sc).toFixed(1), +((R.top - base.top) / sc).toFixed(1), +(R.width / sc).toFixed(1), +(R.height / sc).toFixed(1)]);
+    }
+    return out;
+  }
+
+  function hideBar() { bar.classList.remove('on'); cur = null; }
+  function readSel() {
+    var sel = window.getSelection(); if (!sel || sel.isCollapsed || !sel.rangeCount) return null;
+    var r = sel.getRangeAt(0), txt = sel.toString().replace(/\s+/g, ' ').trim(); if (txt.length < 2) return null;
+    var tl = (r.startContainer.nodeType === 3 ? r.startContainer.parentNode : r.startContainer).closest && (r.startContainer.nodeType === 3 ? r.startContainer.parentNode : r.startContainer).closest('.textLayer');
+    if (!tl) return null;
+    var pageEl = tl.closest('.page'); var i = +pageEl.getAttribute('data-i');
+    var endTl = (r.endContainer.nodeType === 3 ? r.endContainer.parentNode : r.endContainer).closest('.textLayer');
+    var a = offsetOf(tl, r.startContainer, r.startOffset), b;
+    if (endTl === tl) b = offsetOf(tl, r.endContainer, r.endOffset); else b = textNodes(tl).reduce(function (t, n) { return t + n.length; }, 0);
+    if (a < 0 || b <= a) return null;
+    return { p: i, a: a, b: b, text: txt, rect: r.getBoundingClientRect(), r: rectsOf(r, tl.parentNode) };
+  }
+  function showBar() {
+    var c = readSel(); if (!c) { hideBar(); return; }
+    cur = c; bar.classList.add('on');
+    var x = Math.min(window.innerWidth - 110, Math.max(110, c.rect.left + c.rect.width / 2)), y = Math.max(60, c.rect.top - 8);
+    bar.style.left = x + 'px'; bar.style.top = y + 'px';
+  }
+  var selT; document.addEventListener('selectionchange', function () { clearTimeout(selT); selT = setTimeout(showBar, 350); });
+  bar.addEventListener('mousedown', function (e) { e.preventDefault(); });
+  function addHL(note) {
+    if (!cur) return null;
+    var h = { id: Date.now().toString(36), p: cur.p, a: cur.a, b: cur.b, r: cur.r, t: cur.text.slice(0, 600), n: note || '', d: Date.now() };
+    HL.push(h); save(); drawHL(h.p); window.getSelection().removeAllRanges(); hideBar(); return h;
+  }
+  document.getElementById('hlBtn').onclick = function () { if (addHL()) toast('Тодруулж хадгаллаа ✓'); };
+  var dlg = document.getElementById('dlg'), dtext = document.getElementById('dtext'), editing = null, pending = null;
+  document.getElementById('noteBtn').onclick = function () { if (!cur) return; pending = cur; editing = null; document.getElementById('dq').textContent = '“' + cur.text + '”'; dtext.value = ''; dlg.classList.add('on'); setTimeout(function () { dtext.focus(); }, 50); };
+  document.getElementById('dcancel').onclick = function () { dlg.classList.remove('on'); };
+  document.getElementById('dsave').onclick = function () {
+    var v = dtext.value.trim();
+    if (editing) { editing.n = v; save(); drawHL(editing.p); renderList(); }
+    else if (pending) { cur = pending; addHL(v); toast('Тэмдэглэл хадгалагдлаа ✓'); }
+    dlg.classList.remove('on'); editing = null; pending = null;
+  };
+
+  // Самбар
+  var panel = document.getElementById('panel'), shade = document.getElementById('shade'), list = document.getElementById('nlist');
+  function openPanel() { renderList(); panel.classList.add('on'); shade.classList.add('on'); }
+  function closePanel() { panel.classList.remove('on'); shade.classList.remove('on'); }
+  document.getElementById('notesBtn').onclick = openPanel; document.getElementById('pclose').onclick = closePanel; shade.onclick = closePanel;
+  function renderList() {
+    list.innerHTML = '';
+    if (!HL.length) { list.innerHTML = '<div class="empty">Одоохондоо тэмдэглэл алга.<br>Хуудсан дээрх текстээ хулганаар чирж эсвэл утсан дээр удаан дарж сонгоод «Тодруулах» эсвэл «Тэмдэглэл»-ийг дараарай.</div>'; return; }
+    HL.slice().sort(function (x, y) { return x.p - y.p || x.a - y.a; }).forEach(function (h) {
+      var el = document.createElement('div'); el.className = 'note';
+      var qd = document.createElement('div'); qd.className = 'q'; qd.textContent = '“' + h.t + '”'; qd.onclick = function () { closePanel(); pf.turnToPage(h.p); update(h.p); };
+      el.appendChild(qd);
+      if (h.n) { var nd = document.createElement('div'); nd.className = 'n'; nd.textContent = h.n; el.appendChild(nd); }
+      var m = document.createElement('div'); m.className = 'meta';
+      var sp = document.createElement('span'); sp.textContent = (h.p + 1) + '-р хуудас'; m.appendChild(sp);
+      var go = document.createElement('button'); go.textContent = 'Очих'; go.onclick = qd.onclick; m.appendChild(go);
+      var ed = document.createElement('button'); ed.textContent = h.n ? 'Засах' : 'Тэмдэглэл нэмэх'; ed.onclick = function () { editing = h; pending = null; document.getElementById('dq').textContent = '“' + h.t + '”'; dtext.value = h.n || ''; dlg.classList.add('on'); }; m.appendChild(ed);
+      var del = document.createElement('button'); del.textContent = 'Устгах'; del.onclick = function () { HL = HL.filter(function (x) { return x !== h; }); save(); drawHL(h.p); renderList(); }; m.appendChild(del);
+      el.appendChild(m); list.appendChild(el);
+    });
+  }
+  document.getElementById('copyAll').onclick = function () {
+    var txt = HL.slice().sort(function (x, y) { return x.p - y.p || x.a - y.a; }).map(function (h) { return '[' + (h.p + 1) + '-р хуудас] “' + h.t + '”' + (h.n ? '\n— ' + h.n : ''); }).join('\n\n');
+    if (!txt) { toast('Хуулах тэмдэглэл алга'); return; }
+    function ok() { toast('Тэмдэглэлүүд хуулагдлаа ✓'); }
+    try { navigator.clipboard.writeText('Гэрээсээ авч явсан зүйлс - миний тэмдэглэл\n\n' + txt).then(ok, function () {}); } catch (e) {}
+  };
 
   // Томруулах
   var zoom = document.getElementById('zoom'), zimg = zoom.querySelector('img');
-  function closeZoom() { zoom.classList.remove('on'); }
   document.getElementById('zoomBtn').onclick = function () {
-    zimg.src = src(pf.getCurrentPageIndex()); zoom.scrollTop = 0; zoom.classList.add('on');
+    var i = pf.getCurrentPageIndex();
+    docP.then(function (d) { return d.getPage(i + 1); }).then(function (page) {
+      var w = Math.min(1100, window.innerWidth * 1.75) * Math.min(2, window.devicePixelRatio || 1);
+      var vp = page.getViewport({ scale: w / PW }), c = document.createElement('canvas'); c.width = vp.width; c.height = vp.height;
+      return page.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise.then(function () { zimg.src = c.toDataURL('image/jpeg', .9); zoom.scrollTop = 0; zoom.classList.add('on'); });
+    });
   };
-  document.getElementById('zoomclose').onclick = closeZoom;
+  document.getElementById('zoomclose').onclick = function () { zoom.classList.remove('on'); };
 
-  // Анх орж ирэхэд зааврыг түр харуулах
-  var hint = document.getElementById('hint');
-  setTimeout(function () { hint.style.opacity = 0; }, 3500);
+  if (!store('readHint')) { setTimeout(function () { toast('Текст сонгож тодруулах, тэмдэглэл нэмэх боломжтой ✎'); }, 1200); store('readHint', '1'); }
 
-  // Дэлгэцийн хэмжээ мэдэгдэхүйц өөрчлөгдвөл дахин зохицуулах
   var lw = window.innerWidth, timer;
   window.addEventListener('resize', function () {
     clearTimeout(timer);
-    timer = setTimeout(function () {
-      if (Math.abs(window.innerWidth - lw) < 60) return;
-      location.replace('read.html?p=' + (pf.getCurrentPageIndex() + 1));
-    }, 400);
+    timer = setTimeout(function () { if (Math.abs(window.innerWidth - lw) < 80) return; location.replace('read.html?p=' + (pf.getCurrentPageIndex() + 1)); }, 400);
   });
 })();
 </script>

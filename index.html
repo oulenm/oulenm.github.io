@@ -9,306 +9,306 @@
 <meta property="og:description" content="Эцэг эх, гэр бүлийнхээ харилцааг хамтдаа ойлгох, өөртэйгөө ажиллах бяцхан дэвтэр. Үнэгүй.">
 <meta property="og:image" content="https://oulenm.github.io/cover.jpg">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#FBF6EE">
+<meta name="theme-color" content="#F6F2EC">
 <script>document.documentElement.classList.add("js")</script>
 <style>
 @font-face { font-family: "Google Sans"; src: url(GoogleSans-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Google Sans"; src: url(GoogleSans-700.woff2) format("woff2"); font-weight: 700; font-display: swap; }
 :root {
-  --paper: #FBF6EE; --ink: #3E332B; --soft: #8A7766; --terra: #B8664A; --terra-d: #9E5239; --peach: #F2C9A8;
-  --sage: #8FA67C; --sagebg: #EEF1E6; --peachbg: #FAEADD; --line: #E8DACA; --card: #FFFDF9; --blue: #3A5A93;
-  --shadow: 0 1px 2px rgba(62,51,43,.05), 0 8px 28px rgba(62,51,43,.08);
+  --bg: #F6F2EC; --ink: #1E1B18; --mute: #6F655C; --line: rgba(30,27,24,.1); --card: #FFFFFF;
+  --accent: #C2643F; --accent-d: #A9512F; --soft: #F1E6DA; --blue: #243B70; --cream: #FBEFE3;
+  --r: 28px;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.6 Arial, "Liberation Sans", Helvetica, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
-h1, h2, h3, h4, .kick, .btn, nav, .chip, .stat b, .pill, .toast { font-family: "Google Sans", Arial, sans-serif; }
-a { color: var(--terra); }
-img { max-width: 100%; }
-.wrap { max-width: 1040px; margin: 0 auto; padding: 0 22px; }
-.kick { display: inline-block; font-size: 12.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--terra); margin-bottom: 10px; }
-section { padding: 56px 0; position: relative; }
-.shead { text-align: center; max-width: 620px; margin: 0 auto 30px; }
-.shead h2 { font-size: clamp(25px, 4vw, 32px); line-height: 1.25; margin: 0 0 8px; }
-.shead p { margin: 0; color: var(--soft); }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 "Google Sans", Arial, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+a { color: inherit; }
+img { max-width: 100%; display: block; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+.eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.eyebrow::before { content: ""; width: 18px; height: 2px; background: currentColor; border-radius: 2px; }
+h1, h2, h3, h4 { letter-spacing: -.025em; line-height: 1.08; margin: 0; }
+section { padding: 90px 0; }
+.head { max-width: 720px; margin-bottom: 40px; }
+.head h2 { font-size: clamp(32px, 5vw, 54px); margin-top: 12px; }
+.head p { color: var(--mute); font-size: 18px; margin: 14px 0 0; }
 
-/* Цэс */
-nav { position: sticky; top: 0; z-index: 20; background: rgba(251,246,238,.86); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid transparent; transition: border-color .3s; }
-nav.scrolled { border-color: var(--line); }
-nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; gap: 14px; }
-nav .logo { font-weight: 700; color: var(--ink); text-decoration: none; font-size: 19px; flex: none; }
-nav .logo span { color: var(--terra); }
-nav .links { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+nav { position: fixed; top: 14px; left: 50%; transform: translateX(-50%); z-index: 30; display: flex; align-items: center; gap: 4px; padding: 6px 6px 6px 18px; border-radius: 99px; background: rgba(255,255,255,.72); backdrop-filter: saturate(160%) blur(14px); -webkit-backdrop-filter: saturate(160%) blur(14px); border: 1px solid rgba(255,255,255,.8); box-shadow: 0 8px 30px rgba(30,27,24,.08); max-width: calc(100% - 24px); }
+nav .logo { font-weight: 700; text-decoration: none; margin-right: 10px; font-size: 16px; white-space: nowrap; }
+nav .links { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; }
 nav .links::-webkit-scrollbar { display: none; }
-nav .links a { flex: none; color: var(--soft); text-decoration: none; font-size: 15px; padding: 6px 12px; border-radius: 99px; transition: background .2s, color .2s; }
-nav .links a:hover { background: var(--peachbg); color: var(--terra); }
+nav .links a { flex: none; text-decoration: none; color: var(--mute); font-size: 14.5px; padding: 8px 13px; border-radius: 99px; transition: background .2s, color .2s; }
+nav .links a:hover { background: var(--soft); color: var(--ink); }
+nav .links a.cta { background: var(--ink); color: #fff; }
+nav .links a.cta:hover { background: var(--accent); }
 
-/* Товч */
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: var(--terra); color: #fff; text-decoration: none; padding: 13px 24px; border-radius: 99px; font-weight: 700; font-size: 16px; border: 0; cursor: pointer; transition: transform .15s, background .2s, box-shadow .2s; box-shadow: 0 6px 18px rgba(184,102,74,.25); white-space: nowrap; }
-.btn:hover { background: var(--terra-d); transform: translateY(-1px); }
-.btn:active { transform: translateY(0); }
-.btn.ghost { background: var(--card); color: var(--terra); box-shadow: inset 0 0 0 1.5px var(--terra); }
-.btn.ghost:hover { background: var(--peachbg); }
-.btn svg { width: 18px; height: 18px; flex: none; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 54px; padding: 0 26px; border-radius: 99px; background: var(--ink); color: #fff; text-decoration: none; font: 700 16px "Google Sans", Arial, sans-serif; border: 0; cursor: pointer; transition: transform .2s, background .2s; white-space: nowrap; }
+.btn:hover { background: var(--accent); transform: translateY(-2px); }
+.btn.light { background: var(--card); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+.btn.light:hover { background: var(--soft); }
+.btn.accent { background: var(--accent); }
+.btn.accent:hover { background: var(--accent-d); }
+.btn svg { width: 19px; height: 19px; flex: none; }
 
-/* Нүүр */
-.hero { padding: 44px 0 30px; overflow: hidden; }
-.hero .wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; }
-.hero h1 { font-size: clamp(34px, 5.4vw, 56px); line-height: 1.12; margin: 0 0 18px; letter-spacing: -.01em; }
-.hero h1 em { font-style: normal; color: var(--terra); }
-.hero p.lead { font-size: 19px; color: var(--soft); margin: 0 0 28px; max-width: 470px; }
-.hero .cta { display: flex; flex-wrap: wrap; gap: 12px; }
-.stage { position: relative; display: flex; justify-content: center; padding: 20px 0; }
-.stage .blot { position: absolute; width: 120%; max-width: 560px; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(-8deg); opacity: .7; pointer-events: none; }
-.cover3d { position: relative; width: min(330px, 80%); transform: perspective(1200px) rotateY(-14deg) rotateX(3deg) rotate(2deg); transition: transform .6s cubic-bezier(.2,.8,.2,1); border-radius: 4px 10px 10px 4px; box-shadow: -14px 24px 50px rgba(30,40,70,.28), 0 2px 6px rgba(0,0,0,.12); }
-.cover3d:hover { transform: perspective(1200px) rotateY(-4deg) rotateX(1deg) rotate(0); }
-.cover3d img { display: block; width: 100%; border-radius: 4px 10px 10px 4px; }
-.cover3d::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 14px; background: linear-gradient(90deg, rgba(0,0,0,.25), rgba(255,255,255,.15) 60%, transparent); border-radius: 4px 0 0 4px; }
-.sticker { position: absolute; right: 2%; top: 6%; width: 92px; height: 92px; border-radius: 50%; background: var(--peach); color: var(--ink); display: grid; place-items: center; text-align: center; font: 700 15px/1.15 "Google Sans", Arial, sans-serif; transform: rotate(12deg); box-shadow: 0 8px 20px rgba(62,51,43,.15); }
-.sticker small { display: block; font-weight: 400; font-size: 11.5px; color: var(--soft); }
+.hero { padding: 150px 0 40px; text-align: center; position: relative; }
+.hero::before { content: ""; position: absolute; inset: -200px 0 auto; height: 700px; background: radial-gradient(600px 300px at 50% 40%, rgba(242,201,168,.55), transparent 70%); z-index: -1; }
+.hero h1 { font-size: clamp(44px, 8.4vw, 104px); line-height: .98; letter-spacing: -.045em; margin: 22px auto 24px; max-width: 980px; }
+.hero p { color: var(--mute); font-size: clamp(17px, 2vw, 21px); max-width: 560px; margin: 0 auto 34px; }
+.hero .cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.showcase { margin: 64px auto 0; max-width: 1120px; padding: 0 20px; }
+.showcase .frame { position: relative; border-radius: 36px; overflow: hidden; background: var(--blue); aspect-ratio: 16 / 8; box-shadow: 0 40px 80px -30px rgba(36,59,112,.45); }
+.showcase .frame img.art { width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; }
+.showcase .float { position: absolute; left: 28px; bottom: 28px; display: flex; align-items: center; gap: 14px; padding: 12px 18px 12px 12px; border-radius: 20px; background: rgba(255,255,255,.88); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); text-align: left; text-decoration: none; }
+.showcase .float img { width: 46px; border-radius: 6px; box-shadow: 0 4px 10px rgba(0,0,0,.2); }
+.showcase .float b { display: block; font-size: 15px; }
+.showcase .float span { font-size: 13px; color: var(--mute); }
 
-/* Дэвтэр */
-.chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 0 0 30px; padding: 0; list-style: none; }
-.chip { flex: 0 1 300px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px 16px 16px 52px; position: relative; font-size: 15.5px; line-height: 1.4; box-shadow: var(--shadow); }
-.chip::before { content: attr(data-n); position: absolute; left: 14px; top: 14px; width: 26px; height: 26px; border-radius: 50%; background: var(--peachbg); color: var(--terra); font-weight: 700; font-size: 13px; display: grid; place-items: center; }
-.bookbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 22px 26px; box-shadow: var(--shadow); }
-.stats { display: flex; flex-wrap: wrap; gap: 26px; }
-.stat { display: flex; align-items: center; gap: 8px; }
-.stat::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--terra); }
-.stat b { display: block; font-size: 18px; line-height: 1.1; color: var(--terra); }
-.stat span { font-size: 13.5px; color: var(--soft); }
-.bookbar .cta { display: flex; flex-wrap: wrap; gap: 10px; }
-.credits { text-align: center; font-size: 14px; color: var(--soft); margin: 16px 0 0; }
+.bento { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; }
+.tile { background: var(--card); border-radius: var(--r); padding: 30px; border: 1px solid var(--line); position: relative; overflow: hidden; }
+.t-main { grid-column: span 7; display: flex; flex-direction: column; }
+.t-main h3 { font-size: clamp(30px, 4vw, 44px); margin: 14px 0 12px; }
+.t-main p.sub { color: var(--mute); margin: 0 0 26px; font-size: 18px; max-width: 520px; }
+.t-main .cta { display: flex; gap: 10px; flex-wrap: wrap; margin-top: auto; }
+.t-main .cred { font-size: 13.5px; color: var(--mute); margin: 18px 0 0; }
+.t-cover { grid-column: span 5; background: var(--blue); border: 0; display: grid; place-items: center; padding: 40px; min-height: 420px; }
+.t-cover img { width: min(270px, 74%); border-radius: 6px 12px 12px 6px; box-shadow: 0 30px 60px rgba(0,0,0,.35); transform: rotate(-3deg); transition: transform .5s; }
+.t-cover:hover img { transform: rotate(0) scale(1.02); }
+.t-for { grid-column: span 7; }
+.t-for h4 { font-size: 20px; margin-bottom: 16px; }
+.t-for ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.t-for li { display: flex; gap: 12px; align-items: flex-start; padding: 11px 0; border-top: 1px solid var(--line); font-size: 16.5px; line-height: 1.45; }
+.t-for li:first-child { border-top: 0; }
+.t-for li::before { content: ""; flex: none; width: 22px; height: 22px; margin-top: 1px; border-radius: 50%; background: var(--soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C2643F' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12 4 4 8-8'/%3E%3C/svg%3E") center / 13px no-repeat; }
+.t-stats { grid-column: span 5; display: grid; grid-template-rows: repeat(3, 1fr); gap: 16px; padding: 0; background: transparent; border: 0; }
+.stat { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 22px 26px; display: flex; align-items: center; gap: 18px; }
+.stat .ic { width: 48px; height: 48px; border-radius: 16px; background: var(--soft); display: grid; place-items: center; flex: none; font-size: 22px; }
+.stat b { font-size: 20px; letter-spacing: -.01em; }
 
-/* Удахгүй, санал */
-.soon { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-.sbook { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px 20px 20px 34px; overflow: hidden; display: flex; flex-direction: column; min-height: 230px; box-shadow: var(--shadow); transition: transform .25s, box-shadow .25s; }
-.sbook:hover { transform: translateY(-3px); box-shadow: 0 2px 4px rgba(62,51,43,.05), 0 16px 36px rgba(62,51,43,.12); }
-.sbook::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 12px; background: var(--spine, var(--peach)); }
-.sbook .blot { position: absolute; right: -70px; top: -40px; width: 230px; opacity: .4; pointer-events: none; }
-.sbook > .n { position: absolute; right: 16px; top: 18px; display: inline-flex; align-items: center; gap: 5px; height: 28px; padding: 0 10px; border-radius: 99px; background: var(--card); border: 1px solid var(--line); color: var(--terra); font: 700 13.5px "Google Sans", Arial, sans-serif; transition: transform .3s; }
-.sbook > .n svg { width: 14px; height: 14px; }
-.sbook > .n.bump { animation: pop .5s; }
-.sbook .tag { position: relative; align-self: flex-start; font: 12px "Google Sans", Arial, sans-serif; color: var(--soft); border: 1px solid var(--line); border-radius: 99px; padding: 2px 10px; margin-bottom: 14px; background: var(--paper); }
-.sbook h4 { position: relative; font-size: 20px; line-height: 1.25; margin: 0 0 6px; }
-.sbook p { position: relative; margin: 0 0 18px; color: var(--soft); font-size: 15px; line-height: 1.45; }
-.pill { position: relative; margin-top: auto; display: flex; align-items: center; justify-content: center; gap: 9px; width: 100%; min-height: 46px; padding: 8px 14px; border-radius: 99px; border: 1.5px solid var(--terra); background: var(--card); color: var(--terra); font-size: 14.5px; font-weight: 700; cursor: pointer; text-align: left; transition: background .25s, color .25s; }
-.pill:hover { background: var(--peachbg); }
-.pill .heart { width: 20px; height: 20px; flex: none; transition: transform .3s; }
-.pill .lbl { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.pill.on { background: var(--terra); color: #fff; cursor: default; }
+.dark { background: var(--blue); color: #fff; border-radius: 44px; margin: 0 12px; }
+.dark .head p { color: rgba(255,255,255,.7); }
+.dark .eyebrow { color: #F2C9A8; }
+.soon { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.sbook { position: relative; border-radius: var(--r); padding: 26px; min-height: 280px; display: flex; flex-direction: column; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12); overflow: hidden; transition: background .3s, transform .3s; }
+.sbook:hover { background: rgba(255,255,255,.11); transform: translateY(-4px); }
+.sbook .glow { position: absolute; width: 220px; height: 220px; right: -70px; top: -70px; border-radius: 50%; filter: blur(40px); opacity: .55; }
+.sbook .top { position: relative; display: flex; justify-content: space-between; align-items: center; margin-bottom: 22px; }
+.sbook .tag { font-size: 12.5px; padding: 4px 11px; border-radius: 99px; background: rgba(255,255,255,.12); color: rgba(255,255,255,.85); }
+.sbook .n { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: 14px; color: #fff; }
+.sbook .n svg { width: 15px; height: 15px; color: #F2C9A8; }
+.sbook .n.bump { animation: pop .5s; }
+.sbook h4 { position: relative; font-size: 25px; margin-bottom: 10px; }
+.sbook p { position: relative; color: rgba(255,255,255,.7); margin: 0 0 24px; font-size: 15.5px; line-height: 1.5; }
+.pill { position: relative; margin-top: auto; display: flex; align-items: center; justify-content: center; gap: 9px; width: 100%; height: 50px; border-radius: 99px; border: 0; background: #fff; color: var(--blue); font: 700 15px "Google Sans", Arial, sans-serif; cursor: pointer; transition: background .25s, color .25s, transform .2s; }
+.pill:hover { transform: translateY(-1px); }
+.pill .heart { width: 19px; height: 19px; flex: none; }
+.pill.on { background: var(--accent); color: #fff; cursor: default; }
 .pill.on .heart path { fill: currentColor; }
-.pill.on .heart { transform: scale(1.15); }
 .pill.pop .heart { animation: pop .5s; }
-@keyframes pop { 0% { transform: scale(1); } 40% { transform: scale(1.5); } 100% { transform: scale(1.15); } }
+@keyframes pop { 0% { transform: scale(1); } 40% { transform: scale(1.45); } 100% { transform: scale(1); } }
 
-/* Кофе */
-.coffee { display: grid; grid-template-columns: 220px 1fr; gap: 34px; align-items: center; background: var(--peachbg); border-radius: 26px; padding: 38px; position: relative; overflow: hidden; }
-.cup { width: 100%; max-width: 200px; margin: 0 auto; display: block; }
-.cup .steam { stroke-dasharray: 6 8; animation: steam 2.4s linear infinite; }
-.cup .steam.s2 { animation-delay: .8s; }
-.cup .steam.s3 { animation-delay: 1.6s; }
-@keyframes steam { from { stroke-dashoffset: 28; opacity: .9; } to { stroke-dashoffset: 0; opacity: .3; } }
-.coffee h2 { margin: 0 0 10px; font-size: clamp(25px, 4vw, 32px); }
-.coffee p { margin: 0 0 18px; }
-.tickets { display: grid; gap: 10px; margin-bottom: 14px; }
-.ticket { display: flex; align-items: center; gap: 14px; background: var(--card); border-radius: 14px; padding: 12px 12px 12px 18px; border: 1px dashed #E3C3AA; }
+.coffee { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.c-left { background: var(--cream); border: 0; display: flex; flex-direction: column; justify-content: space-between; min-height: 380px; }
+.c-left h2 { font-size: clamp(32px, 4.6vw, 50px); margin: 12px 0 16px; }
+.c-left p { color: var(--mute); margin: 0; }
+.c-right { display: flex; flex-direction: column; gap: 12px; }
+.ticket { display: flex; align-items: center; gap: 14px; background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 18px 18px 18px 22px; }
 .ticket .info { flex: 1; min-width: 0; }
-.ticket .num { display: block; font: 700 19px/1.2 "Google Sans", Arial, sans-serif; letter-spacing: .03em; overflow-wrap: anywhere; }
-.ticket .who { font-size: 13.5px; color: var(--soft); }
-.copy { flex: none; width: 46px; height: 46px; border-radius: 12px; border: 0; background: var(--peachbg); color: var(--terra); cursor: pointer; display: grid; place-items: center; transition: background .2s; }
-.copy:hover { background: #F5D9C3; }
+.ticket .lbl { font-size: 13px; color: var(--mute); }
+.ticket .num { display: block; font-weight: 700; font-size: 21px; letter-spacing: .02em; overflow-wrap: anywhere; }
+.copy { flex: none; width: 48px; height: 48px; border-radius: 14px; border: 0; background: var(--soft); color: var(--accent); cursor: pointer; display: grid; place-items: center; transition: background .2s; }
+.copy:hover { background: #EADBCB; }
 .copy svg { width: 20px; height: 20px; }
-.copy .ok { display: none; }
-.copy.done .ok { display: block; }
-.copy.done .cp { display: none; }
-.coffee .small { font-size: 14.5px; color: var(--soft); margin: 0; }
+.copy .ok { display: none; } .copy.done .ok { display: block; } .copy.done .cp { display: none; }
+.choose { background: var(--ink); color: #fff; border-radius: 22px; padding: 22px; transition: box-shadow .4s; }
+.choose p { margin: 0 0 14px; font-weight: 700; }
+.choose .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.choose .btn { width: 100%; height: 52px; font-size: 15px; padding: 0 14px; }
+.choose .btn.light { box-shadow: none; }
+.choose.pulse { box-shadow: 0 0 0 6px rgba(194,100,63,.45); }
+.c-right .after { font-size: 14.5px; color: var(--mute); margin: 4px 4px 0; }
 
-/* Сэтгэгдэл */
-.cgrid { display: grid; grid-template-columns: 380px 1fr; gap: 26px; align-items: start; }
-.cform { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 24px; box-shadow: var(--shadow); position: sticky; top: 80px; }
-.cform label { display: block; font-size: 14px; color: var(--soft); margin: 0 0 6px; }
-.cform input, .cform textarea { width: 100%; font: inherit; font-size: 16px; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 11px 13px; margin-bottom: 14px; transition: border-color .2s, box-shadow .2s; }
-.cform textarea { min-height: 120px; resize: vertical; }
-.cform input:focus, .cform textarea:focus { outline: none; border-color: var(--terra); box-shadow: 0 0 0 3px rgba(184,102,74,.15); }
+.cgrid { display: grid; grid-template-columns: 5fr 7fr; gap: 16px; align-items: start; }
+.cform label { display: block; font-size: 14px; color: var(--mute); margin: 0 0 6px; }
+.cform input, .cform textarea { width: 100%; font: inherit; font-size: 16px; color: var(--ink); background: var(--bg); border: 1px solid transparent; border-radius: 16px; padding: 13px 15px; margin-bottom: 14px; transition: border-color .2s, background .2s; }
+.cform textarea { min-height: 130px; resize: vertical; }
+.cform input:focus, .cform textarea:focus { outline: none; border-color: var(--accent); background: #fff; }
 .cform .btn { width: 100%; }
-.cform .rules { font-size: 13px; color: var(--soft); margin: 14px 0 0; line-height: 1.45; }
+.cform .rules { font-size: 13px; color: var(--mute); margin: 14px 0 0; line-height: 1.5; }
 .clist { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
-.clist li { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px 16px 66px; position: relative; }
-.clist .av { position: absolute; left: 16px; top: 16px; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font: 700 15px "Google Sans", Arial, sans-serif; color: #fff; }
-.clist .who { font: 700 15px "Google Sans", Arial, sans-serif; }
-.clist .when { color: var(--soft); font-size: 13px; margin-left: 8px; }
-.clist p { margin: 4px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 16px; }
-.cempty { text-align: center; color: var(--soft); border: 1.5px dashed var(--line); border-radius: 16px; padding: 34px 20px; margin: 0; }
+.clist li { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 20px 22px 20px 74px; position: relative; }
+.clist .av { position: absolute; left: 20px; top: 20px; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; color: #fff; }
+.clist .who { font-weight: 700; }
+.clist .when { color: var(--mute); font-size: 13px; margin-left: 8px; }
+.clist p { margin: 4px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.cempty { display: grid; place-items: center; text-align: center; color: var(--mute); border: 1.5px dashed rgba(30,27,24,.15); border-radius: var(--r); padding: 50px 24px; margin: 0; min-height: 220px; }
 
-/* Тухай */
-.about { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
-.about .box { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 28px; box-shadow: var(--shadow); }
-.about h3 { margin: 0 0 12px; font-size: 21px; }
-.about p { margin: 0 0 12px; }
-.about .note { background: var(--peachbg); border-radius: 12px; padding: 12px 14px; font-size: 15px; }
-.about .help { background: var(--sagebg); border-color: transparent; box-shadow: none; }
-.help ul { margin: 0; padding-left: 0; list-style: none; }
-.help li { padding: 8px 0; border-top: 1px solid rgba(62,51,43,.08); font-size: 15.5px; }
-.about .small { font-size: 14px; color: var(--soft); margin: 14px 0 0; }
+.about { display: grid; grid-template-columns: 7fr 5fr; gap: 16px; }
+.about h3 { font-size: 28px; margin-bottom: 14px; }
+.about p { margin: 0 0 14px; }
+.about .note { background: var(--soft); border-radius: 16px; padding: 14px 16px; font-size: 15.5px; }
+.about .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 18px; }
+.about .row a.mail { color: var(--mute); font-size: 14.5px; }
+.help { background: #EEF1E6; border: 0; }
+.help ul { list-style: none; padding: 0; margin: 0; }
+.help li { padding: 10px 0; border-top: 1px solid rgba(30,27,24,.08); font-size: 15.5px; }
 
-footer { padding: 30px 0 46px; color: var(--soft); font-size: 14px; text-align: center; }
-footer a { color: var(--soft); }
+footer { padding: 70px 0 50px; text-align: center; color: var(--mute); font-size: 14px; }
+footer .big { font-size: clamp(56px, 14vw, 170px); font-weight: 700; letter-spacing: -.06em; color: rgba(30,27,24,.06); line-height: .9; margin-bottom: 20px; user-select: none; }
+footer a { color: var(--mute); }
 
-/* Мэдэгдэл */
-.toast { position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom)); transform: translate(-50%, 30px); background: var(--ink); color: #fff; padding: 12px 20px; border-radius: 99px; font-size: 15px; opacity: 0; pointer-events: none; transition: opacity .3s, transform .3s; z-index: 50; max-width: calc(100% - 32px); text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,.2); }
+.toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translate(-50%, 30px); background: var(--ink); color: #fff; padding: 13px 22px; border-radius: 99px; font-size: 15px; opacity: 0; pointer-events: none; transition: opacity .3s, transform .3s; z-index: 50; max-width: calc(100% - 32px); text-align: center; box-shadow: 0 12px 30px rgba(0,0,0,.2); }
 .toast.on { opacity: 1; transform: translate(-50%, 0); }
 
-/* Гарч ирэх хөдөлгөөн */
-.js .rv { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+.js .rv { opacity: 0; transform: translateY(24px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); }
 .js .rv.in { opacity: 1; transform: none; }
-@media (prefers-reduced-motion: reduce) { .js .rv { opacity: 1; transform: none; transition: none; } .cup .steam { animation: none; } html { scroll-behavior: auto; } }
+@media (prefers-reduced-motion: reduce) { .js .rv { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
 
-@media (max-width: 860px) {
-  .hero .wrap { grid-template-columns: 1fr; gap: 10px; text-align: center; }
-  .hero .stage { order: -1; padding: 10px 0 0; }
-  .cover3d { width: min(230px, 62%); }
-  .sticker { width: 76px; height: 76px; font-size: 13px; right: 8%; }
-  .hero p.lead { margin-left: auto; margin-right: auto; }
-  .hero .cta { justify-content: center; }
+@media (max-width: 900px) {
+  section { padding: 64px 0; }
+  .t-main, .t-cover, .t-for, .t-stats { grid-column: 1 / -1; }
+  .t-cover { display: none; }
+  .tile.t-stats { padding: 0; }
+  .t-stats { grid-template-rows: none; grid-template-columns: repeat(3, 1fr); }
+  .stat { flex-direction: column; align-items: flex-start; gap: 10px; padding: 18px; }
+  .stat b { font-size: 16px; }
   .soon { grid-template-columns: 1fr; }
   .sbook { min-height: 0; }
-  .coffee { grid-template-columns: 1fr; padding: 28px 22px; text-align: center; gap: 10px; }
-  .cup { max-width: 130px; }
-  .ticket { text-align: left; }
-  .cgrid { grid-template-columns: 1fr; }
-  .cform { position: static; }
-  .about { grid-template-columns: 1fr; }
+  .coffee, .cgrid, .about { grid-template-columns: 1fr; }
+  .c-left { min-height: 0; }
+  .dark { border-radius: 32px; margin: 0 8px; }
 }
-@media (max-width: 520px) {
+@media (max-width: 560px) {
   body { font-size: 16px; }
-  .wrap { padding: 0 18px; }
-  section { padding: 40px 0; }
-  nav .logo { font-size: 17px; }
-  nav .links a { padding: 6px 9px; font-size: 14px; }
-  .hero h1 { font-size: 32px; }
-  .hero p.lead { font-size: 17px; }
-  .hero .cta .btn, .bookbar .cta .btn { flex: 1 1 100%; }
-  .bookbar { padding: 20px; }
-  .bookbar .cta { width: 100%; }
-  .stats { gap: 18px; width: 100%; justify-content: space-between; }
-  .stat b { font-size: 16px; }
-  .chip { font-size: 15px; }
-  .ticket .num { font-size: 17px; }
-  .about .box, .cform { padding: 22px; }
+  nav { padding-left: 14px; top: 10px; }
+  nav .logo { margin-right: 4px; font-size: 15px; }
+  nav .links a { padding: 7px 10px; font-size: 13.5px; }
+  nav .links a.hide-s { display: none; }
+  .hero { padding: 116px 0 20px; }
+  .hero .cta .btn { flex: 1 1 100%; }
+  .showcase { margin-top: 40px; padding: 0 12px; }
+  .showcase .frame { aspect-ratio: 4 / 5; border-radius: 28px; }
+  .showcase .float { left: 14px; right: 14px; bottom: 14px; }
+  .tile { padding: 24px; border-radius: 24px; }
+  .t-main .cta .btn { flex: 1 1 100%; }
+  .t-stats { grid-template-columns: 1fr; }
+  .stat { flex-direction: row; align-items: center; }
+  .choose .opts { grid-template-columns: 1fr; }
+  .ticket .num { font-size: 18px; }
+  .head { margin-bottom: 28px; }
 }
 </style>
 </head>
 <body>
 
-<nav id="nav"><div class="wrap">
-  <a class="logo" href="#">@oulen<span>m</span></a>
-  <div class="links"><a href="#books">Дэвтрүүд</a><a href="#next">Удахгүй</a><a href="#coffee">Кофе</a><a href="#comments">Сэтгэгдэл</a><a href="#about">Тухай</a></div>
-</div></nav>
+<nav aria-label="Цэс">
+  <a class="logo" href="#top">@oulenm</a>
+  <div class="links"><a href="#book">Дэвтэр</a><a href="#next" class="hide-s">Удахгүй</a><a href="#comments">Сэтгэгдэл</a><a href="#about" class="hide-s">Тухай</a><a class="cta" href="read.html">Унших</a></div>
+</nav>
 
-<header class="hero"><div class="wrap">
-  <div>
-    <div class="kick" data-t="kick_hero">Өөртэйгөө ажиллах дэвтэр</div>
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="eyebrow" data-t="kick_hero">Өөртэйгөө ажиллах дэвтэр</div>
     <h1 data-t="hero_title">Өөрийгөө ойлгох<br>бяцхан дэвтрүүд</h1>
-    <p class="lead" data-t="hero_text">Сэтгэл зүйн өөртэйгөө ажиллах дэвтрүүд. Үнэгүй уншиж, хэрэгтэй хүнтэйгээ хуваалцаж болно.</p>
+    <p data-t="hero_text">Сэтгэл зүйн өөртэйгөө ажиллах дэвтрүүд. Үнэгүй уншиж, хэрэгтэй хүнтэйгээ хуваалцаж болно.</p>
     <div class="cta">
-      <a class="btn" href="read.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2z"/><path d="M22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/></svg><span data-t="btn_read">Онлайнаар унших</span></a>
-      <a class="btn ghost" href="gereesee-avch-yavsan-zuils.pdf" download="Гэрээсээ авч явсан зүйлс.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg><span data-t="btn_download">Үнэгүй татах</span></a>
+      <a class="btn accent" href="read.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2z"/><path d="M22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/></svg><span data-t="btn_read">Онлайнаар унших</span></a>
+      <a class="btn light dl" href="#coffee"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg><span data-t="btn_download">Үнэгүй татах</span></a>
     </div>
   </div>
-  <div class="stage">
-    <img class="blot" src="blot1.png" alt="">
-    <a class="cover3d" href="read.html" aria-label="Онлайнаар унших"><img src="cover.jpg" alt="«Гэрээсээ авч явсан зүйлс» дэвтрийн нүүр"></a>
-    <div class="sticker">Үнэгүй<small>PDF · онлайн</small></div>
+  <div class="showcase rv">
+    <div class="frame">
+      <img class="art" src="cover-art.jpg" alt="Номын нүүрний зураг">
+      <a class="float" href="read.html"><img src="cover.jpg" alt=""><div><b data-t="book_title">Гэрээсээ авч явсан зүйлс</b><span>Шинэ дэвтэр · Үнэгүй</span></div></a>
+    </div>
   </div>
-</div></header>
+</header>
 
-<section id="books"><div class="wrap">
-  <div class="shead rv">
-    <div class="kick" data-t="book_kick">Шинэ дэвтэр</div>
-    <h2 data-t="book_title">Гэрээсээ авч явсан зүйлс</h2>
-    <p data-t="book_sub">Эцэг эх, гэр бүлийнхээ харилцааг хамтдаа ойлгох, өөртэйгөө ажиллах бяцхан дэвтэр</p>
-  </div>
-  <p class="shead rv" style="margin-bottom:14px"><b data-t="book_for">Энэ дэвтэр хэрэг болж магадгүй, хэрэв:</b></p>
-  <ul class="chips rv">
-    <li class="chip" data-n="1" data-t="book_for_1">Эцэг эхтэйгээ уулзахаар дахиад л хүүхэд шиг болчихдог бол</li>
-    <li class="chip" data-n="2" data-t="book_for_2">Эцэг эхдээ хайртай мөртлөө гомдолтой бол</li>
-    <li class="chip" data-n="3" data-t="book_for_3">Хил хязгаар тогтооход хэцүү бол</li>
-    <li class="chip" data-n="4" data-t="book_for_4">Багаасаа гэр бүлийнхээ ачааг үүрч ирсэн бол</li>
-    <li class="chip" data-n="5" data-t="book_for_5">Дотоод шүүмжлэгч чинь хэтэрхий чанга бол</li>
-  </ul>
-  <div class="bookbar rv">
-    <div class="stats">
-      <div class="stat"><b data-t="book_meta_1">12 бүлэг</b></div>
-      <div class="stat"><b data-t="book_meta_2">7 хоногийн хөтөлбөр</b></div>
-      <div class="stat"><b data-t="book_meta_3">88 хуудас</b></div>
+<section id="book"><div class="wrap">
+  <div class="bento">
+    <div class="tile t-main rv">
+      <div class="eyebrow" data-t="book_kick">Шинэ дэвтэр</div>
+      <h3 data-t="book_title">Гэрээсээ авч явсан зүйлс</h3>
+      <p class="sub" data-t="book_sub">Эцэг эх, гэр бүлийнхээ харилцааг хамтдаа ойлгох, өөртэйгөө ажиллах бяцхан дэвтэр</p>
+      <div class="cta">
+        <a class="btn accent" href="read.html"><span data-t="btn_read">Онлайнаар унших</span></a>
+        <a class="btn light dl" href="#coffee"><span data-t="btn_download">Үнэгүй татах</span></a>
+      </div>
+      <p class="cred" data-t="book_credits">Зохиогч: М.Өүлэн, Сэтгэл судлаач (МА) · Хянасан: Б.Түвшинжаргал, Жендэр судлал (МА)</p>
     </div>
-    <div class="cta">
-      <a class="btn" href="read.html"><span data-t="btn_read">Онлайнаар унших</span></a>
-      <a class="btn ghost" href="gereesee-avch-yavsan-zuils.pdf" download="Гэрээсээ авч явсан зүйлс.pdf"><span data-t="btn_download">Үнэгүй татах</span> <small style="font-weight:400;opacity:.75" data-t="book_meta_4">PDF · 2.7 MB</small></a>
+    <a class="tile t-cover rv" href="read.html" aria-label="Онлайнаар унших"><img src="cover.jpg" alt="«Гэрээсээ авч явсан зүйлс» дэвтрийн нүүр"></a>
+    <div class="tile t-for rv">
+      <h4 data-t="book_for">Энэ дэвтэр хэрэг болж магадгүй, хэрэв:</h4>
+      <ul>
+        <li data-t="book_for_1">Эцэг эхтэйгээ уулзахаар дахиад л хүүхэд шиг болчихдог бол</li>
+        <li data-t="book_for_2">Эцэг эхдээ хайртай мөртлөө гомдолтой бол</li>
+        <li data-t="book_for_3">Хил хязгаар тогтооход хэцүү бол</li>
+        <li data-t="book_for_4">Багаасаа гэр бүлийнхээ ачааг үүрч ирсэн бол</li>
+        <li data-t="book_for_5">Дотоод шүүмжлэгч чинь хэтэрхий чанга бол</li>
+      </ul>
+    </div>
+    <div class="tile t-stats">
+      <div class="stat rv"><div class="ic">📖</div><b data-t="book_meta_1">12 бүлэг</b></div>
+      <div class="stat rv"><div class="ic">🌱</div><b data-t="book_meta_2">7 хоногийн хөтөлбөр</b></div>
+      <div class="stat rv"><div class="ic">✍️</div><b>Тодруулж, тэмдэглэж уншина</b></div>
     </div>
   </div>
-  <p class="credits" data-t="book_credits">Зохиогч: М.Өүлэн, Сэтгэл судлаач (МА) · Хянасан: Б.Түвшинжаргал, Жендэр судлал (МА)</p>
 </div></section>
 
-<section id="next"><div class="wrap">
-  <div class="shead rv">
-    <div class="kick" data-t="soon_label">Удахгүй</div>
+<section id="next" class="dark"><div class="wrap">
+  <div class="head rv">
+    <div class="eyebrow" data-t="soon_label">Удахгүй</div>
     <h2 data-t="poll_title">Аль нь түрүүлж гармаар байна?</h2>
     <p data-t="poll_text">Санал өгөөрэй. Хамгийн олон санал авсныг нь эхэлж бэлтгэе.</p>
   </div>
   <div class="soon">
-    <article class="sbook rv" style="--spine:#E7B9A0"><img class="blot" src="blot2.png" alt="">
-      <span class="tag" data-t="soon_label">Удахгүй</span>
+    <article class="sbook rv"><div class="glow" style="background:#E7A07F"></div>
+      <div class="top"><span class="tag" data-t="soon_label">Удахгүй</span><span class="n" data-cnt="soon1"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z" fill="currentColor"/></svg><b>0</b></span></div>
       <h4 data-t="soon1_title">Түүнгүйгээр би хэн бэ?</h4><p data-t="soon1_text">Хайр, салалтын дараа өөртөө буцаж ирэх дэвтэр</p>
-      <button class="pill" data-vote="soon1" type="button"><svg class="heart" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="lbl" data-t="poll_button">Түрүүлж уншмаар байна</span></button>
-      <span class="n" data-cnt="soon1" title="Хүлээж буй уншигчид"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z" fill="currentColor"/></svg><b>0</b></span>
+      <button class="pill" data-vote="soon1" type="button"><svg class="heart" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span data-t="poll_button">Түрүүлж уншмаар байна</span></button>
     </article>
-    <article class="sbook rv" style="--spine:#B9C7A8"><img class="blot" src="blot3.png" alt="">
-      <span class="tag" data-t="soon_label">Удахгүй</span>
+    <article class="sbook rv"><div class="glow" style="background:#9DB58A"></div>
+      <div class="top"><span class="tag" data-t="soon_label">Удахгүй</span><span class="n" data-cnt="soon2"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z" fill="currentColor"/></svg><b>0</b></span></div>
       <h4 data-t="soon2_title">Ийм хэцүү гэж мэдсэнгүй</h4><p data-t="soon2_text">Хайртай хүнээ алдсаны дараах өөртэйгөө ажиллах дэвтэр</p>
-      <button class="pill" data-vote="soon2" type="button"><svg class="heart" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="lbl" data-t="poll_button">Түрүүлж уншмаар байна</span></button>
-      <span class="n" data-cnt="soon2" title="Хүлээж буй уншигчид"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z" fill="currentColor"/></svg><b>0</b></span>
+      <button class="pill" data-vote="soon2" type="button"><svg class="heart" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span data-t="poll_button">Түрүүлж уншмаар байна</span></button>
     </article>
-    <article class="sbook rv" style="--spine:#E9CF9C"><img class="blot" src="blot1.png" alt="">
-      <span class="tag" data-t="soon_label">Удахгүй</span>
+    <article class="sbook rv"><div class="glow" style="background:#E3C27E"></div>
+      <div class="top"><span class="tag" data-t="soon_label">Удахгүй</span><span class="n" data-cnt="soon3"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z" fill="currentColor"/></svg><b>0</b></span></div>
       <h4 data-t="soon3_title">Маргааш биш, өнөөдөр</h4><p data-t="soon3_text">Хойшлуулалтыг ойлгож, өөртөө зөөлөн хандах дэвтэр</p>
-      <button class="pill" data-vote="soon3" type="button"><svg class="heart" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="lbl" data-t="poll_button">Түрүүлж уншмаар байна</span></button>
-      <span class="n" data-cnt="soon3" title="Хүлээж буй уншигчид"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z" fill="currentColor"/></svg><b>0</b></span>
+      <button class="pill" data-vote="soon3" type="button"><svg class="heart" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span data-t="poll_button">Түрүүлж уншмаар байна</span></button>
     </article>
   </div>
 </div></section>
 
 <section id="coffee"><div class="wrap">
-  <div class="coffee rv">
-    <svg class="cup" viewBox="0 0 200 200" aria-hidden="true">
-      <path class="steam" d="M78 70c-10-12 10-18 0-32" fill="none" stroke="#C9934A" stroke-width="4" stroke-linecap="round"/>
-      <path class="steam s2" d="M100 66c-10-12 10-18 0-32" fill="none" stroke="#C9934A" stroke-width="4" stroke-linecap="round"/>
-      <path class="steam s3" d="M122 70c-10-12 10-18 0-32" fill="none" stroke="#C9934A" stroke-width="4" stroke-linecap="round"/>
-      <ellipse cx="100" cy="172" rx="70" ry="10" fill="#EAC9AE"/>
-      <path d="M48 88h104v34a52 52 0 0 1-104 0z" fill="#B8664A"/>
-      <path d="M152 98h8a20 20 0 0 1 0 40h-12" fill="none" stroke="#B8664A" stroke-width="10" stroke-linecap="round"/>
-      <ellipse cx="100" cy="88" rx="52" ry="9" fill="#9E5239"/>
-      <path d="M88 116c0-6 12-6 12 0 0-6 12-6 12 0 0 8-12 14-12 14s-12-6-12-14z" fill="#F2C9A8"/>
-    </svg>
-    <div>
-      <h2 data-t="coffee_title">Нэг аяга кофе</h2>
-      <p data-t="coffee_text">Эдгээр дэвтрийг хүн бүрд хүртээмжтэй байлгах үүднээс үнэгүй түгээж байна. Хэрэв бага ч болов тус болсон бол нэг аяга кофены үнээр дэмжиж, дараагийн дэвтрүүдээ бичихэд минь урам өгөөрэй. Хандивын хэмжээ огт хамаагүй, өгөхгүй байсан ч зүгээр шүү.</p>
-      <div class="tickets">
-        <div class="ticket"><div class="info"><span class="num" data-t="bank_account">690005005059414101</span><span class="who" data-t="bank_name">Хаан банк · М.Өүлэн</span></div>
-          <button class="copy" type="button" data-copy-from="bank_account" aria-label="Дансны дугаар хуулах"><svg class="cp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></button></div>
-        <div class="ticket"><div class="info"><span class="num" data-t="socialpay">72124574</span><span class="who">Social Pay</span></div>
-          <button class="copy" type="button" data-copy-from="socialpay" aria-label="Social Pay дугаар хуулах"><svg class="cp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></button></div>
+  <div class="coffee">
+    <div class="tile c-left rv">
+      <div>
+        <div class="eyebrow">☕ Дэмжлэг</div>
+        <h2 data-t="coffee_title">Нэг аяга кофе</h2>
+        <p data-t="coffee_text">Эдгээр дэвтрийг хүн бүрд хүртээмжтэй байлгах үүднээс үнэгүй түгээж байна. Хэрэв бага ч болов тус болсон бол нэг аяга кофены үнээр дэмжиж, дараагийн дэвтрүүдээ бичихэд минь урам өгөөрэй. Хандивын хэмжээ огт хамаагүй, өгөхгүй байсан ч зүгээр шүү.</p>
       </div>
-      <p class="small" data-t="coffee_after">Санхүүгээр дэмжих боломжгүй бол дэвтрийг хэрэгтэй хүнд нь дамжуулж, сэтгэгдлээ бичээрэй. Энэ нь ч бас надад маш том дэмжлэг болно.</p>
+    </div>
+    <div class="c-right rv">
+      <div class="ticket"><div class="info"><span class="lbl" data-t="bank_name">Хаан банк · М.Өүлэн</span><span class="num" data-t="bank_account">690005005059414101</span></div>
+        <button class="copy" type="button" data-copy-from="bank_account" aria-label="Дансны дугаар хуулах"><svg class="cp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></button></div>
+      <div class="ticket"><div class="info"><span class="lbl">Social Pay</span><span class="num" data-t="socialpay">72124574</span></div>
+        <button class="copy" type="button" data-copy-from="socialpay" aria-label="Social Pay дугаар хуулах"><svg class="cp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></button></div>
+      <div class="choose" id="choose">
+        <p data-t="coffee_choose">Дэвтрээ татахын өмнө сонгоорой:</p>
+        <div class="opts">
+          <button class="btn accent" type="button" data-get="paid"><span data-t="coffee_paid">☕ Дайлсан</span></button>
+          <button class="btn light" type="button" data-get="later"><span data-t="coffee_later">Дараа заавал дайлна</span></button>
+        </div>
+      </div>
+      <p class="after" data-t="coffee_after">Санхүүгээр дэмжих боломжгүй бол дэвтрийг хэрэгтэй хүнд нь дамжуулж, сэтгэгдлээ бичээрэй. Энэ нь ч бас надад маш том дэмжлэг болно.</p>
     </div>
   </div>
 </div></section>
 
-<section id="comments"><div class="wrap">
-  <div class="shead rv"><h2 data-t="comments_title">Сэтгэгдэл</h2></div>
+<section id="comments" style="padding-top:20px"><div class="wrap">
+  <div class="head rv"><div class="eyebrow">Уншигчид</div><h2 data-t="comments_title">Сэтгэгдэл</h2></div>
   <div class="cgrid">
-    <form class="cform rv" id="cform">
+    <form class="tile cform rv" id="cform">
       <label for="cname" data-t="comments_name_label">Нэр (заавал биш)</label>
       <input id="cname" name="name" maxlength="60" autocomplete="nickname">
       <label for="ctext" data-t="comments_text_label">Сэтгэгдэл</label>
@@ -316,23 +316,25 @@ footer a { color: var(--soft); }
       <button class="btn" type="submit"><span data-t="comments_button">Илгээх</span></button>
       <p class="rules" data-t="comments_rules">Хувийн мэдээлэл (утас, хаяг) бүү бичээрэй. Доромжилсон, зар сурталчилгааны агуулгатай сэтгэгдэл вэб дээр гарахгүй.</p>
     </form>
-    <div>
+    <div class="rv">
       <ul class="clist" id="clist"></ul>
       <p class="cempty" id="cempty" data-t="comments_empty">Одоохондоо сэтгэгдэл алга. Анхны сэтгэгдлийг чи бичээрэй.</p>
     </div>
   </div>
 </div></section>
 
-<section id="about"><div class="wrap about">
-  <div class="box rv">
+<section id="about" style="padding-top:20px"><div class="wrap about">
+  <div class="tile rv">
     <h3 data-t="about_title">Миний тухай</h3>
     <p data-t="about_text">Би М.Өүлэн, сэтгэл судлаач (МА). Уншсан ном, судалгаанаасаа суралцсан санаагаа энгийн үгээр буулгаж, өөртэйгөө ажиллах дэвтэр болгон хуваалцдаг.</p>
     <p data-t="about_insta">Instagram-д сэтгэл судлалын богино видео тавьдаг.</p>
     <p class="note" data-t="about_note">Би сэтгэл зүйн зөвлөгөө өгдөггүй. Хувийн асуудлаар тусламж хэрэгтэй бол мэргэжлийн сэтгэл зүйч, эмчид хандаарай.</p>
-    <a class="btn" href="https://www.instagram.com/oulenm/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>@oulenm</a>
-    <p class="small">Санал, алдаа анзаарвал: <a href="mailto:contact.oulenm@gmail.com">contact.oulenm@gmail.com</a></p>
+    <div class="row">
+      <a class="btn" href="https://www.instagram.com/oulenm/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>@oulenm</a>
+      <a class="mail" href="mailto:contact.oulenm@gmail.com">contact.oulenm@gmail.com</a>
+    </div>
   </div>
-  <div class="box help rv">
+  <div class="tile help rv">
     <h3 data-t="help_title">Тусламж хэрэгтэй бол</h3>
     <p data-t="help_text">Эдгээр дэвтэр сэтгэл зүйч, эмчийн тусламжийг орлохгүй бөгөөд би сэтгэл зүйн зөвлөгөө өгдөггүй. Хэтэрхий хүнд санагдвал доорх утсаар холбогдож болно:</p>
     <ul>
@@ -345,139 +347,12 @@ footer a { color: var(--soft); }
 </div></section>
 
 <footer><div class="wrap">
-  © 2026 М.Өүлэн · <a href="https://www.instagram.com/oulenm/" target="_blank" rel="noopener">@oulenm</a> · <a href="mailto:contact.oulenm@gmail.com">contact.oulenm@gmail.com</a>
+  <div class="big">@oulenm</div>
+  © 2026 М.Өүлэн · <a href="https://www.instagram.com/oulenm/" target="_blank" rel="noopener">Instagram</a> · <a href="mailto:contact.oulenm@gmail.com">contact.oulenm@gmail.com</a>
 </div></footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script>
-var FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSfCDBDKTJdJ67o1AiZcYhblDi2uDb1HhDs43CrSSR7CHuLBdw/formResponse';
-var PUB = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vT2BmKK6K-OdlJzqhfe65rifECJaZ0QJ6ugiYPXqsZEc8yxa6gHaJexuorr7fzkRYN7enjRwbDIb7hH/pub?single=true&output=csv&gid=';
-function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
-var toastEl = document.getElementById('toast'), toastT;
-function toast(msg) { toastEl.textContent = msg; toastEl.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(function () { toastEl.classList.remove('on'); }, 2400); }
-function post(name, text) {
-  var body = new URLSearchParams(); body.append('entry.1889881657', name); body.append('entry.1371180405', text);
-  return fetch(FORM, { method: 'POST', mode: 'no-cors', body: body });
-}
-
-// texts.txt файлаас текстийг уншиж вэб дээр тавина
-(function () {
-  function apply(txt) {
-    txt.split(/\r?\n/).forEach(function (line) {
-      if (!line.trim() || line.trim().charAt(0) === '#') return;
-      var k = line.indexOf(':'); if (k < 1) return;
-      var key = line.slice(0, k).trim(), val = line.slice(k + 1).trim();
-      document.querySelectorAll('[data-t="' + key + '"]').forEach(function (el) {
-        el.textContent = '';
-        val.split('\\n').forEach(function (part, n) {
-          if (n) el.appendChild(document.createElement('br'));
-          el.appendChild(document.createTextNode(part));
-        });
-      });
-    });
-  }
-  try { fetch('texts.txt', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.text() : ''; }).then(apply).catch(function () {}); } catch (e) {}
-})();
-
-// Цэсний доод зураас, гарч ирэх хөдөлгөөн
-(function () {
-  var nav = document.getElementById('nav');
-  window.addEventListener('scroll', function () { nav.classList.toggle('scrolled', window.scrollY > 10); }, { passive: true });
-  var els = document.querySelectorAll('.rv');
-  if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
-  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
-  els.forEach(function (e) { io.observe(e); });
-})();
-
-// Данс хуулах
-document.querySelectorAll('button.copy').forEach(function (b) {
-  b.addEventListener('click', function () {
-    var src = document.querySelector('[data-t="' + b.getAttribute('data-copy-from') + '"]');
-    var v = src ? src.textContent.replace(/\s+/g, '') : '';
-    function done() { b.classList.add('done'); toast('Хуулагдлаа: ' + v); setTimeout(function () { b.classList.remove('done'); }, 1800); }
-    function fallback() {
-      try { var ta = document.createElement('textarea'); ta.value = v; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); done(); } catch (e) {}
-    }
-    try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(v).then(done, fallback); else fallback(); } catch (e) { fallback(); }
-  });
-});
-
-// Удахгүй гарах дэвтрийн санал
-(function () {
-  var ids = ['soon1', 'soon2', 'soon3'], counts = { soon1: 0, soon2: 0, soon3: 0 };
-  function mine(id) { var v = store('voted_' + id); return v && !store('counted_' + id) ? 1 : 0; }
-  function render() {
-    var tot = {}, max = 1;
-    ids.forEach(function (id) { tot[id] = counts[id] + mine(id); if (tot[id] > max) max = tot[id]; });
-    ids.forEach(function (id) {
-      document.querySelector('[data-cnt="' + id + '"] b').textContent = tot[id];
-    });
-  }
-  document.querySelectorAll('[data-vote]').forEach(function (b) {
-    var id = b.getAttribute('data-vote');
-    if (store('voted_' + id)) b.classList.add('on');
-    b.addEventListener('click', function () {
-      if (store('voted_' + id)) { toast('Чи энэ дэвтэрт аль хэдийн санал өгсөн байна ♥'); return; }
-      post('санал', '#vote:' + id).catch(function () {});
-      store('voted_' + id, String(Date.now()));
-      b.classList.add('on', 'pop'); render();
-      var badge = document.querySelector('[data-cnt="' + id + '"]'); badge.classList.remove('bump'); void badge.offsetWidth; badge.classList.add('bump');
-      toast('Баярлалаа! Санал чинь бүртгэгдлээ ♥');
-    });
-  });
-  render();
-  fetch(PUB + '241252883&t=' + Date.now()).then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {
-    t.split(/\r?\n/).forEach(function (line) { var p = line.split(','); if (p.length >= 2 && counts.hasOwnProperty(p[0].trim())) counts[p[0].trim()] = parseInt(p[1], 10) || 0; });
-    ids.forEach(function (id) { var v = store('voted_' + id); if (v && Date.now() - Number(v) > 10 * 60 * 1000) store('counted_' + id, '1'); });
-    render();
-  }).catch(function () {});
-})();
-
-// Сэтгэгдэл
-(function () {
-  var list = document.getElementById('clist'), empty = document.getElementById('cempty');
-  var colors = ['#B8664A', '#8FA67C', '#C9934A', '#7B8FB8', '#B27C9A'];
-  function parseCSV(s) {
-    var rows = [], row = [], f = '', q = false;
-    for (var i = 0; i < s.length; i++) {
-      var c = s[i];
-      if (q) { if (c === '"') { if (s[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c; }
-      else if (c === '"') q = true;
-      else if (c === ',') { row.push(f); f = ''; }
-      else if (c === '\n' || c === '\r') { if (c === '\r' && s[i + 1] === '\n') i++; row.push(f); rows.push(row); row = []; f = ''; }
-      else f += c;
-    }
-    if (f || row.length) { row.push(f); rows.push(row); }
-    return rows;
-  }
-  function when(ts) { var m = /^(\d+)\/(\d+)\/(\d{4})/.exec(ts || ''); return m ? m[3] + '.' + ('0' + m[1]).slice(-2) + '.' + ('0' + m[2]).slice(-2) : ''; }
-  fetch(PUB + '1072840808&t=' + Date.now()).then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {
-    var rows = parseCSV(t).filter(function (r) { return r.length >= 3 && r[2].trim(); }).slice(0, 100);
-    list.textContent = '';
-    rows.forEach(function (r) {
-      var name = r[1].trim() || 'Нэргүй';
-      var li = document.createElement('li');
-      var av = document.createElement('span'); av.className = 'av'; av.textContent = name.charAt(0).toUpperCase();
-      av.style.background = colors[name.charCodeAt(0) % colors.length];
-      var who = document.createElement('span'); who.className = 'who'; who.textContent = name;
-      var w = document.createElement('span'); w.className = 'when'; w.textContent = when(r[0]);
-      var p = document.createElement('p'); p.textContent = r[2];
-      li.appendChild(av); li.appendChild(who); li.appendChild(w); li.appendChild(p); list.appendChild(li);
-    });
-    empty.style.display = rows.length ? 'none' : '';
-  }).catch(function () {});
-
-  var form = document.getElementById('cform');
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var text = form.elements['text'].value.trim(); if (!text) return;
-    var btn = form.querySelector('button'); btn.disabled = true;
-    post(form.elements['name'].value.trim() || 'Нэргүй', text).then(function () {
-      form.reset(); toast('Баярлалаа! Сэтгэгдэл чинь хэдэн минутын дараа гарч ирнэ.');
-    }).catch(function () { toast('Илгээж чадсангүй. Дахин оролдоно уу.'); }).then(function () { btn.disabled = false; });
-  });
-})();
-</script>
+<script src="site.js"></script>
 </body>
 </html>
