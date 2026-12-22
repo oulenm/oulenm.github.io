@@ -190,8 +190,12 @@ h2.h { font: 700 clamp(2rem, 4vw, 3rem)/1.05 var(--body); letter-spacing: -.035e
 .parcel.opened .pic .box { animation: none; }
 
 /* хэсгийн туузан дэвсгэр */
-.band { padding: 0; margin: 30px 0; }
-.band > .tp { --c: #E4D8C3; padding: 84px 0 86px; }
+.kick { font: 600 .75rem/1.2 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--clay); margin-bottom: 12px; display: flex; align-items: center; gap: 10px; }
+.kick::after { content: ""; width: 34px; height: 1.5px; background: currentColor; opacity: .6; }
+.band { padding: 0; margin: 26px 0; --ink: #2A2724; --mute: #6B6259; color: var(--ink); }
+.band > .tp { --c: #E4D8C3; padding: 86px 0 88px; }
+#soon { padding: 70px 0 60px; }
+.strip { margin: 10px 0; }
 .band .shead h2 { color: var(--fix); }
 .band .shead p, .band .cempty { color: var(--fixmute); }
 .band .cempty { border-color: rgba(42,39,36,.3); }
@@ -390,10 +394,10 @@ footer .copy2 { margin-top: 10px; font-size: .75rem; opacity: .75; }
   <div class="beads"><svg viewBox="0 0 140 80" aria-hidden="true"><circle cx="20" cy="50" r="11" fill="#E8A8A0" filter="url(#pf)"/><circle cx="48" cy="60" r="9" fill="#A9CFE0" filter="url(#pf)"/><circle cx="72" cy="44" r="12" fill="#F2C46B" filter="url(#pf)"/><circle cx="98" cy="62" r="8" fill="#B9A7E0" filter="url(#pf)"/><circle cx="118" cy="40" r="10" fill="#A8D8C2" filter="url(#pf)"/><circle cx="60" cy="22" r="6" fill="#E8C9BC" filter="url(#pf)"/></svg></div><div class="beads beads2"><svg viewBox="0 0 140 80" aria-hidden="true"><circle cx="20" cy="50" r="11" fill="#E8A8A0" filter="url(#pf)"/><circle cx="48" cy="60" r="9" fill="#A9CFE0" filter="url(#pf)"/><circle cx="72" cy="44" r="12" fill="#F2C46B" filter="url(#pf)"/><circle cx="98" cy="62" r="8" fill="#B9A7E0" filter="url(#pf)"/><circle cx="118" cy="40" r="10" fill="#A8D8C2" filter="url(#pf)"/><circle cx="60" cy="22" r="6" fill="#E8C9BC" filter="url(#pf)"/></svg></div>
 </section>
 
-<section id="inside"><div class="wrap">
+<section id="inside" class="band pw"><div class="tp mtb" style="--c:#F7F2E8;--bg:#F7F2E8"><div class="wrap">
   <div class="unpack">
     <div class="rv">
-      <h2 class="h">Гэрээсээ юу авч явдаг вэ?</h2>
+      <div class="kick">01 · Дэвтэр дотор</div><h2 class="h">Гэрээсээ юу авч явдаг вэ?</h2>
       <p class="lead">Бид бүгд гэрээсээ ямар нэгэн зүйл тээж гардаг. Юуг нь үлдээж, юуг нь буулгахаа өөрөө сонгоход энэ дэвтэр тусална.</p>
       <p class="ifh" data-t="book_for">Энэ дэвтэр хэрэг болж магадгүй, хэрэв:</p>
       <ul class="ifs"><li><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M4 14 C 7 16, 9 19, 11 22 C 14 14, 18 8, 23 4"/></svg><span data-t="book_for_1">Эцэг эхтэйгээ уулзахаар дахиад л хүүхэд шиг болчихдог бол</span></li><li><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M4 14 C 7 16, 9 19, 11 22 C 14 14, 18 8, 23 4"/></svg><span data-t="book_for_2">Эцэг эхдээ хайртай мөртлөө гомдолтой бол</span></li><li><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M4 14 C 7 16, 9 19, 11 22 C 14 14, 18 8, 23 4"/></svg><span data-t="book_for_3">Хил хязгаар тогтооход хэцүү бол</span></li><li><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M4 14 C 7 16, 9 19, 11 22 C 14 14, 18 8, 23 4"/></svg><span data-t="book_for_4">Багаасаа гэр бүлийнхээ ачааг үүрч ирсэн бол</span></li><li><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M4 14 C 7 16, 9 19, 11 22 C 14 14, 18 8, 23 4"/></svg><span data-t="book_for_5">Дотоод шүүмжлэгч чинь хэтэрхий чанга бол</span></li></ul>
@@ -406,14 +410,14 @@ footer .copy2 { margin-top: 10px; font-size: .75rem; opacity: .75; }
     <div class="rope"><svg class="cord" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true"><path d="M-10 6 Q 500 26 1010 6"/></svg><div class="tags"><button class="tag" type="button" aria-label="01: Хүүхэд нас бол эхлэл, хувь тавилан биш."><span class="in"><span class="f"><b>01</b><i>эргүүлээд үз</i></span><span class="b">Хүүхэд нас бол эхлэл, хувь тавилан биш.</span></span></button><button class="tag" type="button" aria-label="02: Хүүхэд шиг болчихдог мөчүүд чинь чиний сул дорой байдлыг биш, туулж ирсэн замыг чинь харуулдаг."><span class="in"><span class="f"><b>02</b><i>эргүүлээд үз</i></span><span class="b">Хүүхэд шиг болчихдог мөчүүд чинь чиний сул дорой байдлыг биш, туулж ирсэн замыг чинь харуулдаг.</span></span></button><button class="tag" type="button" aria-label="03: Хайр, уур хоёр бие биеэ үгүйсгэдэггүй."><span class="in"><span class="f"><b>03</b><i>эргүүлээд үз</i></span><span class="b">Хайр, уур хоёр бие биеэ үгүйсгэдэггүй.</span></span></button><button class="tag" type="button" aria-label="04: Бие чинь нэгэн цагт чамайг хамгаалахын тулд маш ухаалгаар сурсан зүйлээ л хийсээр байна."><span class="in"><span class="f"><b>04</b><i>эргүүлээд үз</i></span><span class="b">Бие чинь нэгэн цагт чамайг хамгаалахын тулд маш ухаалгаар сурсан зүйлээ л хийсээр байна.</span></span></button><button class="tag" type="button" aria-label="05: Чи аль хэдийн гинжийг таслах замдаа гарчихжээ."><span class="in"><span class="f"><b>05</b><i>эргүүлээд үз</i></span><span class="b">Чи аль хэдийн гинжийг таслах замдаа гарчихжээ.</span></span></button><button class="tag" type="button" aria-label="06: Цээж давчдах тэр мэдрэмж чамайг муу хүүхэд гэдгийн шинж биш."><span class="in"><span class="f"><b>06</b><i>эргүүлээд үз</i></span><span class="b">Цээж давчдах тэр мэдрэмж чамайг муу хүүхэд гэдгийн шинж биш.</span></span></button></div></div>
     <div class="rope"><svg class="cord" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true"><path d="M-10 6 Q 500 26 1010 6"/></svg><div class="tags row2" style="margin-top:0"><button class="tag" type="button" aria-label="07: Эцэг эхийн харцыг өөрийгөө үнэлэх үнэлэмжээсээ салга."><span class="in"><span class="f"><b>07</b><i>эргүүлээд үз</i></span><span class="b">Эцэг эхийн харцыг өөрийгөө үнэлэх үнэлэмжээсээ салга.</span></span></button><button class="tag" type="button" aria-label="08: Тэднийг өөрчилж чадахгүй ч тэдэнтэй хэрхэн харилцахаа чи өөрөө шийднэ."><span class="in"><span class="f"><b>08</b><i>эргүүлээд үз</i></span><span class="b">Тэднийг өөрчилж чадахгүй ч тэдэнтэй хэрхэн харилцахаа чи өөрөө шийднэ.</span></span></button><button class="tag" type="button" aria-label="09: Гуниглах нь хэвийн, өөрийгөө хамгаалсан нь буруу биш."><span class="in"><span class="f"><b>09</b><i>эргүүлээд үз</i></span><span class="b">Гуниглах нь хэвийн, өөрийгөө хамгаалсан нь буруу биш.</span></span></button><button class="tag" type="button" aria-label="10: Хоёр гараа цээжин дээрээ зөрүүлж тавиад, дотнын найзаа тэвэрч буй мэт өөрийгөө дулаахан тэвэр."><span class="in"><span class="f"><b>10</b><i>эргүүлээд үз</i></span><span class="b">Хоёр гараа цээжин дээрээ зөрүүлж тавиад, дотнын найзаа тэвэрч буй мэт өөрийгөө дулаахан тэвэр.</span></span></button><button class="tag" type="button" aria-label="11: Өөрийнхөө түүхийг ойлгож чадвал эрүүл, аюулгүй мэдрэмж өгөх хайрыг өөрөө бүтээх бүрэн боломжтой."><span class="in"><span class="f"><b>11</b><i>эргүүлээд үз</i></span><span class="b">Өөрийнхөө түүхийг ойлгож чадвал эрүүл, аюулгүй мэдрэмж өгөх хайрыг өөрөө бүтээх бүрэн боломжтой.</span></span></button><button class="tag" type="button" aria-label="12: Чиний хүүхэд нас ямар ч байсан хамаагүй, амьдралынхаа дараагийн бүлгийг чи өөрөө бичиж чадна."><span class="in"><span class="f"><b>12</b><i>эргүүлээд үз</i></span><span class="b">Чиний хүүхэд нас ямар ч байсан хамаагүй, амьдралынхаа дараагийн бүлгийг чи өөрөө бичиж чадна.</span></span></button></div></div>
   </div>
-</div></section>
+</div></div></section>
 
 <div class="strip pw" aria-hidden="true"><div class="tp m4"><div class="train"><span class="lbl">хил хязгаар</span><span class="lbl">уучлал</span><span class="lbl">дотоод шүүмжлэгч</span><span class="lbl">ачаа үүрсэн хүүхэд</span><span class="lbl">өөртөө энэрэнгүй хандах</span><span class="lbl">гинжийг таслах</span><span class="lbl">хайр ба гомдол</span><span class="lbl">эцэг эхийн тухай</span><span class="lbl">өнгөрснөө ойлгох</span><span class="walker"><svg viewBox="-14 0 134 206" aria-hidden="true"><g class="bodyg"><image href="art/me-full.png" x="0" y="0" width="120" height="128"/><g fill="none" stroke="#2B2838" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#edge)"><path d="M10 116 C 8 136, 18 152, 32 160 L 88 160 C 102 152, 112 136, 110 116"/><path d="M22 124 C 10 136, 0 146, -10 150"/><path d="M-12 146 l-4 6 m6 -3 l-2 7"/><path d="M98 126 C 106 138, 108 148, 102 156"/></g><path class="sweat" d="M108 40 q4 6 0 9 q-4 -3 0 -9z" fill="#6FA0D8"/></g><g fill="none" stroke="#2B2838" stroke-width="3" stroke-linecap="round" filter="url(#edge)"><path class="l1" d="M48 160 L 44 198 l-10 1"/><path class="l2" d="M72 160 L 76 198 l10 1"/></g></svg></span></div></div></div>
 
 
 
 <section id="soon"><div class="wrap">
-  <div class="shead rv"><h2 class="h">Дараагийн ачаа</h2><p data-t="poll_text">Удахгүй задрах гурван боодол. Аль нь түрүүлж гармаар байна? Хамгийн олон санал авсныг нь түрүүлж бичнэ.</p></div>
+  <div class="shead rv"><div><div class="kick">02 · Удахгүй</div><h2 class="h">Дараагийн ачаа</h2></div><p data-t="poll_text">Удахгүй задрах гурван боодол. Аль нь түрүүлж гармаар байна? Хамгийн олон санал авсныг нь түрүүлж бичнэ.</p></div>
   <div class="soon"><div class="parcel rv"><div class="pic"><svg viewBox="0 0 300 300" aria-hidden="true"><g class="box"><g filter="url(#pf)"><path d="M36 120 L150 74 L264 120 L150 166 Z" fill="#CFA978"/><path d="M36 120 L150 166 L150 286 L36 240 Z" fill="#B88E5C"/><path d="M264 120 L150 166 L150 286 L264 240 Z" fill="#A87F50"/></g><path d="M93 97 L207 143 L207 263 M207 97 L93 143 L93 263" stroke="#8C5A3C" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M150 120 C 120 96, 112 120, 150 120 C 188 96, 180 120, 150 120 Z" fill="none" stroke="#8C5A3C" stroke-width="4"/><path d="M150 120 l-14 20 M150 120 l16 18" stroke="#8C5A3C" stroke-width="4" stroke-linecap="round"/></g><g class="lab"><path d="M150 122 C 170 150, 196 160, 214 168" stroke="#8C5A3C" stroke-width="2" fill="none"/><g transform="rotate(-10 236 190)"><g filter="url(#pf)"><path d="M206 172 h52 l14 14 v40 h-66 z" fill="#C8D7E6"/></g><circle cx="214" cy="180" r="3.5" fill="#E6DCCB"/></g></g></svg><span class="num">№2</span></div>
       <h3 data-t="soon1_title">Түүнгүйгээр би хэн бэ?</h3><p class="bs" data-t="soon1_text">Хайр, салалтын дараа өөртөө буцаж ирэх дэвтэр</p>
       <button class="vote" type="button" data-vote="soon1"><span data-t="poll_button">Түрүүлж уншмаар байна</span><span class="n" data-cnt="soon1"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z" fill="none" stroke="currentColor" stroke-width="2.2"/></svg><b>0</b></span></button></div><div class="parcel rv"><div class="pic"><svg viewBox="0 0 300 300" aria-hidden="true"><g class="box"><g filter="url(#pf)"><path d="M36 120 L150 74 L264 120 L150 166 Z" fill="#CFA978"/><path d="M36 120 L150 166 L150 286 L36 240 Z" fill="#B88E5C"/><path d="M264 120 L150 166 L150 286 L264 240 Z" fill="#A87F50"/></g><path d="M93 97 L207 143 L207 263 M207 97 L93 143 L93 263" stroke="#8C5A3C" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M150 120 C 120 96, 112 120, 150 120 C 188 96, 180 120, 150 120 Z" fill="none" stroke="#8C5A3C" stroke-width="4"/><path d="M150 120 l-14 20 M150 120 l16 18" stroke="#8C5A3C" stroke-width="4" stroke-linecap="round"/></g><g class="lab"><path d="M150 122 C 170 150, 196 160, 214 168" stroke="#8C5A3C" stroke-width="2" fill="none"/><g transform="rotate(-10 236 190)"><g filter="url(#pf)"><path d="M206 172 h52 l14 14 v40 h-66 z" fill="#C9D3BE"/></g><circle cx="214" cy="180" r="3.5" fill="#E6DCCB"/></g></g></svg><span class="num">№3</span></div>
@@ -423,9 +427,9 @@ footer .copy2 { margin-top: 10px; font-size: .75rem; opacity: .75; }
       <button class="vote" type="button" data-vote="soon3"><span data-t="poll_button">Түрүүлж уншмаар байна</span><span class="n" data-cnt="soon3"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z" fill="none" stroke="currentColor" stroke-width="2.2"/></svg><b>0</b></span></button></div></div>
 </div></section>
 
-<section id="coffee"><div class="wrap coffee">
+<section id="coffee" class="band pw"><div class="tp mtb" style="--c:#E3E9DB;--bg:#E3E9DB"><div class="wrap coffee">
   <div class="rv">
-    <div class="label" style="color:var(--clay);margin-bottom:12px">Дэмжлэг</div>
+    <div class="kick">03 · Дэмжлэг</div>
     <h2 class="h" data-t="coffee_title">Нэг аяга кофе</h2>
     <p class="hand">дэвтэр үнэгүй, харин кофе бол миний түлш</p>
     <p class="t" data-t="coffee_text">Эдгээр дэвтрийг хүн бүрд хүртээмжтэй байлгах үүднээс үнэгүй түгээж байна. Хэрэв бага ч болов тус болсон бол нэг аяга кофены үнээр дэмжиж, дараагийн дэвтрүүдээ бичихэд минь урам өгөөрэй. Хандивын хэмжээ огт хамаагүй, өгөхгүй байсан ч зүгээр шүү.</p>
@@ -450,10 +454,10 @@ footer .copy2 { margin-top: 10px; font-size: .75rem; opacity: .75; }
     <div class="barcode"></div>
     <div class="thx">Баярлалаа ♥</div>
   </div></div>
-</div></section>
+</div></div></section>
 
-<section id="guest" class="band pw"><div class="tp mtb"><div class="wrap">
-  <div class="shead rv"><h2 class="h">Зочны дэвтэр</h2><p>уншаад юу бодогдов? энд үлдээгээрэй</p></div>
+<section id="guest" class="band pw"><div class="tp mtb" style="--bg:#E4D8C3"><div class="wrap">
+  <div class="shead rv"><div><div class="kick">04 · Зочны дэвтэр</div><h2 class="h">Сэтгэгдэл үлдээх</h2></div><p>уншаад юу бодогдов? энд үлдээгээрэй</p></div>
   <div class="guest">
     <div class="pw postcard rv"><div class="tp m2"><form id="cform">
       <div class="stampbox"><svg viewBox="0 0 54 64" aria-hidden="true"><rect width="54" height="64" fill="#4C77AE"/><circle cx="34" cy="26" r="9" fill="#F6F1E7" opacity=".9"/><path d="M8 58 C 16 40, 30 36, 46 58Z" fill="#2E4F86"/></svg></div>
@@ -479,7 +483,7 @@ footer .copy2 { margin-top: 10px; font-size: .75rem; opacity: .75; }
       <p class="cap">энэ би · өөрөө зурсан</p>
     </div></div>
     <div class="rv">
-      <h2><span data-t="about_title">Сайн уу,</span><br>би <span>Өүлэн</span></h2>
+      <div class="kick">05 · Тухай</div><h2><span data-t="about_title">Сайн уу,</span><br>би <span>Өүлэн</span></h2>
       <p data-t="about_text">Би М.Өүлэн, сэтгэл судлаач (МА). Уншсан ном, судалгаанаасаа суралцсан санаагаа энгийн үгээр буулгаж, өөртэйгөө ажиллах дэвтэр болгон хуваалцдаг.</p>
       <p data-t="about_insta">Instagram-д сэтгэл судлалын богино видео тавьдаг.</p>
       <div class="pw warn"><div class="tp m7" data-t="about_note">Би сэтгэл зүйн зөвлөгөө өгдөггүй. Хувийн асуудлаар тусламж хэрэгтэй бол мэргэжлийн сэтгэл зүйч, эмчид хандаарай.</div></div>
