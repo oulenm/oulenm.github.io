@@ -172,7 +172,7 @@ body.marking #markhint { display: block; }
 <div id="zoom"><img alt=""></div>
 <button class="hb" id="zoomclose" type="button">✕ Хаах</button>
 <div class="toast" id="toast"></div>
-<div id="markhint">Тодруулах мөрөө хуруугаараа зурж гараарай</div>
+<div id="markhint">Тодруулах мөрөө select хийгээрэй</div>
 
 <script src="pdf.min.js"></script>
 <script src="page-flip.browser.js"></script>
@@ -427,7 +427,7 @@ body.marking #markhint { display: block; }
   document.getElementById('notesBtn').onclick = openPanel; document.getElementById('pclose').onclick = closePanel; shade.onclick = closePanel;
   function renderList() {
     list.innerHTML = '';
-    if (!HL.length) { list.innerHTML = '<div class="empty">Одоохондоо тэмдэглэл алга.<br>Дээрх 🖍 товчийг дараад хүссэн мөрөө хуруугаараа зурж тодруулаарай. Компьютер дээр текстээ хулганаар сонгож бас болно.</div>'; return; }
+    if (!HL.length) { list.innerHTML = '<div class="empty">Одоохондоо тэмдэглэл алга.<br>Дээрх 🖍 Тодруулах товчийг дараад тодруулах мөрөө select хийгээрэй.</div>'; return; }
     HL.slice().sort(function (x, y) { return x.p - y.p || x.a - y.a; }).forEach(function (h) {
       var el = document.createElement('div'); el.className = 'note';
       var qd = document.createElement('div'); qd.className = 'q'; qd.textContent = '“' + h.t + '”'; qd.onclick = function () { closePanel(); pf.turnToPage(h.p); update(h.p); };
@@ -460,7 +460,7 @@ body.marking #markhint { display: block; }
   };
   document.getElementById('zoomclose').onclick = function () { zoom.classList.remove('on'); };
 
-  if (!store('readHint')) { setTimeout(function () { toast(matchMedia('(pointer: coarse)').matches ? 'Мөр дээгүүр хуруугаараа зураад тодруулаарай. Хуудас эргүүлэхдээ доорх ‹ › товчийг дар' : 'Текстээ хулганаар сонгоод тодруулаарай'); }, 1200); store('readHint', '1'); }
+  if (!store('readHint')) { setTimeout(function () { toast(matchMedia('(pointer: coarse)').matches ? 'Тодруулах мөрөө select хийгээрэй. Хуудсаа доорх ‹ › товчоор эргүүлээрэй' : 'Текстээ хулганаар сонгоод тодруулаарай'); }, 1200); store('readHint', '1'); }
 
   var lw = window.innerWidth, timer;
   window.addEventListener('resize', function () {
