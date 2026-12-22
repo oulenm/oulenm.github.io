@@ -265,9 +265,19 @@ footer button:hover { background: #fff; }
     for (var k = 0; k < rs.length; k++) {
       var R = rs[k]; if (R.width < 1 || R.height < 1) continue;
       if (R.left < base.left - 2 || R.right > base.right + 2) continue;
-      out.push([+((R.left - base.left) / sc).toFixed(1), +((R.top - base.top) / sc).toFixed(1), +(R.width / sc).toFixed(1), +(R.height / sc).toFixed(1)]);
+      out.push([(R.left - base.left) / sc, (R.top - base.top) / sc, R.width / sc, R.height / sc]);
     }
-    return out;
+    // Нэг мөрөн дээрх үгсийн хайрцгийг нэгтгэнэ (үг хоорондын зай цоорхойгүй)
+    out.sort(function (p, q) { return (p[1] - q[1]) || (p[0] - q[0]); });
+    var m = [];
+    out.forEach(function (c) {
+      var L = m[m.length - 1];
+      if (L && Math.abs((c[1] + c[3] / 2) - (L[1] + L[3] / 2)) < Math.min(c[3], L[3]) * 0.5 && c[0] - (L[0] + L[2]) < 40) {
+        var x2 = Math.max(L[0] + L[2], c[0] + c[2]), y1 = Math.min(L[1], c[1]), y2 = Math.max(L[1] + L[3], c[1] + c[3]);
+        L[0] = Math.min(L[0], c[0]); L[2] = x2 - L[0]; L[1] = y1; L[3] = y2 - y1;
+      } else m.push(c.slice());
+    });
+    return m.map(function (c) { return c.map(function (v) { return +v.toFixed(1); }); });
   }
 
   function hideBar() { bar.classList.remove('on'); cur = null; }
@@ -298,7 +308,7 @@ footer button:hover { background: #fff; }
   }
   document.getElementById('hlBtn').onclick = function () { if (addHL()) toast('Тодруулж хадгаллаа ✓'); };
   var dlg = document.getElementById('dlg'), dtext = document.getElementById('dtext'), editing = null, pending = null;
-  document.getElementById('noteBtn').onclick = function () { if (!cur) return; pending = cur; editing = null; document.getElementById('dq').textContent = '“' + cur.text + '”'; dtext.value = ''; dlg.classList.add('on'); setTimeout(function () { dtext.focus(); }, 50); };
+  document.getElementById('noteBtn').onclick = function () { if (!cur) return; pending = cur; editing = null; document.getElementById('dq').textContent = '“' + cur.text + '”'; dtext.value = ''; dlg.classList.add('on'); bar.classList.remove('on'); setTimeout(function () { dtext.focus(); }, 120); };
   document.getElementById('dcancel').onclick = function () { dlg.classList.remove('on'); };
   document.getElementById('dsave').onclick = function () {
     var v = dtext.value.trim();
