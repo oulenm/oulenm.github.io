@@ -6,302 +6,427 @@
 <title>@oulenm · Өөртэйгөө ажиллах дэвтрүүд</title>
 <meta name="description" content="Сэтгэл зүйн өөртэйгөө ажиллах бяцхан дэвтрүүд. Үнэгүй уншиж, хэрэгтэй хүнтэйгээ хуваалцаж болно.">
 <meta property="og:title" content="Гэрээсээ авч явсан зүйлс · @oulenm">
-<meta property="og:description" content="Эцэг эх, гэр бүлийнхээ харилцааг хамтдаа ойлгох, өөртэйгөө ажиллах бяцхан дэвтэр. Үнэгүй.">
+<meta property="og:description" content="Эцэг эх, гэр бүлийнхээ харилцааг ойлгох, өөртэйгөө ажиллах бяцхан дэвтэр. Үнэгүй.">
 <meta property="og:image" content="https://oulenm.github.io/cover.jpg">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#F6F2EC">
+<meta name="theme-color" content="#F4E8D6">
+<link rel="icon" href="avatar.svg">
 <script>document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="fonts.css">
 <style>
-@font-face { font-family: "Google Sans"; src: url(GoogleSans-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Google Sans"; src: url(GoogleSans-700.woff2) format("woff2"); font-weight: 700; font-display: swap; }
 :root {
-  --bg: #F6F2EC; --ink: #1E1B18; --mute: #6F655C; --line: rgba(30,27,24,.1); --card: #FFFFFF;
-  --accent: #C2643F; --accent-d: #A9512F; --soft: #F1E6DA; --blue: #243B70; --cream: #FBEFE3;
-  --r: 28px;
+  --paper: #F4E8D6; --paper2: #FBF3E6; --ink: #1F1A17; --mute: #6B5D52;
+  --t: #E2683C; --m: #F2B33D; --p: #EE9FC0; --g: #1F6B4F; --b: #2E4FA0; --r: #D93A2B;
+  --hand: "Bad Script", cursive; --disp: "Oswald", Impact, sans-serif; --serif: "Cormorant Garamond", Georgia, serif; --mono: "IBM Plex Mono", ui-monospace, monospace;
+  --body: "Google Sans", Arial, sans-serif;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 "Google Sans", Arial, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.6 var(--body); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+body::before { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 100; opacity: .35; mix-blend-mode: multiply; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .28 0 0 0 0 .2 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
 a { color: inherit; }
 img { max-width: 100%; display: block; }
-.wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
-.eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
-h1, h2, h3, h4 { letter-spacing: -.025em; line-height: 1.08; margin: 0; }
-section { padding: 90px 0; }
-.head { max-width: 720px; margin-bottom: 40px; }
-.head h2 { font-size: clamp(32px, 5vw, 54px); margin-top: 12px; }
-.head p { color: var(--mute); font-size: 18px; margin: 14px 0 0; }
+.wrap { max-width: 1160px; margin: 0 auto; padding: 0 22px; }
+.label { font: 600 12.5px/1.2 var(--mono); letter-spacing: .14em; text-transform: uppercase; }
+.hand { font-family: var(--hand); }
+.it { font: italic 500 26px/1.2 var(--serif); color: var(--mute); }
+.big { font: 700 clamp(40px, 6vw, 76px)/.92 var(--disp); text-transform: uppercase; letter-spacing: -.01em; margin: 0; }
+section { padding: 44px 0; }
+.shead { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 28px; }
+.shead .it { max-width: 440px; }
 
-nav { position: fixed; top: 14px; left: 50%; transform: translateX(-50%); z-index: 30; display: flex; align-items: center; gap: 4px; padding: 6px 6px 6px 18px; border-radius: 99px; background: rgba(255,255,255,.72); backdrop-filter: saturate(160%) blur(14px); -webkit-backdrop-filter: saturate(160%) blur(14px); border: 1px solid rgba(255,255,255,.8); box-shadow: 0 8px 30px rgba(30,27,24,.08); max-width: calc(100% - 24px); }
-nav .logo { font-weight: 700; text-decoration: none; margin-right: 10px; font-size: 16px; white-space: nowrap; }
-nav .links { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; }
-nav .links::-webkit-scrollbar { display: none; }
-nav .links a { flex: none; text-decoration: none; color: var(--mute); font-size: 14.5px; padding: 8px 13px; border-radius: 99px; transition: background .2s, color .2s; }
-nav .links a:hover { background: var(--soft); color: var(--ink); }
-nav .links a.cta { background: var(--ink); color: #fff; }
-nav .links a.cta:hover { background: var(--accent); }
+/* Цэс */
+.top { position: sticky; top: 0; z-index: 40; background: rgba(244,232,214,.92); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1.5px solid var(--ink); }
+.top .wrap { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 62px; }
+.top .links { display: flex; gap: 22px; }
+.top .links a { font: 600 12px var(--mono); letter-spacing: .12em; text-transform: uppercase; text-decoration: none; }
+.top .links a:hover { color: var(--t); }
+.logo { display: flex; align-items: center; gap: 9px; font: 700 19px/1 var(--disp); letter-spacing: .04em; text-decoration: none; }
+.logo img { width: 30px; height: 30px; object-fit: cover; object-position: top; image-rendering: pixelated; }
+.top .right { justify-self: end; }
+.pillbtn { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 18px; border-radius: 99px; background: var(--ink); color: var(--paper); text-decoration: none; font: 600 13px var(--mono); letter-spacing: .08em; text-transform: uppercase; border: 0; cursor: pointer; transition: background .2s, transform .2s; }
+.pillbtn:hover { background: var(--t); transform: translateY(-1px); }
 
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 54px; padding: 0 26px; border-radius: 99px; background: var(--ink); color: #fff; text-decoration: none; font: 700 16px "Google Sans", Arial, sans-serif; border: 0; cursor: pointer; transition: transform .2s, background .2s; white-space: nowrap; }
-.btn:hover { background: var(--accent); transform: translateY(-2px); }
-.btn.light { background: var(--card); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
-.btn.light:hover { background: var(--soft); }
-.btn.accent { background: var(--accent); }
-.btn.accent:hover { background: var(--accent-d); }
-.btn svg { width: 19px; height: 19px; flex: none; }
+/* Нүүр */
+.hero { padding: 26px 0 10px; }
+.hero .wrap { display: grid; grid-template-columns: 1fr 1.15fr; gap: 10px; align-items: center; }
+.hero .label { color: var(--t); margin-bottom: 16px; }
+.hero h1 { font: 700 clamp(56px, 8.4vw, 116px)/.86 var(--disp); text-transform: uppercase; margin: 0; letter-spacing: -.012em; }
+.hero h1 .w2 { color: var(--b); }
+.hero .sub { font: italic 500 clamp(24px, 2.3vw, 30px)/1.2 var(--serif); color: var(--mute); margin: 18px 0 26px; max-width: 470px; }
+.hero .cta { display: flex; gap: 22px; align-items: center; flex-wrap: wrap; }
+.btn { display: inline-flex; align-items: center; gap: 10px; height: 54px; padding: 0 26px; border-radius: 99px; background: var(--ink); color: var(--paper); text-decoration: none; font: 700 16px var(--body); border: 2px solid var(--ink); cursor: pointer; transition: transform .2s, background .2s, box-shadow .2s; }
+.btn:hover { background: var(--t); border-color: var(--t); transform: translateY(-2px); }
+.btn svg { width: 19px; height: 19px; }
+.ulink { font: 600 13.5px var(--mono); letter-spacing: .1em; text-transform: uppercase; text-decoration: none; border-bottom: 2px solid var(--ink); padding-bottom: 3px; display: inline-flex; gap: 8px; align-items: center; cursor: pointer; }
+.ulink:hover { color: var(--t); border-color: var(--t); }
+.hero .cred { font-size: 13px; color: var(--mute); margin: 22px 0 0; max-width: 440px; line-height: 1.5; }
+.stage { position: relative; aspect-ratio: 640 / 600; }
+.stage .shapes { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.sh { transform-box: fill-box; transform-origin: center; }
+@media (prefers-reduced-motion: no-preference) {
+  .sh.f1 { animation: bob 7s ease-in-out infinite; }
+  .sh.f2 { animation: bob 8s ease-in-out -2s infinite; }
+  .sh.f3 { animation: bob 9s ease-in-out -4s infinite; }
+}
+@keyframes bob { 50% { transform: translateY(-6px); } }
+.hbook { position: absolute; left: 50%; top: 50%; width: 40%; transform: translate(-50%, -50%); perspective: 1300px; z-index: 2; display: block; }
+.hbook img { width: 100%; border-radius: 2px 7px 7px 2px; transform: rotateY(-14deg) rotateZ(-3deg); transform-origin: 30% 50%; box-shadow: 18px 28px 40px rgba(31,26,23,.35), 3px 6px 12px rgba(0,0,0,.2); transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.hbook:hover img { transform: rotateY(-2deg) rotateZ(0) translateY(-6px); }
+.note { position: absolute; z-index: 3; font: 400 22px/1.15 var(--hand); color: var(--ink); pointer-events: none; background: rgba(251,243,230,.94); padding: 6px 14px 8px; border-radius: 12px; box-shadow: 0 6px 20px rgba(31,26,23,.12); }
+.note.n1 { transform: rotate(-4deg); }
+.note.n2 { transform: rotate(3deg); }
+.note svg { position: absolute; overflow: visible; }
+.note svg path { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linecap: round; stroke-dasharray: 5 6; }
+.note .ah { stroke-dasharray: none; }
+.n1 { left: 9%; top: 60%; }
+.n1 svg { left: 96px; top: -10px; width: 70px; height: 40px; }
+.n2 { right: 3%; top: 69%; text-align: left; }
+.n2 svg { left: -64px; top: -40px; width: 60px; height: 44px; }
 
-.hero { padding: 120px 0 40px; position: relative; }
-.hero::before { content: ""; position: absolute; inset: -120px 0 auto; height: 760px; background: radial-gradient(520px 360px at 72% 45%, rgba(242,201,168,.6), transparent 70%); z-index: -1; }
-.hgrid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 40px; align-items: center; min-height: min(640px, calc(100vh - 160px)); }
-.htext .eyebrow { margin-bottom: 18px; }
-.hero h1 { font-size: clamp(42px, 6.2vw, 82px); line-height: 1; letter-spacing: -.04em; margin: 0 0 22px; }
-.hero .htext > p { color: var(--mute); font-size: clamp(17px, 1.7vw, 20px); max-width: 480px; margin: 0 0 32px; }
-.hero .cta { display: flex; gap: 12px; flex-wrap: wrap; }
-.hero .htext > p.cred { font-size: 13.5px; color: var(--mute); margin: 26px 0 0; max-width: 460px; line-height: 1.5; }
-.hbook { position: relative; display: grid; place-items: center; aspect-ratio: 1 / 1.08; text-decoration: none; color: var(--ink); }
-.hbook .stage { position: absolute; inset: 6% 4%; border-radius: 40px; background: var(--blue); overflow: hidden; }
-.hbook .stage::after { content: ""; position: absolute; width: 70%; height: 70%; right: -20%; top: -20%; border-radius: 50%; background: #E7A07F; filter: blur(70px); opacity: .45; }
-.b3d { position: relative; width: 56%; perspective: 1400px; z-index: 1; }
-.b3d img { width: 100%; border-radius: 3px 10px 10px 3px; transform: rotateY(-16deg) rotateX(3deg); transform-origin: 30% 50%; box-shadow: 1px 0 0 rgba(255,255,255,.25) inset, 18px 30px 50px rgba(0,0,0,.45), 4px 6px 14px rgba(0,0,0,.25); transition: transform .7s cubic-bezier(.2,.7,.2,1); }
-.b3d::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6%; background: linear-gradient(90deg, rgba(0,0,0,.28), rgba(255,255,255,.12) 60%, transparent); border-radius: 3px 0 0 3px; transform: rotateY(-16deg) rotateX(3deg); transform-origin: 30% 50%; pointer-events: none; transition: transform .7s cubic-bezier(.2,.7,.2,1); }
-.hbook:hover .b3d img, .hbook:hover .b3d::after { transform: rotateY(-4deg) rotateX(0) translateY(-6px); }
-.chip { position: absolute; z-index: 2; display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 99px; background: rgba(255,255,255,.92); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); font-size: 14px; font-weight: 700; box-shadow: 0 10px 30px rgba(30,27,24,.15); white-space: nowrap; }
-.chip.c1 { left: -2%; top: 18%; }
-.chip.c2 { right: -2%; bottom: 14%; }
-@media (prefers-reduced-motion: no-preference) { .chip.c1 { animation: fl 6s ease-in-out infinite; } .chip.c2 { animation: fl 6s ease-in-out -3s infinite; } }
-@keyframes fl { 50% { transform: translateY(-8px); } }
+/* Сэдвийн тууз */
+.band { background: var(--b); color: var(--paper); border-block: 1.5px solid var(--ink); overflow: hidden; padding: 12px 0; }
+.band .track { display: flex; width: max-content; animation: slide 38s linear infinite; }
+.band span { font: 700 21px var(--disp); text-transform: uppercase; letter-spacing: .02em; white-space: nowrap; padding-right: 18px; }
+.band i { font-style: normal; color: var(--m); padding-right: 18px; }
+@keyframes slide { to { transform: translateX(-50%); } }
 
-.bento { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; }
-.tile { background: var(--card); border-radius: var(--r); padding: 30px; border: 1px solid var(--line); position: relative; overflow: hidden; }
-.t-for { grid-column: span 7; }
-.t-for h4 { font-size: 20px; margin-bottom: 16px; }
-.t-for ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
-.t-for li { display: flex; gap: 12px; align-items: flex-start; padding: 11px 0; border-top: 1px solid var(--line); font-size: 16.5px; line-height: 1.45; }
-.t-for li:first-child { border-top: 0; }
-.t-for li::before { content: ""; flex: none; width: 22px; height: 22px; margin-top: 1px; border-radius: 50%; background: var(--soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C2643F' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12 4 4 8-8'/%3E%3C/svg%3E") center / 13px no-repeat; }
-.t-stats { grid-column: span 5; display: grid; grid-template-rows: repeat(3, 1fr); gap: 16px; padding: 0; background: transparent; border: 0; }
-.stat { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 22px 26px; display: flex; align-items: center; gap: 18px; }
-.stat .ic { width: 48px; height: 48px; border-radius: 16px; background: var(--soft); display: grid; place-items: center; flex: none; font-size: 22px; }
-.stat b { font-size: 20px; letter-spacing: -.01em; }
+/* Хэнд */
+.forg { display: grid; grid-template-columns: 1.35fr 1fr; gap: 34px; align-items: center; }
+.notebook { position: relative; background: var(--paper2); border: 1.5px solid var(--ink); border-radius: 24px; padding: 28px 32px 24px; }
+.notebook h3 { font: 700 26px/1.1 var(--disp); text-transform: uppercase; margin: 0 0 10px; letter-spacing: .01em; }
+.notebook ul { list-style: none; margin: 0; padding: 0; counter-reset: n; }
+.notebook li { counter-increment: n; display: flex; gap: 16px; align-items: baseline; padding: 12px 0; border-top: 1px solid rgba(31,26,23,.14); font-size: 17px; line-height: 1.45; }
+.notebook li:first-child { border-top: 0; }
+.notebook li::before { content: "0" counter(n); flex: none; font: 600 12.5px var(--mono); color: var(--t); letter-spacing: .08em; }
+.stickies { display: grid; gap: 14px; }
+.sticky { border-radius: 24px; padding: 22px 26px; font: 700 34px/1 var(--disp); text-transform: uppercase; letter-spacing: .01em; border: 1.5px solid var(--ink); }
+.sticky small { display: block; font: italic 500 19px/1.2 var(--serif); text-transform: none; letter-spacing: 0; margin-top: 6px; opacity: .85; }
+.sticky:nth-child(1) { background: var(--b); color: var(--paper); }
+.sticky:nth-child(2) { background: var(--m); }
+.sticky:nth-child(3) { background: var(--t); color: #fff; }
 
-.dark { background: var(--blue); color: #fff; border-radius: 44px; margin: 0 12px; }
-.dark .head p { color: rgba(255,255,255,.7); }
-.dark .eyebrow { color: #F2C9A8; }
-.soon { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-.sbook { position: relative; border-radius: var(--r); padding: 26px; min-height: 280px; display: flex; flex-direction: column; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12); overflow: hidden; transition: background .3s, transform .3s; }
-.sbook:hover { background: rgba(255,255,255,.11); transform: translateY(-4px); }
-.sbook .glow { position: absolute; width: 220px; height: 220px; right: -70px; top: -70px; border-radius: 50%; filter: blur(40px); opacity: .55; }
-.sbook .top { position: relative; display: flex; justify-content: space-between; align-items: center; margin-bottom: 22px; }
-.sbook .tag { font-size: 12.5px; padding: 4px 11px; border-radius: 99px; background: rgba(255,255,255,.12); color: rgba(255,255,255,.85); }
-.sbook .n { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: 14px; color: #fff; }
-.sbook .n svg { width: 15px; height: 15px; color: #F2C9A8; }
-.sbook .n.bump { animation: pop .5s; }
-.sbook h4 { position: relative; font-size: 25px; margin-bottom: 10px; }
-.sbook p { position: relative; color: rgba(255,255,255,.7); margin: 0 0 24px; font-size: 15.5px; line-height: 1.5; }
-.pill { position: relative; margin-top: auto; display: flex; align-items: center; justify-content: center; gap: 9px; width: 100%; height: 50px; border-radius: 99px; border: 0; background: #fff; color: var(--blue); font: 700 15px "Google Sans", Arial, sans-serif; cursor: pointer; transition: background .25s, color .25s, transform .2s; }
-.pill:hover { transform: translateY(-1px); }
-.pill .heart { width: 19px; height: 19px; flex: none; }
-.pill.on { background: var(--accent); color: #fff; cursor: default; }
-.pill.on .heart path { fill: currentColor; }
-.pill.pop .heart { animation: pop .5s; }
-@keyframes pop { 0% { transform: scale(1); } 40% { transform: scale(1.45); } 100% { transform: scale(1); } }
+/* Эшлэл */
+.quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.q { position: relative; margin: 0; padding: 28px 26px 22px; border: 1.5px solid var(--ink); border-radius: 24px; transition: transform .3s; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; min-height: 210px; }
+.q:hover { transform: translateY(-4px) !important; }
+.q p { position: relative; font: italic 600 clamp(24px, 2.3vw, 30px)/1.15 var(--serif); margin: 0 0 18px; }
+.q::before { content: "“"; position: absolute; right: 16px; top: -18px; font: italic 600 140px/1 var(--serif); opacity: .22; }
+.q .label { position: relative; opacity: .75; font-size: 11px; }
+.q:nth-child(1) { background: var(--b); color: var(--paper); }
+.q:nth-child(2) { background: var(--m); }
+.q:nth-child(3) { background: var(--p); }
+.q:nth-child(4) { background: var(--paper2); }
+.q:nth-child(5) { background: var(--g); color: var(--paper); }
+.q:nth-child(6) { background: var(--t); color: var(--paper); }
 
-.coffee { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-.c-left { background: var(--cream); border: 0; display: flex; flex-direction: column; justify-content: space-between; min-height: 380px; }
-.c-left h2 { font-size: clamp(32px, 4.6vw, 50px); margin: 12px 0 16px; }
-.c-left p { color: var(--mute); margin: 0; }
-.c-right { display: flex; flex-direction: column; gap: 12px; }
-.ticket { display: flex; align-items: center; gap: 14px; background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 18px 18px 18px 22px; }
-.ticket .info { flex: 1; min-width: 0; }
-.ticket .lbl { font-size: 13px; color: var(--mute); }
-.ticket .num { display: block; font-weight: 700; font-size: 21px; letter-spacing: .02em; overflow-wrap: anywhere; }
-.copy { flex: none; width: 48px; height: 48px; border-radius: 14px; border: 0; background: var(--soft); color: var(--accent); cursor: pointer; display: grid; place-items: center; transition: background .2s; }
-.copy:hover { background: #EADBCB; }
-.copy svg { width: 20px; height: 20px; }
-.copy .ok { display: none; } .copy.done .ok { display: block; } .copy.done .cp { display: none; }
-.choose { background: var(--ink); color: #fff; border-radius: 22px; padding: 22px; transition: box-shadow .4s; }
-.choose p { margin: 0 0 14px; font-weight: 700; }
-.choose .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.choose .btn { width: 100%; height: 52px; font-size: 15px; padding: 0 14px; }
-.choose .btn.light { box-shadow: none; }
-.choose.pulse { box-shadow: 0 0 0 6px rgba(194,100,63,.45); }
-.c-right .after { font-size: 14.5px; color: var(--mute); margin: 4px 4px 0; }
+/* Тавиур */
+.shelfwrap { overflow-x: auto; overflow-y: visible; padding: 40px 0 0; margin: -40px 0 0; scrollbar-width: none; }
+.shelfwrap::-webkit-scrollbar { display: none; }
+.shelf { position: relative; display: flex; align-items: flex-end; gap: 10px; min-width: 760px; padding: 0 26px; }
+.shelf::after { content: ""; position: absolute; left: 0; right: 0; bottom: -18px; height: 18px; background: #B77B4E; border: 1.5px solid var(--ink); border-radius: 3px; box-shadow: 0 8px 0 -2px rgba(31,26,23,.25); }
+.face { position: relative; width: 230px; flex: none; margin-right: 18px; text-decoration: none; }
+.face img { width: 100%; border: 1.5px solid var(--ink); border-radius: 2px 6px 6px 2px; box-shadow: 6px 0 0 -1px var(--ink); transition: transform .35s; }
+.face:hover img { transform: translateY(-8px) rotate(-1deg); }
+.face .tag { position: absolute; left: 10px; top: 10px; background: var(--ink); color: var(--paper); font: 600 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; padding: 7px 10px; border-radius: 99px; z-index: 2; }
+.spine { position: relative; flex: none; width: 102px; border: 1.5px solid var(--ink); border-radius: 4px 4px 2px 2px; cursor: pointer; padding: 16px 10px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; color: var(--ink); font: inherit; transition: transform .35s cubic-bezier(.2,.7,.2,1); }
+.spine:hover { transform: translateY(-12px); }
+.spine.on { transform: translateY(-20px); }
+.spine .vt { writing-mode: vertical-rl; transform: rotate(180deg); display: flex; gap: 6px; text-align: left; max-height: 100%; }
+.spine .vt b { font: 700 25px/1 var(--disp); text-transform: uppercase; letter-spacing: .01em; }
+.spine .vt small { font: italic 500 18px/1.05 var(--serif); opacity: .85; }
+.spine .bands { position: absolute; left: 0; right: 0; height: 10px; border-block: 1.5px solid var(--ink); }
+.s1 { height: 330px; background: var(--p); }
+.s2 { height: 305px; background: #9FD3B7; }
+.s3 { height: 340px; background: var(--m); }
+.s1 .bands { top: 26px; background: var(--b); } .s2 .bands { bottom: 30px; background: var(--g); } .s3 .bands { top: 22px; background: var(--t); }
+.heart { position: absolute; top: -40px; left: 50%; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 5px; background: var(--paper2); border: 1.5px solid var(--ink); border-radius: 99px; padding: 3px 10px 3px 8px; font: 600 14px var(--mono); white-space: nowrap; }
+.heart svg { width: 15px; height: 15px; }
+.heart svg path { fill: none; stroke: var(--r); stroke-width: 2.2; }
+.spine.on .heart svg path { fill: var(--r); }
+.heart.bump, .spine.pop .heart { animation: pop .5s; }
+@keyframes pop { 40% { transform: translateX(-50%) scale(1.3); } }
+.spine .tip { position: absolute; bottom: 10px; font: 600 10px var(--mono); letter-spacing: .1em; text-transform: uppercase; opacity: .7; }
+.deco { flex: none; align-self: flex-end; margin-left: auto; width: 110px; }
+.shelfnote { display: flex; gap: 10px; align-items: center; margin: 34px 0 0; font: 400 20px/1.3 var(--hand); color: var(--mute); }
+.shelfnote svg { width: 44px; height: 30px; flex: none; }
 
-.cgrid { display: grid; grid-template-columns: 5fr 7fr; gap: 16px; align-items: start; }
-.cform label { display: block; font-size: 14px; color: var(--mute); margin: 0 0 6px; }
-.cform input, .cform textarea { width: 100%; font: inherit; font-size: 16px; color: var(--ink); background: var(--bg); border: 1px solid transparent; border-radius: 16px; padding: 13px 15px; margin-bottom: 14px; transition: border-color .2s, background .2s; }
-.cform textarea { min-height: 130px; resize: vertical; }
-.cform input:focus, .cform textarea:focus { outline: none; border-color: var(--accent); background: #fff; }
-.cform .btn { width: 100%; }
-.cform .rules { font-size: 13px; color: var(--mute); margin: 14px 0 0; line-height: 1.5; }
-.clist { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
-.clist li { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 20px 22px 20px 74px; position: relative; }
-.clist .av { position: absolute; left: 20px; top: 20px; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; color: #fff; }
-.clist .who { font-weight: 700; }
-.clist .when { color: var(--mute); font-size: 13px; margin-left: 8px; }
-.clist p { margin: 4px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
-.cempty { display: grid; place-items: center; text-align: center; color: var(--mute); border: 1.5px dashed rgba(30,27,24,.15); border-radius: var(--r); padding: 50px 24px; margin: 0; min-height: 220px; }
+/* Кофе */
+.coffee { display: grid; grid-template-columns: 1fr 1.05fr; gap: 44px; align-items: center; }
+.coffee .big { color: var(--t); }
+.coffee .it { margin: 10px 0 14px; }
+.coffee p.t { color: var(--mute); margin: 0 0 14px; }
+.receipt { position: relative; background: var(--paper2); padding: 34px 30px 30px; font-family: var(--mono); font-size: 14.5px; filter: drop-shadow(0 14px 26px rgba(31,26,23,.16)); -webkit-mask: radial-gradient(circle 7px at 10px 0, transparent 97%, #000) top left / 20px 51% repeat-x, radial-gradient(circle 7px at 10px 100%, transparent 97%, #000) bottom left / 20px 51% repeat-x; mask: radial-gradient(circle 7px at 10px 0, transparent 97%, #000) top left / 20px 51% repeat-x, radial-gradient(circle 7px at 10px 100%, transparent 97%, #000) bottom left / 20px 51% repeat-x; }
+.receipt .rh { text-align: center; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
+.receipt .rh .cup { font-size: 34px; display: block; margin-bottom: 4px; letter-spacing: 0; }
+.receipt .sm { text-align: center; color: var(--mute); font-size: 12px; margin-top: 4px; }
+.receipt hr { border: 0; border-top: 2px dashed rgba(31,26,23,.35); margin: 18px 0; }
+.rrow { display: flex; align-items: center; gap: 10px; padding: 6px 0; }
+.rrow .k { font-size: 12px; color: var(--mute); text-transform: uppercase; letter-spacing: .08em; }
+.rrow .v { display: block; font-size: 19px; font-weight: 600; letter-spacing: .04em; overflow-wrap: anywhere; }
+.rrow .i { flex: 1; min-width: 0; }
+.copy { flex: none; width: 44px; height: 44px; border-radius: 12px; border: 1.5px solid var(--ink); background: transparent; color: var(--ink); cursor: pointer; display: grid; place-items: center; transition: background .2s; }
+.copy:hover { background: var(--m); }
+.copy svg { width: 18px; height: 18px; }
+.copy .ok { display: none; } .copy.done .ok { display: block; } .copy.done .cp { display: none; } .copy.done { background: #9FD3B7; }
+#choose { border-radius: 14px; padding: 4px; margin: -4px; transition: box-shadow .4s, background .4s; }
+#choose.pulse { box-shadow: 0 0 0 4px var(--t); background: rgba(226,104,60,.08); }
+#choose p { margin: 0 0 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; font-size: 12.5px; }
+.stamps { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.stamp { min-height: 58px; padding: 8px 10px; border-radius: 10px; cursor: pointer; font: 600 14px/1.2 var(--mono); text-transform: uppercase; letter-spacing: .05em; transition: transform .2s; }
+.stamp.a { background: var(--t); color: #fff; border: 2px solid var(--t); }
+.stamp.b { background: transparent; color: var(--b); border: 2px dashed var(--b); }
+.stamp:hover { transform: translateY(-2px); }
+.barcode { height: 38px; margin: 20px auto 6px; width: 70%; background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 4px, var(--ink) 4px 7px, transparent 7px 9px, var(--ink) 9px 10px, transparent 10px 14px); }
+.receipt .thx { text-align: center; font-size: 12px; letter-spacing: .2em; }
+.coffee .after { font: italic 500 21px/1.3 var(--serif); color: var(--mute); margin: 0; }
 
-.about { display: grid; grid-template-columns: 7fr 5fr; gap: 16px; }
-.about h3 { font-size: 28px; margin-bottom: 14px; }
-.about p { margin: 0 0 14px; }
-.about .note { background: var(--soft); border-radius: 16px; padding: 14px 16px; font-size: 15.5px; }
-.about .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 18px; }
-.about .row a.mail { color: var(--mute); font-size: 14.5px; }
-.help { background: #EEF1E6; border: 0; }
-.help ul { list-style: none; padding: 0; margin: 0; }
-.help li { padding: 10px 0; border-top: 1px solid rgba(30,27,24,.08); font-size: 15.5px; }
+/* Зочны дэвтэр */
+.guest { display: grid; grid-template-columns: 380px 1fr; gap: 30px; align-items: start; }
+.postcard { position: relative; background: var(--paper2); border: 1.5px solid var(--ink); border-radius: 24px; padding: 26px 26px 22px; }
+.postcard .stampbox { position: absolute; right: 18px; top: 18px; width: 58px; height: 68px; border: 2px dashed var(--t); padding: 4px; transform: rotate(4deg); background: var(--paper); }
+.postcard .stampbox img { width: 100%; height: 100%; object-fit: cover; object-position: top; image-rendering: pixelated; }
+.postcard h3 { font: 700 24px/1.05 var(--disp); text-transform: uppercase; margin: 0 0 18px; padding-right: 70px; }
+.postcard label { display: block; font: 600 11.5px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--mute); margin-bottom: 2px; }
+.postcard input, .postcard textarea { width: 100%; font: 400 17px/1.4 var(--body); color: var(--ink); background: transparent; border: 0; border-bottom: 1.5px dashed rgba(31,26,23,.45); padding: 4px 2px; margin-bottom: 14px; border-radius: 0; }
+.postcard textarea { min-height: 110px; resize: vertical; }
+.postcard input:focus, .postcard textarea:focus { outline: none; border-color: var(--t); }
+.postcard .btn { width: 100%; justify-content: center; }
+.postcard .rules { font-size: 12.5px; color: var(--mute); margin: 14px 0 0; line-height: 1.45; }
+.board { min-height: 260px; }
+.clist { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 18px; }
+.clist li { position: relative; padding: 20px 22px 18px; background: var(--paper2); border: 1.5px solid var(--ink); border-radius: 20px; }
+.clist li::before { content: ""; position: absolute; left: 22px; top: -1.5px; width: 46px; height: 5px; border-radius: 0 0 4px 4px; background: var(--t); }
+.clist li:nth-child(3n+2)::before { background: var(--b); } .clist li:nth-child(3n+3)::before { background: var(--m); }
+.clist .av { display: none; }
+.clist .who { font: 700 16px var(--disp); text-transform: uppercase; letter-spacing: .03em; }
+.clist .when { font: 400 11px var(--mono); opacity: .6; margin-left: 8px; }
+.clist p { margin: 6px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 15.5px; line-height: 1.55; }
+.cempty { display: grid; place-items: center; min-height: 220px; margin: 0; padding: 30px; border: 1.5px dashed rgba(31,26,23,.4); border-radius: 24px; font: italic 500 24px/1.3 var(--serif); color: var(--mute); text-align: center; }
 
-footer { padding: 70px 0 50px; text-align: center; color: var(--mute); font-size: 14px; }
-footer .big { font-size: clamp(56px, 14vw, 170px); font-weight: 700; letter-spacing: -.06em; color: rgba(30,27,24,.06); line-height: .9; margin-bottom: 20px; user-select: none; }
-footer a { color: var(--mute); }
+/* Тухай */
+.about { display: grid; grid-template-columns: 300px 1fr; gap: 40px; align-items: center; }
+.me { position: relative; background: var(--m); border: 1.5px solid var(--ink); border-radius: 28px; padding: 30px 30px 0; overflow: hidden; }
+.me img { width: 100%; image-rendering: pixelated; }
+.me .hi { position: absolute; right: 14px; top: 10px; font: 700 26px/1 var(--hand); transform: rotate(8deg); }
+.me .sp { position: absolute; font-size: 22px; }
+.about h2 { margin-bottom: 14px; }
+.about h2 span { color: var(--b); }
+.about p { margin: 0 0 12px; max-width: 620px; }
+.about .warn { display: inline-block; border: 1.5px solid var(--ink); border-radius: 16px; padding: 12px 16px; background: var(--paper2); font-size: 15.5px; max-width: 620px; }
+.about .row { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; margin-top: 18px; }
+.help { margin-top: 34px; display: grid; grid-template-columns: 1fr 1.3fr; gap: 0; border: 1.5px solid var(--ink); border-radius: 22px; overflow: hidden; background: var(--paper2); }
+.help .l { background: var(--g); color: var(--paper); padding: 24px 26px; }
+.help .l h3 { font: 700 30px/1 var(--disp); text-transform: uppercase; margin: 0 0 10px; }
+.help .l p { margin: 0; font-size: 15px; opacity: .9; }
+.help ul { list-style: none; margin: 0; padding: 14px 26px; }
+.help li { padding: 9px 0; border-bottom: 1.5px dashed rgba(31,26,23,.2); font-size: 15.5px; }
+.help li:last-child { border: 0; }
 
-.toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translate(-50%, 30px); background: var(--ink); color: #fff; padding: 13px 22px; border-radius: 99px; font-size: 15px; opacity: 0; pointer-events: none; transition: opacity .3s, transform .3s; z-index: 50; max-width: calc(100% - 32px); text-align: center; box-shadow: 0 12px 30px rgba(0,0,0,.2); }
+footer { border-top: 1.5px solid var(--ink); margin-top: 30px; padding: 22px 0 26px; }
+footer .fshapes { width: min(780px, 100%); display: block; margin: 0 auto -6px; }
+footer .wm { font: 700 clamp(64px, 17vw, 220px)/.85 var(--disp); text-transform: uppercase; text-align: center; letter-spacing: -.02em; margin: 0; }
+footer .fl { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; font: 400 12.5px var(--mono); letter-spacing: .06em; color: var(--mute); }
+footer a { color: var(--ink); }
+.flogo { display: inline-flex; align-items: center; gap: 8px; font: 700 16px var(--disp); letter-spacing: .04em; text-decoration: none; color: var(--ink); }
+.flogo img { width: 26px; height: 26px; object-fit: cover; object-position: top; image-rendering: pixelated; }
+
+.toast { position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom)); transform: translate(-50%, 30px); background: var(--ink); color: var(--paper); padding: 12px 22px; border-radius: 99px; font-size: 15px; opacity: 0; pointer-events: none; transition: opacity .3s, transform .3s; z-index: 120; max-width: calc(100% - 32px); text-align: center; box-shadow: 4px 4px 0 var(--t); }
 .toast.on { opacity: 1; transform: translate(-50%, 0); }
 
-.js .rv { opacity: 0; transform: translateY(24px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); }
+.js .rv { opacity: 0; transform: translateY(22px); transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); }
 .js .rv.in { opacity: 1; transform: none; }
-@media (prefers-reduced-motion: reduce) { .js .rv { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
 
-@media (max-width: 900px) {
-  section { padding: 64px 0; }
-  .t-for, .t-stats { grid-column: 1 / -1; }
-  .tile.t-stats { padding: 0; }
-  .hgrid { grid-template-columns: 1fr; gap: 10px; min-height: 0; text-align: center; }
-  .hbook { order: -1; width: min(460px, 100%); margin: 0 auto; }
-  .hero .htext > p { margin-left: auto; margin-right: auto; }
-  .hero .htext > p.cred { margin: 20px auto 0; }
-  .hero .cta { justify-content: center; }
-  .t-stats { grid-template-rows: none; grid-template-columns: repeat(3, 1fr); }
-  .stat { flex-direction: column; align-items: flex-start; gap: 10px; padding: 18px; }
-  .stat b { font-size: 16px; }
-  .soon { grid-template-columns: 1fr; }
-  .sbook { min-height: 0; }
-  .coffee, .cgrid, .about { grid-template-columns: 1fr; }
-  .c-left { min-height: 0; }
-  .dark { border-radius: 32px; margin: 0 8px; }
+@media (prefers-reduced-motion: reduce) { .js .rv { opacity: 1; transform: none; transition: none; } .band .track { animation: none; } html { scroll-behavior: auto; } }
+
+@media (max-width: 960px) {
+  .hero .wrap { grid-template-columns: 1fr; }
+  .stage { order: -1; max-width: 560px; width: 100%; margin: 0 auto; }
+  .quotes { grid-template-columns: 1fr 1fr; }
+  .forg, .coffee, .guest, .about { grid-template-columns: 1fr; }
+  .stickies { grid-template-columns: repeat(3, 1fr); }
+  .sticky { font-size: 26px; padding: 18px 20px; }
+  .about .me { max-width: 280px; margin: 0 auto; }
+  .help { grid-template-columns: 1fr; }
 }
-@media (max-width: 560px) {
+@media (max-width: 640px) {
   body { font-size: 16px; }
-  nav { padding-left: 14px; top: 10px; }
-  nav .logo { margin-right: 4px; font-size: 15px; }
-  nav .links a { padding: 7px 10px; font-size: 13.5px; }
-  nav .links a.hide-s { display: none; }
-  .hero { padding: 84px 0 10px; }
-  .hero .cta .btn { flex: 1 1 100%; }
-  .chip { font-size: 12.5px; padding: 8px 12px; }
-  .chip.c1 { left: 0; } .chip.c2 { right: 0; }
-        .tile { padding: 24px; border-radius: 24px; }
-    .t-stats { grid-template-columns: 1fr; }
-  .stat { flex-direction: row; align-items: center; }
-  .choose .opts { grid-template-columns: 1fr; }
-  .ticket .num { font-size: 18px; }
-  .head { margin-bottom: 28px; }
+  section { padding: 42px 0; }
+  .top .wrap { grid-template-columns: auto 1fr; height: 56px; }
+  .top .links { display: none; }
+  .logo { font-size: 17px; }
+  .hero { padding-top: 8px; }
+  .hero h1 { font-size: 15.5vw; }
+  .note { font-size: 20px; }
+  .n1 svg, .n2 svg { display: none; }
+  .note { font-size: 19px; padding: 4px 9px 5px; }
+  .n1 { top: auto; bottom: 14%; left: 1%; } .n2 { top: auto; bottom: 1%; right: 1%; }
+  .hero .cta { gap: 16px; }
+  .hero .cta .btn { width: 100%; justify-content: center; }
+  .quotes { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 82%; overflow-x: auto; scroll-snap-type: x mandatory; padding: 6px 4px 14px; margin: 0 -4px; scrollbar-width: none; }
+  .quotes::-webkit-scrollbar { display: none; }
+  .q { scroll-snap-align: center; min-height: 230px; }
+  .stickies { grid-template-columns: 1fr; }
+  .notebook { position: relative; background: var(--paper2); border: 1.5px solid var(--ink); border-radius: 24px; padding: 28px 32px 24px; }
+.notebook h3 { font: 700 26px/1.1 var(--disp); text-transform: uppercase; margin: 0 0 10px; letter-spacing: .01em; }
+.notebook ul { list-style: none; margin: 0; padding: 0; counter-reset: n; }
+.notebook li { counter-increment: n; display: flex; gap: 16px; align-items: baseline; padding: 12px 0; border-top: 1px solid rgba(31,26,23,.14); font-size: 17px; line-height: 1.45; }
+.notebook li:first-child { border-top: 0; }
+.notebook li::before { content: "0" counter(n); flex: none; font: 600 12.5px var(--mono); color: var(--t); letter-spacing: .08em; }
+  .notebook li::before { left: -34px; }
+  .receipt { padding: 30px 20px 26px; }
+  .rrow .v { font-size: 16.5px; }
+  .stamps { grid-template-columns: 1fr; }
+  .shead .it, .it { font-size: 22px; }
+  .shead { margin-bottom: 18px; }
+  .shelf { min-width: 0; width: max-content; gap: 8px; padding: 0 14px; }
+  .face { width: 150px; margin-right: 8px; }
+  .spine { width: 80px; padding: 12px 6px; }
+  .s1 { height: 250px; } .s2 { height: 232px; } .s3 { height: 258px; }
+  .spine .vt b { font-size: 19px; } .spine .vt small { font-size: 15px; }
+  .deco { width: 70px; }
+  .q { min-height: 190px; }
+  section { padding: 34px 0; }
 }
 </style>
 </head>
 <body>
 
-<nav aria-label="Цэс">
-  <a class="logo" href="#top">@oulenm</a>
-  <div class="links"><a href="#book">Дэвтэр</a><a href="#next" class="hide-s">Удахгүй</a><a href="#comments">Сэтгэгдэл</a><a href="#about" class="hide-s">Тухай</a><a class="cta" href="read.html">Унших</a></div>
-</nav>
-
-<header class="hero" id="top">
-  <div class="wrap hgrid">
-    <div class="htext">
-      <div class="eyebrow"><span data-t="book_kick">Шинэ дэвтэр</span>&nbsp;·&nbsp;Үнэгүй</div>
-      <h1 data-t="book_title">Гэрээсээ авч явсан зүйлс</h1>
-      <p data-t="book_sub">Эцэг эх, гэр бүлийнхээ харилцааг хамтдаа ойлгох, өөртэйгөө ажиллах бяцхан дэвтэр</p>
-      <div class="cta">
-        <a class="btn accent" href="read.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2z"/><path d="M22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/></svg><span data-t="btn_read">Онлайнаар унших</span></a>
-        <a class="btn light dl" href="#coffee"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg><span data-t="btn_download">Үнэгүй татах</span></a>
-      </div>
-      <p class="cred" data-t="book_credits">Зохиогч: М.Өүлэн, Сэтгэл судлаач (МА) · Хянасан: Б.Түвшинжаргал, Жендэр судлал (МА)</p>
-    </div>
-    <a class="hbook" href="read.html" aria-label="Онлайнаар унших">
-      <span class="stage"></span>
-      <span class="b3d"><img src="cover.jpg" alt="«Гэрээсээ авч явсан зүйлс» дэвтрийн нүүр"></span>
-      <span class="chip c1">📖 <span data-t="book_meta_1">12 бүлэг</span></span>
-      <span class="chip c2">✍️ Тодруулж, тэмдэглэж уншина</span>
-    </a>
+<header class="top">
+  <div class="wrap">
+    <nav class="links" aria-label="Цэс"><a href="#for">Дэвтэр</a><a href="#shelf">Тавиур</a><a href="#guest">Зочны дэвтэр</a><a href="#about">Тухай</a></nav>
+    <a class="logo" href="#top"><img src="avatar.svg" alt="">@oulenm</a>
+    <div class="right"><a class="pillbtn" href="read.html">Унших →</a></div>
   </div>
 </header>
 
-<section id="book"><div class="wrap">
-  <div class="bento">
-    <div class="tile t-for rv">
-      <h4 data-t="book_for">Энэ дэвтэр хэрэг болж магадгүй, хэрэв:</h4>
-      <ul>
-        <li data-t="book_for_1">Эцэг эхтэйгээ уулзахаар дахиад л хүүхэд шиг болчихдог бол</li>
-        <li data-t="book_for_2">Эцэг эхдээ хайртай мөртлөө гомдолтой бол</li>
-        <li data-t="book_for_3">Хил хязгаар тогтооход хэцүү бол</li>
-        <li data-t="book_for_4">Багаасаа гэр бүлийнхээ ачааг үүрч ирсэн бол</li>
-        <li data-t="book_for_5">Дотоод шүүмжлэгч чинь хэтэрхий чанга бол</li>
-      </ul>
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="htext">
+      <div class="label"><span data-t="kick_hero">Өөртэйгөө ажиллах дэвтэр</span> · №1</div>
+      <h1><span data-t="hero_line1">Гэрээсээ</span><br><span class="w2" data-t="hero_line2">авч явсан</span><br><span data-t="hero_line3">зүйлс</span></h1>
+      <p class="sub" data-t="book_sub">Эцэг эх, гэр бүлийнхээ харилцааг ойлгож, өөртэйгөө ажиллах бяцхан дэвтэр</p>
+      <div class="cta">
+        <a class="btn" href="read.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2z"/><path d="M22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/></svg><span data-t="btn_read">Онлайнаар унших</span></a>
+        <a class="ulink dl" href="#coffee"><span data-t="btn_download">Үнэгүй татах</span> ↓</a>
+      </div>
+      <p class="cred" data-t="book_credits">Зохиогч: М.Өүлэн, Сэтгэл судлаач (МА) · Хянасан: Б.Түвшинжаргал, Жендэр судлал (МА)</p>
     </div>
-    <div class="tile t-stats">
-      <div class="stat rv"><div class="ic">📖</div><b data-t="book_meta_1">12 бүлэг</b></div>
-      <div class="stat rv"><div class="ic">🌱</div><b data-t="book_meta_2">7 хоногийн хөтөлбөр</b></div>
-      <div class="stat rv"><div class="ic">💛</div><b>Үнэгүй</b></div>
+    <div class="stage">
+      <svg class="shapes" viewBox="0 0 640 600" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><defs>
+<filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5"/></filter>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch" result="t"/><feColorMatrix in="t" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .55 0" result="a"/><feComposite in="a" in2="SourceGraphic" operator="in" result="g"/><feBlend in="SourceGraphic" in2="g" mode="multiply"/></filter>
+<pattern id="pLoops" width="180" height="180" patternUnits="userSpaceOnUse"><rect width="180" height="180" fill="#E2683C"/><path d="M-20,-28.9 c9.6,-16.0 24.0,-2.0 6.4,9.0 s1.6,-3.0 14.4,-1.0 c9.6,-16.0 24.0,-2.0 6.4,9.0 s1.6,-3.0 14.4,-1.0 c9.6,-16.0 24.0,-2.0 6.4,9.0 s1.6,-3.0 14.4,-1.0 c9.6,-16.0 24.0,-2.0 6.4,9.0 s1.6,-3.0 14.4,-1.0 c9.6,-16.0 24.0,-2.0 6.4,9.0 s1.6,-3.0 14.4,-1.0 c9.6,-16.0 24.0,-2.0 6.4,9.0 s1.6,-3.0 14.4,-1.0 c9.6,-16.0 24.0,-2.0 6.4,9.0 s1.6,-3.0 14.4,-1.0 c9.6,-16.0 24.0,-2.0 6.4,9.0 s1.6,-3.0 14.4,-1.0 c9.6,-16.0 24.0,-2.0 6.4,9.0 s1.6,-3.0 14.4,-1.0 c9.6,-16.0 24.0,-2.0 6.4,9.0 s1.6,-3.0 14.4,-1.0 c9.6,-16.0 24.0,-2.0 6.4,9.0 s1.6,-3.0 14.4,-1.0M-20,2.8 c9.6,-16.0 24.0,-2.0 6.4,9.0 s1.6,-3.0 14.4,-1.0 c9.6,-16.0 24.0,-2.0 6.4,9.0 s1.6,-3.0 14.4,-1.0 c9.6,-16.0 24.0,-2.0 6.4,9.0 s1.6,-3.0 14.4,-1.0 c9.6,-16.0 24.0,-2.0 6.4,9.0 s1.6,-3.0 14.4,-1.0 c9.6,-16.0 24.0,-2.0 6.4,9.0 s1.6,-3.0 14.4,-1.0 c9.6,-16.0 24.0,-2.0 6.4,9.0 s1.6,-3.0 14.4,-1.0 c9.6,-16.0 24.0,-2.0 6.4,9.0 s1.6,-3.0 14.4,-1.0 c9.6,-16.0 24.0,-2.0 6.4,9.0 s1.6,-3.0 14.4,-1.0 c9.6,-16.0 24.0,-2.0 6.4,9.0 s1.6,-3.0 14.4,-1.0 c9.6,-16.0 24.0,-2.0 6.4,9.0 s1.6,-3.0 14.4,-1.0 c9.6,-16.0 24.0,-2.0 6.4,9.0 s1.6,-3.0 14.4,-1.0M-20,28.1 c9.6,-16.0 24.0,-2.0 6.4,9.0 s1.6,-3.0 14.4,-1.0 c9.6,-16.0 24.0,-2.0 6.4,9.0 s1.6,-3.0 14.4,-1.0 c9.6,-16.0 24.0,-2.0 6.4,9.0 s1.6,-3.0 14.4,-1.0 c9.6,-16.0 24.0,-2.0 6.4,9.0 s1.6,-3.0 14.4,-1.0 c9.6,-16.0 24.0,-2.0 6.4,9.0 s1.6,-3.0 14.4,-1.0 c9.6,-16.0 24.0,-2.0 6.4,9.0 s1.6,-3.0 14.4,-1.0 c9.6,-16.0 24.0,-2.0 6.4,9.0 s1.6,-3.0 14.4,-1.0 c9.6,-16.0 24.0,-2.0 6.4,9.0 s1.6,-3.0 14.4,-1.0 c9.6,-16.0 24.0,-2.0 6.4,9.0 s1.6,-3.0 14.4,-1.0 c9.6,-16.0 24.0,-2.0 6.4,9.0 s1.6,-3.0 14.4,-1.0 c9.6,-16.0 24.0,-2.0 6.4,9.0 s1.6,-3.0 14.4,-1.0M-20,50.0 c9.6,-16.0 24.0,-2.0 6.4,9.0 s1.6,-3.0 14.4,-1.0 c9.6,-16.0 24.0,-2.0 6.4,9.0 s1.6,-3.0 14.4,-1.0 c9.6,-16.0 24.0,-2.0 6.4,9.0 s1.6,-3.0 14.4,-1.0 c9.6,-16.0 24.0,-2.0 6.4,9.0 s1.6,-3.0 14.4,-1.0 c9.6,-16.0 24.0,-2.0 6.4,9.0 s1.6,-3.0 14.4,-1.0 c9.6,-16.0 24.0,-2.0 6.4,9.0 s1.6,-3.0 14.4,-1.0 c9.6,-16.0 24.0,-2.0 6.4,9.0 s1.6,-3.0 14.4,-1.0 c9.6,-16.0 24.0,-2.0 6.4,9.0 s1.6,-3.0 14.4,-1.0 c9.6,-16.0 24.0,-2.0 6.4,9.0 s1.6,-3.0 14.4,-1.0 c9.6,-16.0 24.0,-2.0 6.4,9.0 s1.6,-3.0 14.4,-1.0 c9.6,-16.0 24.0,-2.0 6.4,9.0 s1.6,-3.0 14.4,-1.0M-20,78.0 c9.6,-16.0 24.0,-2.0 6.4,9.0 s1.6,-3.0 14.4,-1.0 c9.6,-16.0 24.0,-2.0 6.4,9.0 s1.6,-3.0 14.4,-1.0 c9.6,-16.0 24.0,-2.0 6.4,9.0 s1.6,-3.0 14.4,-1.0 c9.6,-16.0 24.0,-2.0 6.4,9.0 s1.6,-3.0 14.4,-1.0 c9.6,-16.0 24.0,-2.0 6.4,9.0 s1.6,-3.0 14.4,-1.0 c9.6,-16.0 24.0,-2.0 6.4,9.0 s1.6,-3.0 14.4,-1.0 c9.6,-16.0 24.0,-2.0 6.4,9.0 s1.6,-3.0 14.4,-1.0 c9.6,-16.0 24.0,-2.0 6.4,9.0 s1.6,-3.0 14.4,-1.0 c9.6,-16.0 24.0,-2.0 6.4,9.0 s1.6,-3.0 14.4,-1.0 c9.6,-16.0 24.0,-2.0 6.4,9.0 s1.6,-3.0 14.4,-1.0 c9.6,-16.0 24.0,-2.0 6.4,9.0 s1.6,-3.0 14.4,-1.0M-20,103.6 c9.6,-16.0 24.0,-2.0 6.4,9.0 s1.6,-3.0 14.4,-1.0 c9.6,-16.0 24.0,-2.0 6.4,9.0 s1.6,-3.0 14.4,-1.0 c9.6,-16.0 24.0,-2.0 6.4,9.0 s1.6,-3.0 14.4,-1.0 c9.6,-16.0 24.0,-2.0 6.4,9.0 s1.6,-3.0 14.4,-1.0 c9.6,-16.0 24.0,-2.0 6.4,9.0 s1.6,-3.0 14.4,-1.0 c9.6,-16.0 24.0,-2.0 6.4,9.0 s1.6,-3.0 14.4,-1.0 c9.6,-16.0 24.0,-2.0 6.4,9.0 s1.6,-3.0 14.4,-1.0 c9.6,-16.0 24.0,-2.0 6.4,9.0 s1.6,-3.0 14.4,-1.0 c9.6,-16.0 24.0,-2.0 6.4,9.0 s1.6,-3.0 14.4,-1.0 c9.6,-16.0 24.0,-2.0 6.4,9.0 s1.6,-3.0 14.4,-1.0 c9.6,-16.0 24.0,-2.0 6.4,9.0 s1.6,-3.0 14.4,-1.0M-20,131.2 c9.6,-16.0 24.0,-2.0 6.4,9.0 s1.6,-3.0 14.4,-1.0 c9.6,-16.0 24.0,-2.0 6.4,9.0 s1.6,-3.0 14.4,-1.0 c9.6,-16.0 24.0,-2.0 6.4,9.0 s1.6,-3.0 14.4,-1.0 c9.6,-16.0 24.0,-2.0 6.4,9.0 s1.6,-3.0 14.4,-1.0 c9.6,-16.0 24.0,-2.0 6.4,9.0 s1.6,-3.0 14.4,-1.0 c9.6,-16.0 24.0,-2.0 6.4,9.0 s1.6,-3.0 14.4,-1.0 c9.6,-16.0 24.0,-2.0 6.4,9.0 s1.6,-3.0 14.4,-1.0 c9.6,-16.0 24.0,-2.0 6.4,9.0 s1.6,-3.0 14.4,-1.0 c9.6,-16.0 24.0,-2.0 6.4,9.0 s1.6,-3.0 14.4,-1.0 c9.6,-16.0 24.0,-2.0 6.4,9.0 s1.6,-3.0 14.4,-1.0 c9.6,-16.0 24.0,-2.0 6.4,9.0 s1.6,-3.0 14.4,-1.0M-20,158.3 c9.6,-16.0 24.0,-2.0 6.4,9.0 s1.6,-3.0 14.4,-1.0 c9.6,-16.0 24.0,-2.0 6.4,9.0 s1.6,-3.0 14.4,-1.0 c9.6,-16.0 24.0,-2.0 6.4,9.0 s1.6,-3.0 14.4,-1.0 c9.6,-16.0 24.0,-2.0 6.4,9.0 s1.6,-3.0 14.4,-1.0 c9.6,-16.0 24.0,-2.0 6.4,9.0 s1.6,-3.0 14.4,-1.0 c9.6,-16.0 24.0,-2.0 6.4,9.0 s1.6,-3.0 14.4,-1.0 c9.6,-16.0 24.0,-2.0 6.4,9.0 s1.6,-3.0 14.4,-1.0 c9.6,-16.0 24.0,-2.0 6.4,9.0 s1.6,-3.0 14.4,-1.0 c9.6,-16.0 24.0,-2.0 6.4,9.0 s1.6,-3.0 14.4,-1.0 c9.6,-16.0 24.0,-2.0 6.4,9.0 s1.6,-3.0 14.4,-1.0 c9.6,-16.0 24.0,-2.0 6.4,9.0 s1.6,-3.0 14.4,-1.0M-20,178.8 c9.6,-16.0 24.0,-2.0 6.4,9.0 s1.6,-3.0 14.4,-1.0 c9.6,-16.0 24.0,-2.0 6.4,9.0 s1.6,-3.0 14.4,-1.0 c9.6,-16.0 24.0,-2.0 6.4,9.0 s1.6,-3.0 14.4,-1.0 c9.6,-16.0 24.0,-2.0 6.4,9.0 s1.6,-3.0 14.4,-1.0 c9.6,-16.0 24.0,-2.0 6.4,9.0 s1.6,-3.0 14.4,-1.0 c9.6,-16.0 24.0,-2.0 6.4,9.0 s1.6,-3.0 14.4,-1.0 c9.6,-16.0 24.0,-2.0 6.4,9.0 s1.6,-3.0 14.4,-1.0 c9.6,-16.0 24.0,-2.0 6.4,9.0 s1.6,-3.0 14.4,-1.0 c9.6,-16.0 24.0,-2.0 6.4,9.0 s1.6,-3.0 14.4,-1.0 c9.6,-16.0 24.0,-2.0 6.4,9.0 s1.6,-3.0 14.4,-1.0 c9.6,-16.0 24.0,-2.0 6.4,9.0 s1.6,-3.0 14.4,-1.0" fill="none" stroke="#1F1A17" stroke-width="3.2" stroke-linecap="round"/></pattern>
+<pattern id="pStripe" width="40" height="40" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)"><rect width="40" height="40" fill="#F2B33D"/><path d="M0,8 C12,5 26,11 40,7 L40,19 C26,23 12,17 0,20Z" fill="#1F1A17"/></pattern>
+<pattern id="pDots" width="46" height="40" patternUnits="userSpaceOnUse"><rect width="46" height="40" fill="#1F6B4F"/><ellipse cx="12" cy="10" rx="8" ry="5.5" fill="none" stroke="#F2B33D" stroke-width="2.6" transform="rotate(-20 12 10)"/><ellipse cx="35" cy="30" rx="8" ry="5.5" fill="none" stroke="#F2B33D" stroke-width="2.6" transform="rotate(15 35 30)"/></pattern>
+<pattern id="pPink" width="160" height="160" patternUnits="userSpaceOnUse"><rect width="160" height="160" fill="#EE9FC0"/><path d="M-20,-28.1 c13.2,-19.2 33.0,-2.4 8.8,10.8 s2.2,-3.6 19.8,-1.2 c13.2,-19.2 33.0,-2.4 8.8,10.8 s2.2,-3.6 19.8,-1.2 c13.2,-19.2 33.0,-2.4 8.8,10.8 s2.2,-3.6 19.8,-1.2 c13.2,-19.2 33.0,-2.4 8.8,10.8 s2.2,-3.6 19.8,-1.2 c13.2,-19.2 33.0,-2.4 8.8,10.8 s2.2,-3.6 19.8,-1.2 c13.2,-19.2 33.0,-2.4 8.8,10.8 s2.2,-3.6 19.8,-1.2 c13.2,-19.2 33.0,-2.4 8.8,10.8 s2.2,-3.6 19.8,-1.2M-20,-3.2 c13.2,-19.2 33.0,-2.4 8.8,10.8 s2.2,-3.6 19.8,-1.2 c13.2,-19.2 33.0,-2.4 8.8,10.8 s2.2,-3.6 19.8,-1.2 c13.2,-19.2 33.0,-2.4 8.8,10.8 s2.2,-3.6 19.8,-1.2 c13.2,-19.2 33.0,-2.4 8.8,10.8 s2.2,-3.6 19.8,-1.2 c13.2,-19.2 33.0,-2.4 8.8,10.8 s2.2,-3.6 19.8,-1.2 c13.2,-19.2 33.0,-2.4 8.8,10.8 s2.2,-3.6 19.8,-1.2 c13.2,-19.2 33.0,-2.4 8.8,10.8 s2.2,-3.6 19.8,-1.2M-20,25.2 c13.2,-19.2 33.0,-2.4 8.8,10.8 s2.2,-3.6 19.8,-1.2 c13.2,-19.2 33.0,-2.4 8.8,10.8 s2.2,-3.6 19.8,-1.2 c13.2,-19.2 33.0,-2.4 8.8,10.8 s2.2,-3.6 19.8,-1.2 c13.2,-19.2 33.0,-2.4 8.8,10.8 s2.2,-3.6 19.8,-1.2 c13.2,-19.2 33.0,-2.4 8.8,10.8 s2.2,-3.6 19.8,-1.2 c13.2,-19.2 33.0,-2.4 8.8,10.8 s2.2,-3.6 19.8,-1.2 c13.2,-19.2 33.0,-2.4 8.8,10.8 s2.2,-3.6 19.8,-1.2M-20,49.2 c13.2,-19.2 33.0,-2.4 8.8,10.8 s2.2,-3.6 19.8,-1.2 c13.2,-19.2 33.0,-2.4 8.8,10.8 s2.2,-3.6 19.8,-1.2 c13.2,-19.2 33.0,-2.4 8.8,10.8 s2.2,-3.6 19.8,-1.2 c13.2,-19.2 33.0,-2.4 8.8,10.8 s2.2,-3.6 19.8,-1.2 c13.2,-19.2 33.0,-2.4 8.8,10.8 s2.2,-3.6 19.8,-1.2 c13.2,-19.2 33.0,-2.4 8.8,10.8 s2.2,-3.6 19.8,-1.2 c13.2,-19.2 33.0,-2.4 8.8,10.8 s2.2,-3.6 19.8,-1.2M-20,74.5 c13.2,-19.2 33.0,-2.4 8.8,10.8 s2.2,-3.6 19.8,-1.2 c13.2,-19.2 33.0,-2.4 8.8,10.8 s2.2,-3.6 19.8,-1.2 c13.2,-19.2 33.0,-2.4 8.8,10.8 s2.2,-3.6 19.8,-1.2 c13.2,-19.2 33.0,-2.4 8.8,10.8 s2.2,-3.6 19.8,-1.2 c13.2,-19.2 33.0,-2.4 8.8,10.8 s2.2,-3.6 19.8,-1.2 c13.2,-19.2 33.0,-2.4 8.8,10.8 s2.2,-3.6 19.8,-1.2 c13.2,-19.2 33.0,-2.4 8.8,10.8 s2.2,-3.6 19.8,-1.2M-20,103.2 c13.2,-19.2 33.0,-2.4 8.8,10.8 s2.2,-3.6 19.8,-1.2 c13.2,-19.2 33.0,-2.4 8.8,10.8 s2.2,-3.6 19.8,-1.2 c13.2,-19.2 33.0,-2.4 8.8,10.8 s2.2,-3.6 19.8,-1.2 c13.2,-19.2 33.0,-2.4 8.8,10.8 s2.2,-3.6 19.8,-1.2 c13.2,-19.2 33.0,-2.4 8.8,10.8 s2.2,-3.6 19.8,-1.2 c13.2,-19.2 33.0,-2.4 8.8,10.8 s2.2,-3.6 19.8,-1.2 c13.2,-19.2 33.0,-2.4 8.8,10.8 s2.2,-3.6 19.8,-1.2M-20,133.3 c13.2,-19.2 33.0,-2.4 8.8,10.8 s2.2,-3.6 19.8,-1.2 c13.2,-19.2 33.0,-2.4 8.8,10.8 s2.2,-3.6 19.8,-1.2 c13.2,-19.2 33.0,-2.4 8.8,10.8 s2.2,-3.6 19.8,-1.2 c13.2,-19.2 33.0,-2.4 8.8,10.8 s2.2,-3.6 19.8,-1.2 c13.2,-19.2 33.0,-2.4 8.8,10.8 s2.2,-3.6 19.8,-1.2 c13.2,-19.2 33.0,-2.4 8.8,10.8 s2.2,-3.6 19.8,-1.2 c13.2,-19.2 33.0,-2.4 8.8,10.8 s2.2,-3.6 19.8,-1.2M-20,158.4 c13.2,-19.2 33.0,-2.4 8.8,10.8 s2.2,-3.6 19.8,-1.2 c13.2,-19.2 33.0,-2.4 8.8,10.8 s2.2,-3.6 19.8,-1.2 c13.2,-19.2 33.0,-2.4 8.8,10.8 s2.2,-3.6 19.8,-1.2 c13.2,-19.2 33.0,-2.4 8.8,10.8 s2.2,-3.6 19.8,-1.2 c13.2,-19.2 33.0,-2.4 8.8,10.8 s2.2,-3.6 19.8,-1.2 c13.2,-19.2 33.0,-2.4 8.8,10.8 s2.2,-3.6 19.8,-1.2 c13.2,-19.2 33.0,-2.4 8.8,10.8 s2.2,-3.6 19.8,-1.2M-20,184.1 c13.2,-19.2 33.0,-2.4 8.8,10.8 s2.2,-3.6 19.8,-1.2 c13.2,-19.2 33.0,-2.4 8.8,10.8 s2.2,-3.6 19.8,-1.2 c13.2,-19.2 33.0,-2.4 8.8,10.8 s2.2,-3.6 19.8,-1.2 c13.2,-19.2 33.0,-2.4 8.8,10.8 s2.2,-3.6 19.8,-1.2 c13.2,-19.2 33.0,-2.4 8.8,10.8 s2.2,-3.6 19.8,-1.2 c13.2,-19.2 33.0,-2.4 8.8,10.8 s2.2,-3.6 19.8,-1.2 c13.2,-19.2 33.0,-2.4 8.8,10.8 s2.2,-3.6 19.8,-1.2" fill="none" stroke="#2E4FA0" stroke-width="4" stroke-linecap="round"/></pattern>
+<pattern id="pBlue" width="34" height="34" patternUnits="userSpaceOnUse"><rect width="34" height="34" fill="#2E4FA0"/><path d="M6,8 l8,8 M14,8 l-8,8 M22,24 l7,7 M29,24 l-7,7" stroke="#F4E8D6" stroke-width="2.4" stroke-linecap="round"/></pattern>
+<pattern id="pCream" width="30" height="22" patternUnits="userSpaceOnUse"><rect width="30" height="22" fill="#FBF3E6"/><path d="M0,14 l5,-7 l5,7 l5,-7 l5,7 l5,-7 l5,7" fill="none" stroke="#E2683C" stroke-width="2.4" stroke-linejoin="round"/></pattern>
+<pattern id="pRed" width="60" height="60" patternUnits="userSpaceOnUse"><rect width="60" height="60" fill="#D93A2B"/><path d="M-5,20 C15,8 30,40 65,22 M-5,50 C20,35 35,65 65,48" fill="none" stroke="#F2B33D" stroke-width="4" stroke-linecap="round"/></pattern>
+</defs><g class="sh f1" filter="url(#rough)"><path d="M72.0,40 H154.0 Q208,40 208,94.0 V106.0 Q208,160 154.0,160 H97.8 L40.8,205.6 L65.5,160 H72.0 Q18,160 18,106.0 V94.0 Q18,40 72.0,40Z" fill="url(#pLoops)" /></g><g class="sh f2" filter="url(#rough)"><path d="M616.0,124.5 L576.5,131.7 L597.1,167.7 L554.4,150.6 L557.4,192.4 L529.3,162.0 L510.8,220.4 L498.9,168.5 L459.9,200.4 L472.1,151.1 L435.8,153.8 L463.2,121.5 L411.9,109.5 L455.9,92.0 L417.0,56.3 L467.5,62.3 L463.1,29.5 L495.0,46.5 L502.3,-2.9 L524.9,43.1 L550.6,13.1 L552.9,52.9 L588.2,39.3 L579.2,70.7 L629.7,73.1 L582.7,102.4Z" fill="url(#pStripe)" /></g><g class="sh f3" filter="url(#rough)"><path d="M158.7,330.0 Q186.6,371.1 138.8,383.1 Q125.6,425.2 80.0,399.8 Q35.8,423.1 23.0,380.3 Q-26.8,369.0 -0.9,330.0 Q-25.9,289.4 24.3,277.6 Q36.8,240.3 80.0,266.6 Q126.1,244.4 139.4,282.9 Q187.1,293.5 158.7,330.0Z" fill="url(#pDots)" /></g><g class="sh f2" filter="url(#rough)"><path d="M643.5,330.0 Q667.3,369.9 618.4,381.5 Q606.4,420.4 565.0,395.1 Q524.8,417.8 513.1,378.1 Q467.1,367.3 490.5,330.0 Q462.4,295.0 507.1,284.8 Q520.1,239.4 565.0,258.3 Q604.3,241.3 615.8,287.2 Q665.2,296.9 643.5,330.0Z" fill="url(#pPink)" /></g><g class="sh f1" filter="url(#rough)"><path d="M190.6,549.9 L159.5,552.3 L167.6,589.6 L133.9,562.8 L122.2,598.6 L108.7,562.8 L78.1,589.5 L88.5,548.9 L42.9,557.9 L68.2,529.0 L29.6,509.6 L73.3,500.3 L49.5,462.4 L96.0,485.0 L96.0,446.0 L118.5,466.7 L142.2,435.5 L144.3,479.8 L186.9,458.7 L164.3,498.2 L207.0,505.0 L165.3,525.2Z" fill="url(#pBlue)" /></g><g class="sh f3" filter="url(#rough)"><path d="M473.1,450 H571.9 Q625,450 625,503.1 V514.9 Q625,568 571.9,568 H579.9 L604.5,609.3 L543.0,568 H506.1 H473.1 Q420,568 420,514.9 V503.1 Q420,450 473.1,450Z" fill="url(#pCream)" /></g></svg>
+      <a class="hbook" href="read.html" aria-label="Онлайнаар унших"><img src="cover.jpg" alt="«Гэрээсээ авч явсан зүйлс» дэвтрийн нүүр"></a>
+      <div class="note n1">үнэгүй!<svg viewBox="0 0 70 40"><path d="M2 34 C 20 30, 40 20, 64 6"/><path class="ah" d="M53 4 L65 5 L60 16"/></svg></div>
+      <div class="note n2">тодруулж,<br>тэмдэглэж уншина<svg viewBox="0 0 60 44"><path d="M50 42 C 40 20, 25 10, 4 4"/><path class="ah" d="M13 1 L3 4 L10 12"/></svg></div>
     </div>
+  </div>
+</section>
+
+<div class="band" aria-hidden="true"><div class="track">
+  <span>хил хязгаар</span><i>✶</i><span>уучлал</span><i>✶</i><span>дотоод шүүмжлэгч</span><i>✶</i><span>ачаа үүрсэн хүүхэд</span><i>✶</i><span>өөртөө энэрэнгүй хандах</span><i>✶</i><span>гинжийг таслах</span><i>✶</i><span>хайр ба гомдол</span><i>✶</i>
+  <span>хил хязгаар</span><i>✶</i><span>уучлал</span><i>✶</i><span>дотоод шүүмжлэгч</span><i>✶</i><span>ачаа үүрсэн хүүхэд</span><i>✶</i><span>өөртөө энэрэнгүй хандах</span><i>✶</i><span>гинжийг таслах</span><i>✶</i><span>хайр ба гомдол</span><i>✶</i>
+</div></div>
+
+<section id="for"><div class="wrap forg">
+  <div class="notebook rv">
+    <h3 data-t="book_for">Энэ дэвтэр хэрэг болж магадгүй, хэрэв:</h3>
+    <ul>
+      <li data-t="book_for_1">Эцэг эхтэйгээ уулзахаар дахиад л хүүхэд шиг болчихдог бол</li>
+      <li data-t="book_for_2">Эцэг эхдээ хайртай мөртлөө гомдолтой бол</li>
+      <li data-t="book_for_3">Хил хязгаар тогтооход хэцүү бол</li>
+      <li data-t="book_for_4">Багаасаа гэр бүлийнхээ ачааг үүрч ирсэн бол</li>
+      <li data-t="book_for_5">Дотоод шүүмжлэгч чинь хэтэрхий чанга бол</li>
+    </ul>
+  </div>
+  <div class="stickies">
+    <div class="sticky rv"><span data-t="book_meta_1">12 бүлэг</span><small>асуулт, дасгал, эргэцүүлэлтэй</small></div>
+    <div class="sticky rv"><span data-t="book_meta_2">7 хоногийн хөтөлбөр</span><small>өдөр бүр жаахан алхам</small></div>
+    <div class="sticky rv"><span>Онлайнаар</span><small>тодруулж, тэмдэглэж уншина</small></div>
   </div>
 </div></section>
 
-<section id="next" class="dark"><div class="wrap">
-  <div class="head rv">
-    <div class="eyebrow" data-t="soon_label">Удахгүй</div>
-    <h2 data-t="poll_title">Аль нь түрүүлж гармаар байна?</h2>
-    <p data-t="poll_text">Санал өгөөрэй. Хамгийн олон санал авсныг нь эхэлж бэлтгэе.</p>
-  </div>
-  <div class="soon">
-    <article class="sbook rv"><div class="glow" style="background:#E7A07F"></div>
-      <div class="top"><span class="tag" data-t="soon_label">Удахгүй</span><span class="n" data-cnt="soon1"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z" fill="currentColor"/></svg><b>0</b></span></div>
-      <h4 data-t="soon1_title">Түүнгүйгээр би хэн бэ?</h4><p data-t="soon1_text">Хайр, салалтын дараа өөртөө буцаж ирэх дэвтэр</p>
-      <button class="pill" data-vote="soon1" type="button"><svg class="heart" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span data-t="poll_button">Түрүүлж уншмаар байна</span></button>
-    </article>
-    <article class="sbook rv"><div class="glow" style="background:#9DB58A"></div>
-      <div class="top"><span class="tag" data-t="soon_label">Удахгүй</span><span class="n" data-cnt="soon2"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z" fill="currentColor"/></svg><b>0</b></span></div>
-      <h4 data-t="soon2_title">Ийм хэцүү гэж мэдсэнгүй</h4><p data-t="soon2_text">Хайртай хүнээ алдсаны дараах өөртэйгөө ажиллах дэвтэр</p>
-      <button class="pill" data-vote="soon2" type="button"><svg class="heart" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span data-t="poll_button">Түрүүлж уншмаар байна</span></button>
-    </article>
-    <article class="sbook rv"><div class="glow" style="background:#E3C27E"></div>
-      <div class="top"><span class="tag" data-t="soon_label">Удахгүй</span><span class="n" data-cnt="soon3"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z" fill="currentColor"/></svg><b>0</b></span></div>
-      <h4 data-t="soon3_title">Маргааш биш, өнөөдөр</h4><p data-t="soon3_text">Хойшлуулалтыг ойлгож, өөртөө зөөлөн хандах дэвтэр</p>
-      <button class="pill" data-vote="soon3" type="button"><svg class="heart" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span data-t="poll_button">Түрүүлж уншмаар байна</span></button>
-    </article>
+<section id="quotes" style="padding-top:20px"><div class="wrap">
+  <div class="shead rv"><h2 class="big">Дэвтрээс</h2><span class="it">хэдэн хуудсыг нь сөхөөд үзье ↓</span></div>
+  <div class="quotes">
+    <figure class="q rv"><p data-t="quote_1">Хүүхэд нас бол эхлэл, хувь тавилан биш.</p><span class="label">Гэрээсээ авч явсан зүйлс</span></figure>
+    <figure class="q rv"><p data-t="quote_2">Хүүхэд шиг болчихдог мөчүүд чинь чиний сул дорой байдлыг биш, туулж ирсэн замыг чинь харуулдаг.</p><span class="label">Гэрээсээ авч явсан зүйлс</span></figure>
+    <figure class="q rv"><p data-t="quote_3">Хайр, уур хоёр бие биеэ үгүйсгэдэггүй.</p><span class="label">Гэрээсээ авч явсан зүйлс</span></figure>
+    <figure class="q rv"><p data-t="quote_4">Тэднийг өөрчилж чадахгүй ч тэдэнтэй хэрхэн харилцахаа чи өөрөө шийднэ.</p><span class="label">Гэрээсээ авч явсан зүйлс</span></figure>
+    <figure class="q rv"><p data-t="quote_5">Гуниглах нь хэвийн, өөрийгөө хамгаалсан нь буруу биш.</p><span class="label">Гэрээсээ авч явсан зүйлс</span></figure>
+    <figure class="q rv"><p data-t="quote_6">Чиний хүүхэд нас ямар ч байсан хамаагүй, амьдралынхаа дараагийн бүлгийг чи өөрөө бичиж чадна.</p><span class="label">Гэрээсээ авч явсан зүйлс</span></figure>
   </div>
 </div></section>
 
-<section id="coffee"><div class="wrap">
-  <div class="coffee">
-    <div class="tile c-left rv">
-      <div>
-        <div class="eyebrow">☕ Дэмжлэг</div>
-        <h2 data-t="coffee_title">Нэг аяга кофе</h2>
-        <p data-t="coffee_text">Эдгээр дэвтрийг хүн бүрд хүртээмжтэй байлгах үүднээс үнэгүй түгээж байна. Хэрэв бага ч болов тус болсон бол нэг аяга кофены үнээр дэмжиж, дараагийн дэвтрүүдээ бичихэд минь урам өгөөрэй. Хандивын хэмжээ огт хамаагүй, өгөхгүй байсан ч зүгээр шүү.</p>
+<section id="shelf" style="padding-top:20px"><div class="wrap">
+  <div class="shead rv"><h2 class="big">Миний <span style="color:var(--t)">тавиур</span></h2><span class="it" data-t="poll_text">Удахгүй гарах дэвтрүүдээс аль нь түрүүлж гармаар байна? Нурууг нь дараад санал өгөөрэй ♥</span></div>
+  <div class="shelfwrap rv">
+    <div class="shelf">
+      <a class="face" href="read.html"><span class="tag">Шинэ</span><img src="cover.jpg" alt="Гэрээсээ авч явсан зүйлс"></a>
+      <button class="spine s1" type="button" data-vote="soon1" aria-label="Түүнгүйгээр би хэн бэ? дэвтэрт санал өгөх">
+        <span class="heart" data-cnt="soon1"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/></svg><b>0</b></span>
+        <span class="bands"></span>
+        <span class="vt"><b data-t="soon1_title">Түүнгүйгээр би хэн бэ?</b><small data-t="soon1_text">Хайр, салалтын дараа өөртөө буцаж ирэх дэвтэр</small></span>
+      </button>
+      <button class="spine s2" type="button" data-vote="soon2" aria-label="Ийм хэцүү гэж мэдсэнгүй дэвтэрт санал өгөх">
+        <span class="heart" data-cnt="soon2"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/></svg><b>0</b></span>
+        <span class="bands"></span>
+        <span class="vt"><b data-t="soon2_title">Ийм хэцүү гэж мэдсэнгүй</b><small data-t="soon2_text">Хайртай хүнээ алдсаны дараах өөртэйгөө ажиллах дэвтэр</small></span>
+      </button>
+      <button class="spine s3" type="button" data-vote="soon3" aria-label="Маргааш биш, өнөөдөр дэвтэрт санал өгөх">
+        <span class="heart" data-cnt="soon3"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/></svg><b>0</b></span>
+        <span class="bands"></span>
+        <span class="vt"><b data-t="soon3_title">Маргааш биш, өнөөдөр</b><small data-t="soon3_text">Хойшлуулалтыг ойлгож, өөртөө зөөлөн хандах дэвтэр</small></span>
+      </button>
+      <svg class="deco" viewBox="0 0 110 150" aria-hidden="true"><path d="M55 92 C 50 60, 30 50, 14 40 C 34 38, 50 52, 55 74 C 58 46, 70 26, 92 18 C 80 36, 66 56, 60 92" fill="#1F6B4F" stroke="#1F1A17" stroke-width="1.5"/><path d="M55 80 C 62 66, 78 60, 98 62 C 84 70, 70 76, 58 90" fill="#4E9A6F" stroke="#1F1A17" stroke-width="1.5"/><path d="M22 92 H88 L80 148 H30 Z" fill="#E2683C" stroke="#1F1A17" stroke-width="1.5"/><path d="M18 92 H92 V104 H18 Z" fill="#D2552C" stroke="#1F1A17" stroke-width="1.5"/></svg>
+    </div>
+  </div>
+  <p class="shelfnote rv"><svg viewBox="0 0 44 30"><path d="M4 26 C 10 8, 24 4, 40 6" fill="none" stroke="#1F1A17" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 5"/><path d="M33 1 L41 6 L34 12" fill="none" stroke="#1F1A17" stroke-width="2" stroke-linecap="round"/></svg><span>Хамгийн олон санал авсныг нь түрүүлж бичнэ.</span></p>
+</div></section>
+
+<section id="coffee"><div class="wrap coffee">
+  <div class="rv">
+    <div class="label" style="color:var(--mute)">☕ Дэмжлэг</div>
+    <h2 class="big" data-t="coffee_title">Нэг аяга кофе</h2>
+    <p class="it">дэвтэр үнэгүй, харин кофе бол миний түлш</p>
+    <p class="t" data-t="coffee_text">Эдгээр дэвтрийг хүн бүрд хүртээмжтэй байлгах үүднээс үнэгүй түгээж байна. Хэрэв бага ч болов тус болсон бол нэг аяга кофены үнээр дэмжиж, дараагийн дэвтрүүдээ бичихэд минь урам өгөөрэй. Хандивын хэмжээ огт хамаагүй, өгөхгүй байсан ч зүгээр шүү.</p>
+    <p class="after" data-t="coffee_after">Санхүүгээр дэмжих боломжгүй бол дэвтрийг хэрэгтэй хүнд нь дамжуулж, сэтгэгдлээ бичээрэй. Энэ нь ч бас надад маш том дэмжлэг болно.</p>
+  </div>
+  <div class="receipt rv">
+    <div class="rh"><span class="cup">☕</span>Кофены тасалбар</div>
+    <div class="sm">@oulenm · №001</div>
+    <hr>
+    <div class="rrow"><div class="i"><span class="k" data-t="bank_name">Хаан банк · М.Өүлэн</span><span class="v" data-t="bank_account">690005005059414101</span></div>
+      <button class="copy" type="button" data-copy-from="bank_account" aria-label="Дансны дугаар хуулах"><svg class="cp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></button></div>
+    <div class="rrow"><div class="i"><span class="k">Social Pay</span><span class="v" data-t="socialpay">72124574</span></div>
+      <button class="copy" type="button" data-copy-from="socialpay" aria-label="Social Pay дугаар хуулах"><svg class="cp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></button></div>
+    <hr>
+    <div id="choose">
+      <p data-t="coffee_choose">Дэвтрээ татахын өмнө сонгоорой:</p>
+      <div class="stamps">
+        <button class="stamp a" type="button" data-get="paid"><span data-t="coffee_paid">☕ Дайлсан</span></button>
+        <button class="stamp b" type="button" data-get="later"><span data-t="coffee_later">Дараа заавал дайлна</span></button>
       </div>
     </div>
-    <div class="c-right rv">
-      <div class="ticket"><div class="info"><span class="lbl" data-t="bank_name">Хаан банк · М.Өүлэн</span><span class="num" data-t="bank_account">690005005059414101</span></div>
-        <button class="copy" type="button" data-copy-from="bank_account" aria-label="Дансны дугаар хуулах"><svg class="cp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></button></div>
-      <div class="ticket"><div class="info"><span class="lbl">Social Pay</span><span class="num" data-t="socialpay">72124574</span></div>
-        <button class="copy" type="button" data-copy-from="socialpay" aria-label="Social Pay дугаар хуулах"><svg class="cp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></button></div>
-      <div class="choose" id="choose">
-        <p data-t="coffee_choose">Дэвтрээ татахын өмнө сонгоорой:</p>
-        <div class="opts">
-          <button class="btn accent" type="button" data-get="paid"><span data-t="coffee_paid">☕ Дайлсан</span></button>
-          <button class="btn light" type="button" data-get="later"><span data-t="coffee_later">Дараа заавал дайлна</span></button>
-        </div>
-      </div>
-      <p class="after" data-t="coffee_after">Санхүүгээр дэмжих боломжгүй бол дэвтрийг хэрэгтэй хүнд нь дамжуулж, сэтгэгдлээ бичээрэй. Энэ нь ч бас надад маш том дэмжлэг болно.</p>
-    </div>
+    <div class="barcode"></div>
+    <div class="thx">Баярлалаа ♥</div>
   </div>
 </div></section>
 
-<section id="comments" style="padding-top:20px"><div class="wrap">
-  <div class="head rv"><div class="eyebrow">Уншигчид</div><h2 data-t="comments_title">Сэтгэгдэл</h2></div>
-  <div class="cgrid">
-    <form class="tile cform rv" id="cform">
+<section id="guest" style="padding-top:24px"><div class="wrap">
+  <div class="shead rv"><h2 class="big">Зочны <span style="color:var(--b)">дэвтэр</span></h2><span class="it">уншаад юу бодогдов? энд үлдээгээрэй</span></div>
+  <div class="guest">
+    <form class="postcard rv" id="cform">
+      <div class="stampbox"><img src="avatar.svg" alt=""></div>
+      <h3 data-t="comments_title">Сэтгэгдэл бичих</h3>
       <label for="cname" data-t="comments_name_label">Нэр (заавал биш)</label>
       <input id="cname" name="name" maxlength="60" autocomplete="nickname">
       <label for="ctext" data-t="comments_text_label">Сэтгэгдэл</label>
@@ -309,27 +434,29 @@ footer a { color: var(--mute); }
       <button class="btn" type="submit"><span data-t="comments_button">Илгээх</span></button>
       <p class="rules" data-t="comments_rules">Хувийн мэдээлэл (утас, хаяг) бүү бичээрэй. Доромжилсон, зар сурталчилгааны агуулгатай сэтгэгдэл вэб дээр гарахгүй.</p>
     </form>
-    <div class="rv">
+    <div class="board rv">
       <ul class="clist" id="clist"></ul>
-      <p class="cempty" id="cempty" data-t="comments_empty">Одоохондоо сэтгэгдэл алга. Анхны сэтгэгдлийг чи бичээрэй.</p>
+      <p class="cempty" id="cempty" data-t="comments_empty">Одоохондоо сэтгэгдэл алга. Анхны сэтгэгдлийг чи бичээрэй ✎</p>
     </div>
   </div>
 </div></section>
 
-<section id="about" style="padding-top:20px"><div class="wrap about">
-  <div class="tile rv">
-    <h3 data-t="about_title">Миний тухай</h3>
-    <p data-t="about_text">Би М.Өүлэн, сэтгэл судлаач (МА). Уншсан ном, судалгаанаасаа суралцсан санаагаа энгийн үгээр буулгаж, өөртэйгөө ажиллах дэвтэр болгон хуваалцдаг.</p>
-    <p data-t="about_insta">Instagram-д сэтгэл судлалын богино видео тавьдаг.</p>
-    <p class="note" data-t="about_note">Би сэтгэл зүйн зөвлөгөө өгдөггүй. Хувийн асуудлаар тусламж хэрэгтэй бол мэргэжлийн сэтгэл зүйч, эмчид хандаарай.</p>
-    <div class="row">
-      <a class="btn" href="https://www.instagram.com/oulenm/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>@oulenm</a>
-      <a class="mail" href="mailto:contact.oulenm@gmail.com">contact.oulenm@gmail.com</a>
+<section id="about" style="padding-top:24px"><div class="wrap">
+  <div class="about">
+    <div class="me rv"><img src="avatar.svg" alt="М.Өүлэний пиксел зураг"></div>
+    <div class="rv">
+      <h2 class="big"><span data-t="about_title">Сайн уу,</span><br>би <span>Өүлэн</span></h2>
+      <p data-t="about_text">Би М.Өүлэн, сэтгэл судлаач (МА). Уншсан ном, судалгаанаасаа суралцсан санаагаа энгийн үгээр буулгаж, өөртэйгөө ажиллах дэвтэр болгон хуваалцдаг.</p>
+      <p data-t="about_insta">Instagram-д сэтгэл судлалын богино видео тавьдаг.</p>
+      <p class="warn" data-t="about_note">Би сэтгэл зүйн зөвлөгөө өгдөггүй. Хувийн асуудлаар тусламж хэрэгтэй бол мэргэжлийн сэтгэл зүйч, эмчид хандаарай.</p>
+      <div class="row">
+        <a class="btn" href="https://www.instagram.com/oulenm/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>@oulenm</a>
+        <a class="ulink" href="mailto:contact.oulenm@gmail.com">contact.oulenm@gmail.com</a>
+      </div>
     </div>
   </div>
-  <div class="tile help rv">
-    <h3 data-t="help_title">Тусламж хэрэгтэй бол</h3>
-    <p data-t="help_text">Эдгээр дэвтэр сэтгэл зүйч, эмчийн тусламжийг орлохгүй бөгөөд би сэтгэл зүйн зөвлөгөө өгдөггүй. Хэтэрхий хүнд санагдвал доорх утсаар холбогдож болно:</p>
+  <div class="help rv">
+    <div class="l"><h3 data-t="help_title">Тусламж хэрэгтэй бол</h3><p data-t="help_text">Эдгээр дэвтэр сэтгэл зүйч, эмчийн тусламжийг орлохгүй бөгөөд би сэтгэл зүйн зөвлөгөө өгдөггүй. Хэтэрхий хүнд санагдвал доорх утсаар холбогдож болно:</p></div>
     <ul>
       <li data-t="help_1">1800-2000: Сэтгэцийн эрүүл мэндийн үндэсний төв</li>
       <li data-t="help_2">9649-0505, 7011-9949: Хүчирхийллийн эсрэг үндэсний төв</li>
@@ -340,12 +467,10 @@ footer a { color: var(--mute); }
 </div></section>
 
 <footer><div class="wrap">
-  <div class="big">@oulenm</div>
-  © 2026 М.Өүлэн · <a href="https://www.instagram.com/oulenm/" target="_blank" rel="noopener">Instagram</a> · <a href="mailto:contact.oulenm@gmail.com">contact.oulenm@gmail.com</a>
+  <div class="fl"><a class="flogo" href="#top"><img src="avatar.svg" alt="">@oulenm</a><span>© 2026 М.Өүлэн</span><span><a href="https://www.instagram.com/oulenm/" target="_blank" rel="noopener">Instagram</a> · <a href="mailto:contact.oulenm@gmail.com">contact.oulenm@gmail.com</a></span></div>
 </div></footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
 <script src="site.js"></script>
 </body>
 </html>
