@@ -491,14 +491,14 @@ body.marking #markhint { display: block; }
 <script>
 (function () {
   var m = document.getElementById('cof'); if (!m) return;
-  var seen = false; try { seen = sessionStorage.getItem('cofSeen') === '1'; } catch (e) {}
+  var seen = false; try { seen = localStorage.getItem('cofSeen') === '1'; } catch (e) {}
   // texts.txt-ээс хамгийн сүүлийн текстийг авна
   fetch('texts.txt', { cache: 'no-cache' }).then(function (r) { return r.text(); }).then(function (t) {
     var d = {}; t.split(/\r?\n/).forEach(function (l) { var x = l.match(/^([a-z0-9_]+):\s*(.*)$/); if (x) d[x[1]] = x[2]; });
     [].forEach.call(m.querySelectorAll('[data-k]'), function (el) { var v = d[el.getAttribute('data-k')]; if (v) el.textContent = v; });
   }).catch(function () {});
   function close(paid) {
-    m.classList.remove('on'); try { sessionStorage.setItem('cofSeen', '1'); } catch (e) {}
+    m.classList.remove('on'); try { localStorage.setItem('cofSeen', '1'); } catch (e) {}
     if (paid) { var te = document.getElementById('toast'); if (te) { te.textContent = 'Баярлалаа! ☕'; te.classList.add('on'); setTimeout(function () { te.classList.remove('on'); }, 2200); } }
   }
   m.querySelector('.paid').onclick = function () { close(true); };
