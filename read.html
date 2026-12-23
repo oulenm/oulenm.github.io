@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Гэрээсээ авч явсан зүйлс · Онлайнаар унших</title>
-<meta name="description" content="«Гэрээсээ авч явсан зүйлс» дэвтрийг ном шиг эргүүлж уншиж, хэрэгтэй санаагаа тодруулж тэмдэглээрэй.">
+<meta name="description" content="&quot;Гэрээсээ авч явсан зүйлс&quot; дэвтрийг ном шиг эргүүлж уншиж, хэрэгтэй санаагаа тодруулж тэмдэглээрэй.">
 <meta property="og:title" content="Гэрээсээ авч явсан зүйлс · Онлайнаар унших">
 <meta property="og:description" content="Эцэг эх, гэр бүлийнхээ харилцааг ойлгож, өөртэйгөө ажиллах бяцхан дэвтэр. Үнэгүй.">
-<meta property="og:image" content="https://oulenm.github.io/og.jpg">
+<meta property="og:image" content="https://oulenm.github.io/og2.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://oulenm.github.io/read.html">
@@ -194,7 +194,7 @@ body.marking #markhint { display: block; }
 <script src="page-flip.browser.js"></script>
 <script>
 (function () {
-  var PDF = 'gereesee-avch-yavsan-zuils.pdf';
+  var PDF = 'gereesee-avch-yavsan-zuils.pdf?v=2';
   var N = 88, PW = 498.9, PH = 708.66;            // хуудасны хэмжээ (pt)
   var CX = 34, CY = 22.7;                           // тайрах захын зай (pt)
   var VW = PW - 2 * CX, VH = PH - 2 * CY;           // харагдах хэсэг
@@ -263,7 +263,7 @@ body.marking #markhint { display: block; }
     store('readPage', c); hideBar();
   }
   update(pf.getCurrentPageIndex());
-  pf.on('flip', function (e) { update(e.data); });
+  pf.on('flip', function (e) { update(e.data); setTimeout(function () { for (var j = e.data - 1; j <= e.data + 1; j++) if (done[j] && fixHL(j)) drawHL(j); }, 200); });
 
   function next() { pf.flipNext(); } function prev() { pf.flipPrev(); }
   ['next', 'snext'].forEach(function (id) { document.getElementById(id).onclick = next; });
@@ -302,7 +302,44 @@ body.marking #markhint { display: block; }
     }
     return null;
   }
+  // Шинэчилсэн PDF: засагдсан хуудсуудын хуучин тодруулгыг ижил текст дээр нь буцааж байрлуулна
+  var PDFV = 2, CHG = { 32: 1, 87: 1 };
+  function fixHL(i) {
+    if (!CHG[i]) return false;
+    var todo = HL.filter(function (h) { return h.p === i && h.t && (h.v || 1) < PDFV; }); if (!todo.length) return false;
+    var tl = pages[i].querySelector('.textLayer'); if (!tl || !tl.offsetWidth) return false;
+    var sps = [].filter.call(tl.querySelectorAll('span'), function (sp) { return !sp.querySelector('span') && sp.textContent.trim(); });
+    var S = '', map = [];
+    var st = [];
+    sps.forEach(function (sp, k) { var t = sp.textContent.replace(/\s+/g, ''); st.push(S.length); S += t; for (var c = 0; c < t.length; c++) map.push(k); });
+    var ox = tl.offsetLeft, oy = tl.offsetTop;
+    function box(sp) { var m = /scaleX\(([\d.]+)\)/.exec(sp.style.transform || ''), kx = m ? +m[1] : 1; return [(ox + sp.offsetLeft) / s, (oy + sp.offsetTop) / s, sp.offsetWidth * kx / s, sp.offsetHeight / s]; }
+    todo.forEach(function (h) {
+      h.v = PDFV; var key = h.t.replace(/\s+/g, ''); if (key.length < 2) return;
+      var y0 = h.r && h.r[0] ? h.r[0][1] : 0, best = -1, bd = 1e9, at = S.indexOf(key);
+      while (at >= 0) { var d = Math.abs(box(sps[map[at]])[1] - y0); if (d < bd) { bd = d; best = at; } at = S.indexOf(key, at + 1); }
+      if (best < 0) return;
+      var k1 = map[best], k2 = map[best + key.length - 1], out = [];
+      for (var k = k1; k <= k2; k++) {
+        var bx = box(sps[k]), n = (k + 1 < sps.length ? st[k + 1] : S.length) - st[k] || 1;
+        var f0 = k === k1 ? (best - st[k]) / n : 0, f1 = k === k2 ? (best + key.length - st[k]) / n : 1;
+        out.push([bx[0] + bx[2] * f0, bx[1], bx[2] * (f1 - f0), bx[3]]);
+      }
+      out.sort(function (p, q) { return (p[1] - q[1]) || (p[0] - q[0]); });
+      var m = [];
+      out.forEach(function (c) {
+        var L = m[m.length - 1];
+        if (L && Math.abs((c[1] + c[3] / 2) - (L[1] + L[3] / 2)) < Math.min(c[3], L[3]) * 0.5) {
+          var x2 = Math.max(L[0] + L[2], c[0] + c[2]), y1 = Math.min(L[1], c[1]), y2 = Math.max(L[1] + L[3], c[1] + c[3]);
+          L[0] = Math.min(L[0], c[0]); L[2] = x2 - L[0]; L[1] = y1; L[3] = y2 - y1;
+        } else m.push(c.slice());
+      });
+      if (m.length) h.r = m.map(function (c) { return c.map(function (v) { return +v.toFixed(1); }); });
+    });
+    save(); return true;
+  }
   function drawHL(i) {
+    fixHL(i);
     var lay = pages[i].querySelector('.hlLayer'); if (!lay) return; lay.innerHTML = '';
     HL.filter(function (h) { return h.p === i && h.r; }).forEach(function (h) {
       // Мөр бүрийг текстийн өндөрт тааруулж, дараагийн мөртэй давхцуулахгүй
@@ -363,7 +400,7 @@ body.marking #markhint { display: block; }
   bar.addEventListener('mousedown', function (e) { e.preventDefault(); });
   function addHL(note) {
     if (!cur) return null;
-    var h = { id: Date.now().toString(36), p: cur.p, a: cur.a, b: cur.b, r: cur.r, t: cur.text.slice(0, 600), n: note || '', d: Date.now() };
+    var h = { id: Date.now().toString(36), v: PDFV, p: cur.p, a: cur.a, b: cur.b, r: cur.r, t: cur.text.slice(0, 600), n: note || '', d: Date.now() };
     HL.push(h); save(); drawHL(h.p); window.getSelection().removeAllRanges(); hideBar(); return h;
   }
   document.getElementById('hlBtn').onclick = function () { if (addHL()) toast('Тодруулж хадгаллаа ✓'); };
