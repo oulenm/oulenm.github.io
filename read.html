@@ -194,7 +194,7 @@ body.marking #markhint { display: block; }
 <script src="page-flip.browser.js"></script>
 <script>
 (function () {
-  var PDF = 'gereesee-avch-yavsan-zuils.pdf?v=4';
+  var PDF = 'gereesee-avch-yavsan-zuils.pdf?v=5';
   var N = 88, PW = 498.9, PH = 708.66;            // хуудасны хэмжээ (pt)
   var CX = 34, CY = 22.7;                           // тайрах захын зай (pt)
   var VW = PW - 2 * CX, VH = PH - 2 * CY;           // харагдах хэсэг
@@ -303,7 +303,7 @@ body.marking #markhint { display: block; }
     return null;
   }
   // Шинэчилсэн PDF: засагдсан хуудсуудын хуучин тодруулгыг ижил текст дээр нь буцааж байрлуулна
-  var PDFV = 3, CHG = { 1: 1, 7: 1, 25: 1, 32: 1, 43: 1, 44: 1, 45: 1, 64: 1, 74: 1, 86: 1, 87: 1 };
+  var PDFV = 4, CHG = { 1: 1, 7: 1, 25: 1, 32: 1, 43: 1, 44: 1, 45: 1, 64: 1, 74: 1, 86: 1, 87: 1 };
   function fixHL(i) {
     if (!CHG[i]) return false;
     var todo = HL.filter(function (h) { return h.p === i && h.t && (h.v || 1) < PDFV; }); if (!todo.length) return false;
