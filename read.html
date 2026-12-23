@@ -135,6 +135,15 @@ body.marking #markhint { display: block; }
 #cof .paid { background: #C26B4A; color: #fff; border: 0; }
 #cof .later { background: transparent; color: #2B2838; border: 1.5px solid rgba(43,40,56,.3); }
 #cof .aft { margin: 14px 0 0; font-size: .8125rem; color: #6F665E; }
+
+/* Жижиг санамж: насанд хүрэгчдэд */
+#agen { position: fixed; inset: 0; z-index: 99; display: none; align-items: center; justify-content: center; padding: 20px; background: rgba(28,24,20,.45); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); }
+#agen.on { display: flex; animation: cofIn .25s ease-out; }
+#agen .card { width: min(360px, 100%); background: #FBF7EF; color: #2B2838; border-radius: 6px; padding: 22px 22px 18px; box-shadow: 0 20px 50px -20px rgba(0,0,0,.45); font-family: "Google Sans", Arial, sans-serif; }
+#agen h2 { margin: 0 0 8px; font-size: 1.1875rem; letter-spacing: -.01em; display: flex; align-items: center; gap: 8px; }
+#agen p { margin: 0 0 10px; font-size: .9375rem; line-height: 1.5; }
+#agen p.sm { font-size: .8438rem; color: #6F665E; }
+#agen button { margin-top: 6px; width: 100%; font: 700 1rem "Google Sans", Arial, sans-serif; border-radius: 99px; padding: 12px 16px; cursor: pointer; background: #2B2838; color: #FBF7EF; border: 0; }
 </style>
 <link rel="stylesheet" href="fonts.css">
 </head>
@@ -511,6 +520,29 @@ body.marking #markhint { display: block; }
     };
   });
   if (!seen) { m.classList.add('on'); setTimeout(function () { m.querySelector('.paid').focus(); }, 50); }
+})();
+</script>
+<div id="agen" role="dialog" aria-modal="true" aria-labelledby="ageT">
+  <div class="card">
+    <h2 id="ageT"><span aria-hidden="true">🌱</span>Жижиг санамж</h2>
+    <p>Энэ дэвтэр насанд хүрэгчдэд илүү тохиромжтой. Дотор нь хүүхэд нас, гэр бүлийн харилцааны талаар нэлээд гүн асуултууд бий.</p>
+    <p>Хэрэв чи 18 нас хүрээгүй бол итгэдэг том хүнтэйгээ хамт уншаарай.</p>
+    <p class="sm">Уншиж байхдаа хэцүү санагдвал түр зогсоод амрах нь огт зүгээр. Тусламж хэрэгтэй бол 1800-2000 утсаар холбогдоорой.</p>
+    <button type="button" data-goatcounter-click="санамж-ойлголоо">Ойлголоо</button>
+  </div>
+</div>
+<script>
+(function () {
+  var a = document.getElementById('agen'), c = document.getElementById('cof'); if (!a) return;
+  var seen = false; try { seen = localStorage.getItem('ageSeen') === '1'; } catch (e) {}
+  if (seen) return;
+  function show() { a.classList.add('on'); setTimeout(function () { a.querySelector('button').focus(); }, 50); }
+  a.querySelector('button').onclick = function () { a.classList.remove('on'); try { localStorage.setItem('ageSeen', '1'); } catch (e) {} };
+  // Кофены цонх гарч байвал хаагдсаны дараа гаргана
+  if (c && c.classList.contains('on')) {
+    var mo = new MutationObserver(function () { if (!c.classList.contains('on')) { mo.disconnect(); setTimeout(show, 250); } });
+    mo.observe(c, { attributes: true, attributeFilter: ['class'] });
+  } else show();
 })();
 </script>
 <script data-goatcounter="https://oulenm.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
