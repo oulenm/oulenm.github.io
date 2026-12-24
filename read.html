@@ -191,7 +191,7 @@ body.marking #markhint { display: block; }
 <div id="markhint">Тодруулах мөрөө select хийгээрэй</div>
 
 <script src="pdf.min.js"></script>
-<script src="page-flip.browser.js"></script>
+<script src="page-flip.browser.js?v=2"></script>
 <script>
 (function () {
   var PDF = 'gereesee-avch-yavsan-zuils.pdf?v=10';
@@ -219,7 +219,7 @@ body.marking #markhint { display: block; }
   // Хуудсууд
   var pages = [];
   for (var i = 0; i < N; i++) {
-    var d = document.createElement('div'); d.className = 'page'; d.setAttribute('data-density', (!landscape || i === 0 || i === N - 1) ? 'hard' : 'soft'); d.setAttribute('data-i', i);
+    var d = document.createElement('div'); d.className = 'page'; d.setAttribute('data-density', (i === 0 || i === N - 1) ? 'hard' : 'soft'); d.setAttribute('data-i', i);
     var inner = document.createElement('div'); inner.className = 'inner';
     inner.style.cssText = 'left:' + (-CX * s) + 'px;top:' + (-CY * s) + 'px;width:' + (PW * s) + 'px;height:' + (PH * s) + 'px;';
     inner.innerHTML = '<div class="loading">' + (i + 1) + '-р хуудас ачаалж байна…</div><div class="hlLayer"></div>';
