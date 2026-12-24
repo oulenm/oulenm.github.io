@@ -57,6 +57,10 @@ footer button:hover { background: #fff; }
 .hb.mk[aria-pressed="true"] { background: #FFE08A; border-color: #E8C65A; font-weight: 700; }
 .hb.mk[aria-pressed="true"] .t { display: inline !important; }
 body.marking main { touch-action: none; }
+/* Утсан дээр хуудсыг хөтчийн томруулалтгүйгээр, зөвхөн гулсуулж эргүүлнэ; хоёр дарахад томруулах цонх нээгдэнэ */
+main, #book { touch-action: none; }
+#zoom { touch-action: pan-x pan-y pinch-zoom; overscroll-behavior: contain; }
+html, body { overscroll-behavior: none; }
 body.marking .textLayer span { cursor: crosshair; }
 body.marking .textLayer ::selection { background: rgba(255,214,102,.75); }
 body.marking .side { display: none; }
@@ -276,13 +280,18 @@ body.marking #markhint { display: block; }
     if (e.key === 'ArrowRight') next(); if (e.key === 'ArrowLeft') prev();
   });
   // Шударч эргүүлэх (текст сонгоогүй үед)
-  var ts = null, marking = false;
+  var ts = null, marking = false, lastTap = null;
   main.addEventListener('touchstart', function (e) { if (marking || (window.visualViewport && visualViewport.scale > 1.05)) { ts = null; return; } if (e.touches.length === 1) ts = { x: e.touches[0].clientX, y: e.touches[0].clientY, t: Date.now() }; else ts = null; }, { passive: true });
   main.addEventListener('touchend', function (e) {
     if (!ts) return; if (window.visualViewport && visualViewport.scale > 1.05) { ts = null; return; } // томруулсан үед гулсуулахад хуудас эргэхгүй
     var t = e.changedTouches[0], dx = t.clientX - ts.x, dy = Math.abs(t.clientY - ts.y);
     var sel = window.getSelection(); var hasSel = sel && !sel.isCollapsed && sel.toString().trim();
     if (!hasSel && Math.abs(dx) > 50 && dy < 60 && Date.now() - ts.t < 600) { dx < 0 ? next() : prev(); }
+    else if (Math.abs(dx) < 12 && dy < 12 && Date.now() - ts.t < 300) {
+      var nowT = Date.now();
+      if (lastTap && nowT - lastTap.t < 350 && Math.abs(t.clientX - lastTap.x) < 40 && Math.abs(t.clientY - lastTap.y) < 40) { lastTap = null; openZoom(); }
+      else lastTap = { t: nowT, x: t.clientX, y: t.clientY };
+    }
     ts = null;
   }, { passive: true });
 
@@ -556,14 +565,24 @@ body.marking #markhint { display: block; }
 
   // Томруулах
   var zoom = document.getElementById('zoom'), zimg = zoom.querySelector('img');
-  document.getElementById('zoomBtn').onclick = function () {
+  document.getElementById('zoomBtn').onclick = function () { openZoom(); };
+  function openZoom() {
     var i = pf.getCurrentPageIndex();
     docP.then(function (d) { return d.getPage(i + 1); }).then(function (page) {
       var w = Math.min(1100, window.innerWidth * 1.75) * Math.min(2, window.devicePixelRatio || 1);
       var vp = page.getViewport({ scale: w / PW }), c = document.createElement('canvas'); c.width = vp.width; c.height = vp.height;
       return page.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise.then(function () { zimg.src = c.toDataURL('image/jpeg', .9); zoom.scrollTop = 0; zoom.classList.add('on'); });
     });
-  };
+  }
+  var zts = null, zLast = 0;
+  zoom.addEventListener('touchstart', function (e) { zts = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY, t: Date.now() } : null; }, { passive: true });
+  zoom.addEventListener('touchend', function (e) {
+    if (!zts) return; var t = e.changedTouches[0];
+    if (Math.abs(t.clientX - zts.x) < 12 && Math.abs(t.clientY - zts.y) < 12 && Date.now() - zts.t < 300) {
+      if (Date.now() - zLast < 350) { zLast = 0; zoom.classList.remove('on'); } else zLast = Date.now();
+    }
+    zts = null;
+  }, { passive: true });
   document.getElementById('zoomclose').onclick = function () { zoom.classList.remove('on'); };
 
   if (!store('readHint')) { setTimeout(function () { toast(matchMedia('(pointer: coarse)').matches ? 'Тодруулах бол дээрх 🖍 Тодруулах товчийг дараарай. Хуудсаа доорх ‹ › товчоор эргүүлээрэй' : 'Текстээ хулганаар сонгоод тодруулаарай'); }, 1200); store('readHint', '1'); }
