@@ -277,9 +277,10 @@ body.marking #markhint { display: block; }
   });
   // Шударч эргүүлэх (текст сонгоогүй үед)
   var ts = null, marking = false;
-  main.addEventListener('touchstart', function (e) { if (marking) { ts = null; return; } if (e.touches.length === 1) ts = { x: e.touches[0].clientX, y: e.touches[0].clientY, t: Date.now() }; else ts = null; }, { passive: true });
+  main.addEventListener('touchstart', function (e) { if (marking || (window.visualViewport && visualViewport.scale > 1.05)) { ts = null; return; } if (e.touches.length === 1) ts = { x: e.touches[0].clientX, y: e.touches[0].clientY, t: Date.now() }; else ts = null; }, { passive: true });
   main.addEventListener('touchend', function (e) {
-    if (!ts) return; var t = e.changedTouches[0], dx = t.clientX - ts.x, dy = Math.abs(t.clientY - ts.y);
+    if (!ts) return; if (window.visualViewport && visualViewport.scale > 1.05) { ts = null; return; } // томруулсан үед гулсуулахад хуудас эргэхгүй
+    var t = e.changedTouches[0], dx = t.clientX - ts.x, dy = Math.abs(t.clientY - ts.y);
     var sel = window.getSelection(); var hasSel = sel && !sel.isCollapsed && sel.toString().trim();
     if (!hasSel && Math.abs(dx) > 50 && dy < 60 && Date.now() - ts.t < 600) { dx < 0 ? next() : prev(); }
     ts = null;
@@ -524,7 +525,6 @@ body.marking #markhint { display: block; }
   }
   book.addEventListener('pointerup', endMark); book.addEventListener('pointercancel', endMark);
   // Утсан дээр анхнаасаа тодруулагч асаалттай, текст сонгох үсрэлт гарахгүй
-  if (matchMedia('(pointer: coarse)').matches) setMarking(true);
 
   // Самбар
   var panel = document.getElementById('panel'), shade = document.getElementById('shade'), list = document.getElementById('nlist');
@@ -566,7 +566,7 @@ body.marking #markhint { display: block; }
   };
   document.getElementById('zoomclose').onclick = function () { zoom.classList.remove('on'); };
 
-  if (!store('readHint')) { setTimeout(function () { toast(matchMedia('(pointer: coarse)').matches ? 'Тодруулах мөрөө select хийгээрэй. Хуудсаа доорх ‹ › товчоор эргүүлээрэй' : 'Текстээ хулганаар сонгоод тодруулаарай'); }, 1200); store('readHint', '1'); }
+  if (!store('readHint')) { setTimeout(function () { toast(matchMedia('(pointer: coarse)').matches ? 'Тодруулах бол дээрх 🖍 Тодруулах товчийг дараарай. Хуудсаа доорх ‹ › товчоор эргүүлээрэй' : 'Текстээ хулганаар сонгоод тодруулаарай'); }, 1200); store('readHint', '1'); }
 
   var lw = window.innerWidth, timer;
   window.addEventListener('resize', function () {
