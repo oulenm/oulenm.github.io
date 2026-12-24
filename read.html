@@ -194,8 +194,8 @@ body.marking #markhint { display: block; }
 <script src="page-flip.browser.js"></script>
 <script>
 (function () {
-  var PDF = 'gereesee-avch-yavsan-zuils.pdf?v=9';
-  var N = 88, PW = 498.9, PH = 708.66;            // хуудасны хэмжээ (pt)
+  var PDF = 'gereesee-avch-yavsan-zuils.pdf?v=10';
+  var N = 89, PW = 498.9, PH = 708.66;            // хуудасны хэмжээ (pt)
   var CX = 34, CY = 22.7;                           // тайрах захын зай (pt)
   var VW = PW - 2 * CX, VH = PH - 2 * CY;           // харагдах хэсэг
   pdfjsLib.GlobalWorkerOptions.workerSrc = 'pdf.worker.min.js';
@@ -302,27 +302,80 @@ body.marking #markhint { display: block; }
     }
     return null;
   }
-  // Шинэчилсэн PDF: засагдсан хуудсуудын хуучин тодруулгыг ижил текст дээр нь буцааж байрлуулна
-  var PDFV = 4, CHG = { 1: 1, 7: 1, 25: 1, 32: 1, 43: 1, 44: 1, 45: 1, 64: 1, 74: 1, 86: 1, 87: 1 };
+  // Шинэчилсэн PDF: хуучин тодруулгыг ижил текст дээр нь буцааж байрлуулна.
+  // Текст нь засагдсан бол засагдсан өгүүлбэрийг бүхэлд нь тодруулна. Хуудас шилжсэн бол шинэ хуудсыг нь олно.
+  var PDFV = 5, relocReady = false;
+  function norm(t) { return (t || '').replace(/\s+/g, ''); }
+  function fuzzyHits(S, key) {
+    var W = 8, hits = [];
+    for (var q = 0; q + W <= key.length; q += 4) { var w = key.substr(q, W), at = S.indexOf(w); if (at >= 0 && S.indexOf(w, at + 1) < 0) hits.push({ k: q, s: at }); }
+    if (hits.length < 2) return [];
+    var offs = hits.map(function (x) { return x.s - x.k; }).sort(function (a, b) { return a - b; }), med = offs[offs.length >> 1];
+    return hits.filter(function (x) { return Math.abs((x.s - x.k) - med) < Math.max(40, key.length * 0.6); });
+  }
+  function fuzzyRange(S, key) {
+    var g = fuzzyHits(S, key); if (g.length < 2) return null;
+    var a = Math.min.apply(null, g.map(function (x) { return x.s; })), b = Math.max.apply(null, g.map(function (x) { return x.s; })) + 8;
+    var end = /[.!?…]/, q = /[”"»)]/, a0 = a, b0 = b;
+    while (a > 0 && a0 - a < 400 && !end.test(S[a - 1])) a--;
+    while (a < a0 && q.test(S[a])) a++;
+    while (b < S.length && b - b0 < 400 && !end.test(S[b - 1])) b++;
+    while (b < S.length && q.test(S[b])) b++;
+    return [a, b];
+  }
+  docP.then(function (d) {
+    var todo = HL.filter(function (h) { return h.t && (h.v || 1) < PDFV; });
+    if (!todo.length) { relocReady = true; return; }
+    var cache = {};
+    function txt(j) { return cache[j] || (cache[j] = d.getPage(j + 1).then(function (pg) { return pg.getTextContent(); }).then(function (tc) { return norm(tc.items.map(function (it) { return it.str; }).join('')); })); }
+    return todo.reduce(function (pr, h) {
+      return pr.then(function () {
+        var key = norm(h.t), c = [h.p, h.p + 1, h.p - 1, h.p + 2, h.p - 2].filter(function (j) { return j >= 0 && j < N; });
+        return Promise.all(c.map(txt)).then(function (T) {
+          for (var x = 0; x < c.length; x++) if (T[x].indexOf(key) >= 0) { h.p = c[x]; return; }
+          var best = -1, bs = 1;
+          for (x = 0; x < c.length; x++) { var sc = fuzzyHits(T[x], key).length; if (sc > bs) { bs = sc; best = c[x]; } }
+          if (best >= 0) h.p = best;
+        });
+      });
+    }, Promise.resolve()).then(function () {
+      relocReady = true; save();
+      for (var i in done) if (done[i]) drawHL(+i);
+      try { renderList(); } catch (e) {}
+    });
+  }).catch(function () { relocReady = true; });
   function fixHL(i) {
-    if (!CHG[i]) return false;
+    if (!relocReady) return false;
     var todo = HL.filter(function (h) { return h.p === i && h.t && (h.v || 1) < PDFV; }); if (!todo.length) return false;
     var tl = pages[i].querySelector('.textLayer'); if (!tl || !tl.offsetWidth) return false;
     var sps = [].filter.call(tl.querySelectorAll('span'), function (sp) { return !sp.querySelector('span') && sp.textContent.trim(); });
-    var S = '', map = [];
-    var st = [];
-    sps.forEach(function (sp, k) { var t = sp.textContent.replace(/\s+/g, ''); st.push(S.length); S += t; for (var c = 0; c < t.length; c++) map.push(k); });
+    var S = '', map = [], st = [], R = '', rmap = [], omap = [];
+    sps.forEach(function (sp, k) {
+      var raw = sp.textContent; st.push(S.length); if (R) R += ' ';
+      for (var c = 0; c < raw.length; c++) { if (/\s/.test(raw[c])) { R += raw[c]; continue; } rmap.push(R.length); omap.push(c); R += raw[c]; S += raw[c]; map.push(k); }
+    });
     var ox = tl.offsetLeft, oy = tl.offsetTop;
     function box(sp) { var m = /scaleX\(([\d.]+)\)/.exec(sp.style.transform || ''), kx = m ? +m[1] : 1; return [(ox + sp.offsetLeft) / s, (oy + sp.offsetTop) / s, sp.offsetWidth * kx / s, sp.offsetHeight / s]; }
     todo.forEach(function (h) {
-      h.v = PDFV; var key = h.t.replace(/\s+/g, ''); if (key.length < 2) return;
-      var y0 = h.r && h.r[0] ? h.r[0][1] : 0, best = -1, bd = 1e9, at = S.indexOf(key);
+      h.v = PDFV; var key = norm(h.t); if (key.length < 2) return;
+      var y0 = h.r && h.r[0] ? h.r[0][1] : 0, best = -1, bd = 1e9, at = S.indexOf(key), len = key.length;
       while (at >= 0) { var d = Math.abs(box(sps[map[at]])[1] - y0); if (d < bd) { bd = d; best = at; } at = S.indexOf(key, at + 1); }
-      if (best < 0) return;
-      var k1 = map[best], k2 = map[best + key.length - 1], out = [];
+      if (best < 0) {
+        var fr = fuzzyRange(S, key); if (!fr) return;
+        best = fr[0]; len = fr[1] - fr[0];
+        h.t = R.slice(rmap[fr[0]], rmap[fr[1] - 1] + 1).replace(/\s+/g, ' ').trim().slice(0, 600);
+      }
+      var k1 = map[best], k2 = map[best + len - 1], out = [];
+      var t1 = sps[k1].firstChild, t2 = sps[k2].firstChild;
+      if (t1 && t2 && t1.nodeType === 3 && t2.nodeType === 3) {
+        try {
+          var rg = document.createRange(); rg.setStart(t1, omap[best]); rg.setEnd(t2, omap[best + len - 1] + 1);
+          var rr = rectsOf(rg, pages[i].querySelector('.inner')); if (rr.length) { h.r = rr; return; }
+        } catch (e) {}
+      }
       for (var k = k1; k <= k2; k++) {
         var bx = box(sps[k]), n = (k + 1 < sps.length ? st[k + 1] : S.length) - st[k] || 1;
-        var f0 = k === k1 ? (best - st[k]) / n : 0, f1 = k === k2 ? (best + key.length - st[k]) / n : 1;
+        var f0 = k === k1 ? (best - st[k]) / n : 0, f1 = k === k2 ? (best + len - st[k]) / n : 1;
         out.push([bx[0] + bx[2] * f0, bx[1], bx[2] * (f1 - f0), bx[3]]);
       }
       out.sort(function (p, q) { return (p[1] - q[1]) || (p[0] - q[0]); });
